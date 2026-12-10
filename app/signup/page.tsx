@@ -16,12 +16,15 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
         <label>Create password<input name="password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required/></label>
         <button className="button button-primary auth-submit" type="submit">Create free account <span>↗</span></button>
       </form>
-      <form action={resendConfirmation} className="auth-resend-form">
-        <label>Already signed up? Resend your confirmation email
-          <input name="email" type="email" autoComplete="email" placeholder="Enter your email again" required/>
-        </label>
-        <button className="button button-outline auth-resend-button" type="submit">Resend confirmation email</button>
-      </form>
+      <section className="auth-resend-panel" aria-labelledby="resend-heading">
+        <h2 className="auth-resend-heading" id="resend-heading">Already registered?</h2>
+        <p className="auth-resend-copy">If you’re waiting for your confirmation link, request a fresh email here.</p>
+        <form action={resendConfirmation} className="auth-resend-form">
+          <label htmlFor="resend-email">Account email</label>
+          <input id="resend-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required/>
+          <button className="button button-outline auth-resend-button" type="submit">Send a new confirmation email <span>↗</span></button>
+        </form>
+      </section>
       <p className="auth-legal">By continuing, you agree to use IGNITEHUB responsibly. Business outcomes are never guaranteed.</p>
       <p className="auth-switch">Already have an account? <Link href="/login">Log in</Link></p>
     </section>
