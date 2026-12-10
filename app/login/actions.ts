@@ -68,3 +68,30 @@ export async function resendConfirmation(formData: FormData) {
   if (error) redirect("/signup?error=We%20could%20not%20resend%20the%20email.%20Please%20wait%20a%20moment%20and%20try%20again.");
   redirect("/signup?message=If%20your%20account%20needs%20confirmation,%20a%20new%20email%20has%20been%20requested.%20Check%20your%20inbox%20and%20spam.");
 }
+
+
+export async function requestPasswordReset(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email) redirect("/forgot-password?error=Enter%20your%20email%20address");
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null);
+  if (!baseUrl) redirect("/forgot-password?error=Password%20reset%20is%20temporarily%20unavailable");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${baseUrl.replace(/\\/$/, "")}/auth/callback?next=/reset-password`,
+  });
+  if (error) redirect("/forgot-password?error=We%20could%20not%20send%20a%20reset%20link.%20Please%20try%20again.");
+  redirect("/forgot-password?message=If%20an%20account%20exists%20for%20that%20email,%20a%20password%20reset%20link%20has%20been%20sent.");
+}
+
+export async function updatePassword(formData: FormData) {
+  const password = String(formData.get("password") ?? "");
+  const confirmation = String(formData.get("confirm_password") ?? "");
+  if (password.length < 8) redirect("/reset-password?error=Use%20at%20least%208%20characters");
+  if (password !== confirmation) redirect("/reset-password?error=Your%20passwords%20do%20not%20match");
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub) redirect("/forgot-password?error=Open%20the%20password%20reset%20link%20from%20your%20email%20first");
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) redirect("/reset-password?error=We%20could%20not%20update%20your%20password.%20Request%20a%20new%20link.");
+  redirect("/login?message=Your%20password%20has%20been%20updated.%20Please%20sign%20in.");
+}
