@@ -20,7 +20,7 @@ The intended completion outcome is a publicly available offer with a clear price
 ### Discover — free
 - Short quiz and profile-led opportunity discovery.
 - Generate, explore, compare and shortlist business concepts.
-- Opportunity reports covering customer, problem, offer, competitors, pricing, startup costs, unit economics, risks and validation.
+- Opportunity snapshots covering the matched customer, problem, offer, indicative resources, first steps and validation questions. Full competitor, pricing, market-demand and unit-economics research remains future work.
 - Clearly separate sourced evidence, estimates, assumptions, illustrative scenarios and unknowns.
 - Profile, avatar, dashboard, introductory missions and saved progress.
 
@@ -54,10 +54,10 @@ Each stage needs objective completion requirements and useful evidence. A launch
 - Supabase Auth, Postgres and RLS.
 - GitHub repository: `reecefortnum/ignitehub`, working branch: `foundation`.
 - Vercel preview project: `ignitehub-preview`, connected to the GitHub repository and `foundation` branch. Production remains separate and must not be replaced without explicit approval.
-- Routes include landing, sign-up, login, auth callback, onboarding, dashboard, Discover, missions and business workspace.
+- Routes include landing, sign-up, login, auth callback, onboarding, dashboard, Discover, individual opportunity snapshots, missions and business workspace.
 - Landing page communicates quiz-first idea discovery and the customer-ready launch outcome.
-- Dashboard, Discover, missions and workspace styling are being brought into one mobile-first visual system.
-- Duplicate signup now requests a fresh confirmation email; email redirect URLs use the configured preview URL (or Vercel deployment URL) rather than falling back to localhost.
+- Dashboard, Discover, opportunity snapshots, missions and workspace now share a refreshed mobile-first visual system. Onboarding is a four-step interactive quiz.
+- Duplicate signup now requests a fresh confirmation email; email redirect URLs use the configured preview URL (or Vercel deployment URL) rather than falling back to localhost. Confirmation email delivery and Supabase redirect allowlisting still need an end-to-end user test.
 - Supabase logs showed earlier confirmation mail sends but the redirect was localhost; the preview URL environment variable has since been configured. The current deployment still needs verification and a fresh user-initiated email test.
 - Discover currently uses a transparent deterministic profile-matching catalogue. It is not yet an AI model and does not claim to perform live market research.
-- Opportunity reports are not yet generated; no live payment integration or public production launch.
+- Opportunity snapshots are available from each idea card; they are explicitly labelled as unvalidated hypotheses and do not invent market statistics. No AI research reports, live payment integration or public production launch yet.
