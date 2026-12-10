@@ -16,8 +16,8 @@ export async function saveOnboarding(formData: FormData) {
   const background = String(formData.get("background") ?? "").trim().slice(0, 500);
   const capital = Number(formData.get("startup_capital_gbp"));
   const hours = Number(formData.get("hours_per_week"));
-  const risk = String(formData.get("risk_tolerance") ?? "balanced");
-  const ambition = String(formData.get("ambition") ?? "side_income");
+  const risk = String(formData.get("risk_tolerance") ?? "medium");
+  const ambition = String(formData.get("ambition") ?? "side_hustle");
   const interests = formData.getAll("interests").map(String).slice(0, 10);
   const skills = formData.getAll("skills").map(String).slice(0, 10);
   const industries = formData.getAll("industries").map(String).slice(0, 10);
