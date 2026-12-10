@@ -26,7 +26,11 @@ The intended completion outcome is a publicly available offer with a clear price
 
 ### Launch — £69.99 one-time
 - Six-stage practical business-building journey.
-- AI guidance, missions, XP, levels, achievements, persistent workspace and deliverables.
+- AI guidance, missions, XP, levels, achievements and persistent workspace.
+- Founder toolkit with editable pricing, variable-cost, fixed-cost, startup-cost and break-even calculator.
+- Editable business blueprint prefilled with saved Discover opportunity details.
+- Downloadable HTML launch plan and browser print-to-PDF option.
+- Customer validation question bank, conversation opener and first marketing test framework.
 - No mandatory subscription.
 - Free Discover work carries forward; no forced repetition.
 - Payment integration remains disabled until the connected Stripe account is confirmed as the intended IGNITEHUB account. Test mode first.
