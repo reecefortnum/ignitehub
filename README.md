@@ -41,7 +41,7 @@ Never place Supabase secret/service-role keys or Stripe secret keys in browser-e
 
 ## Current implementation
 
-The initial foundation includes the public landing page, responsive design system, metadata, pinned dependencies and cookie-based Supabase SSR client utilities. Authentication, Discover, dashboard and payment flows are next.
+The application now includes the public landing page, Supabase authentication foundation, Discover, dashboard, six-stage mission journey, persistent mission workspaces, founder toolkit, seven-day launch sprint and an internal mission review queue. Mission drafts and submissions do not award XP. Only an authorised reviewer can approve a submission; approval completes the mission and awards its configured XP once.
 
 ## Product principles
 
@@ -50,3 +50,13 @@ The initial foundation includes the public landing page, responsive design syste
 - Carry free Discover work into the paid Launch journey.
 - Make validation involve real customer feedback.
 - Protect user data with least-privilege access and Row Level Security.
+
+## Mission review operations
+
+- Reviewer route: `/review`.
+- Access is granted only when the authenticated user's signed JWT contains `app_metadata.role` set to `admin` or `reviewer`.
+- Assign this claim through a trusted Supabase Auth Admin API workflow or the Supabase Dashboard's user app-metadata controls. Never set reviewer privileges in user-editable `user_metadata`.
+- The review queue is exposed through security-definer database functions that independently verify the signed app-metadata claim. The queue itself is read-only to founders.
+- Reviewers can approve a submission or request changes with written feedback. Approval completes the mission and records its XP once; requesting changes does not award XP.
+- Do not grant reviewer access to ordinary founder accounts. Keep service-role credentials server-side and never expose them in browser code.
+- The migration for this workflow is `supabase/migrations/20261210170000_authorised_mission_review.sql`.
