@@ -4,20 +4,21 @@
 **Tagline:** From zero to launched.  
 **Positioning:** An AI-powered platform that makes starting a business feel like a game.
 
-## Outcome
-Help a person move from no clear business idea to a real business that is publicly available and able to accept enquiries, orders or payments. The product can guide and help prepare the work; it must not promise sales, revenue, profit or business success.
+## Outcome and promise
+Help someone move from no business idea to a real, customer-ready business. A short personal quiz informs opportunity suggestions; the user does not need to arrive with an idea or business experience.
+
+The intended completion outcome is a publicly available offer with a clear price and a working way for customers to enquire, order or pay. Completion is based on defined work and evidence. Never guarantee customers, sales, revenue, profit or business success. Be transparent where third-party setup, eligibility, fees or approval are required.
 
 ## Audience and market
-- Launch market: United Kingdom.
-- Language: English.
-- Currency: GBP.
-- Design: premium dark interface, charcoal/black with restrained orange accents.
-- Responsive: excellent on mobile and desktop.
+- Initial market: United Kingdom; English; GBP.
+- Mobile-first, responsive desktop support.
+- Premium, playful gaming-inspired visual language: charcoal surfaces, warm off-white text, vivid orange accents, custom 2D illustrations and animated feedback.
+- Friendly to first-time founders; short instructions, low cognitive load, one clear next action per screen.
 - Founder profiles private by default.
 
 ## Commercial model
 ### Discover — free
-- Profile-led opportunity discovery.
+- Short quiz and profile-led opportunity discovery.
 - Generate, explore, compare and shortlist business concepts.
 - Opportunity reports covering customer, problem, offer, competitors, pricing, startup costs, unit economics, risks and validation.
 - Clearly separate sourced evidence, estimates, assumptions, illustrative scenarios and unknowns.
@@ -49,11 +50,14 @@ Each stage needs objective completion requirements and useful evidence. A launch
 - Avoid compulsive streak mechanics.
 
 ## Current build state
-- Next.js App Router, TypeScript, Tailwind CSS.
+- Next.js App Router, TypeScript and Tailwind CSS.
 - Supabase Auth, Postgres and RLS.
 - GitHub repository: `reecefortnum/ignitehub`, working branch: `foundation`.
-- Vercel project exists but is not yet linked/deployed.
-- Account creation, login, callback, onboarding, dashboard, Discover matching and six-stage mission roadmap are in the branch.
+- Vercel preview project: `ignitehub-preview`, connected to the GitHub repository and `foundation` branch. Production remains separate and must not be replaced without explicit approval.
+- Routes include landing, sign-up, login, auth callback, onboarding, dashboard, Discover, missions and business workspace.
+- Landing page communicates quiz-first idea discovery and the customer-ready launch outcome.
+- Dashboard, Discover, missions and workspace styling are being brought into one mobile-first visual system.
+- Duplicate signup now requests a fresh confirmation email; email redirect URLs use the configured preview URL (or Vercel deployment URL) rather than falling back to localhost.
+- Supabase logs showed earlier confirmation mail sends but the redirect was localhost; the preview URL environment variable has since been configured. The current deployment still needs verification and a fresh user-initiated email test.
 - Discover currently uses a transparent deterministic profile-matching catalogue. It is not yet an AI model and does not claim to perform live market research.
-- Opportunity concepts are stored in `ideas`; reports are not yet generated.
-- No live payment integration, deployment or production launch.
+- Opportunity reports are not yet generated; no live payment integration or public production launch.
