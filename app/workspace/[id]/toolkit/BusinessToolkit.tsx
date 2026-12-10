@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { saveFounderToolkit } from "../actions";
-type Props={businessId:string;deliverableId:string;saved?:Record<string,any>;businessName:string;summary:string;customer:string;problem:string;offer:string;firstSteps:string[];validationQuestions:string[]};
+export type SavedToolkit={version?:number;business_name?:string;customer?:string;problem?:string;offer?:string;positioning?:string;customer_feedback?:string;marketing_channel?:string;target_launch_date?:string;pricing?:{selling_price?:number;variable_cost?:number;monthly_fixed_costs?:number;startup_costs?:number;target_monthly_sales?:number};updated_at?:string};
+type Props={businessId:string;deliverableId:string;saved?:SavedToolkit;businessName:string;summary:string;customer:string;problem:string;offer:string;firstSteps:string[];validationQuestions:string[]};
 const money=(n:number)=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
 const esc=(s:string)=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]??c));
 export default function BusinessToolkit(p:Props){
