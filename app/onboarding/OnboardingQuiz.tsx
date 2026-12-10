@@ -50,7 +50,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
         <input type="hidden" name="hours_per_week" value={hours}/>
         <input type="hidden" name="ambition" value={ambition}/>
         <input type="hidden" name="background" value=""/>
-        <input type="hidden" name="risk_tolerance" value="balanced"/>
+        <input type="hidden" name="risk_tolerance" value="medium"/>
         {industryOptions.map((value)=><input key={value} type="hidden" name="industries" value={value}/>)}
 
         {step === 0 && <div className="ih-quiz-panel"><label>What should we call you?<input value={name} onChange={(event)=>setName(event.target.value)} maxLength={60} placeholder="Your first name" autoComplete="given-name" required/></label><p className="ih-quiz-hint">We&apos;ll use this to make your workspace feel like yours.</p></div>}
