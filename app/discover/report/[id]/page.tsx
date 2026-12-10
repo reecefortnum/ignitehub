@@ -50,7 +50,7 @@ export default async function OpportunityReportPage({ params }: { params: Promis
       <article className="report-panel"><span className="report-label">01 · THE CUSTOMER</span><h2>Who could this serve?</h2><p>{details.customer ?? "Define a specific customer group before committing."}</p></article>
       <article className="report-panel"><span className="report-label">02 · THE PROBLEM</span><h2>What needs solving?</h2><p>{details.problem ?? "Research the problem with potential customers."}</p></article>
       <article className="report-panel"><span className="report-label">03 · THE OFFER</span><h2>What could you sell?</h2><p>{details.offer ?? "Shape a clear product or service offer."}</p></article>
-      <article className="report-panel report-caution"><span className="report-label">04 · WHAT WE DON'T KNOW YET</span><h2>Evidence before investment.</h2><p>This snapshot is matched to your quiz answers. It does not contain verified market-size figures, live competitor research, confirmed demand or guaranteed earnings. Those need to be researched and tested before you spend money.</p></article>
+      <article className="report-panel report-caution"><span className="report-label">04 · WHAT WE DON&apos;T KNOW YET</span><h2>Evidence before investment.</h2><p>This snapshot is matched to your quiz answers. It does not contain verified market-size figures, live competitor research, confirmed demand or guaranteed earnings. Those need to be researched and tested before you spend money.</p></article>
     </section>
     <section className="report-action-section">
       <div><span className="report-label">YOUR FIRST THREE MOVES</span><h2>Test the idea in the real world.</h2></div>
