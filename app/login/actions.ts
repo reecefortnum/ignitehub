@@ -1,0 +1,33 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+export async function signIn(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) redirect("/login?error=Enter%20your%20email%20and%20password");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) redirect("/login?error=We%20could%20not%20sign%20you%20in.%20Check%20your%20details.");
+  redirect("/dashboard");
+}
+
+export async function signUp(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  if (!email || password.length < 8) redirect("/signup?error=Enter%20a%20valid%20email%20and%20password%20of%20at%20least%208%20characters");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signUp({
+    email, password,
+    options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback?next=/onboarding` },
+  });
+  if (error) redirect("/signup?error=We%20could%20not%20create%20your%20account.%20Please%20try%20again.");
+  redirect("/signup?message=Check%20your%20email%20to%20confirm%20your%20account.");
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/");
+}
