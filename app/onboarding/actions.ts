@@ -3,8 +3,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-const allowedRisk = new Set(["low", "balanced", "high"]);
-const allowedAmbition = new Set(["side_income", "full_time", "scalable", "explore"]);
+const allowedRisk = new Set(["low", "medium", "high"]);
+const allowedAmbition = new Set(["side_hustle", "replace_income", "full_time", "scalable", "exit"]);
 
 export async function saveOnboarding(formData: FormData) {
   const supabase = await createClient();
