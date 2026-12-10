@@ -29,7 +29,7 @@ export default async function OpportunityReportPage({ params }: { params: Promis
     .maybeSingle();
   if (!idea) notFound();
 
-  const details = (idea.details ?? {}) as ReportDetails;
+  const details = (idea.details ?? {}) as unknown as ReportDetails;
   const firstSteps = details.first_steps ?? [];
   const questions = details.validation_questions ?? [];
 
