@@ -5,18 +5,19 @@
 - TypeScript.
 - Tailwind CSS 4 plus authored component styles.
 - Supabase Auth and Postgres with Row Level Security.
-- Vercel hosting (deployment intentionally deferred).
+- Vercel preview hosting, connected to GitHub branch `foundation`.
 - Stripe for one-off Launch purchase (test mode only after account confirmation).
 - Server-side AI provider abstraction; no provider key in browser code.
 
 ## Application boundaries
 - Public marketing routes: landing page and product information.
-- Auth routes: signup, login, PKCE callback and sign-out.
+- Auth routes: signup, login, PKCE callback, confirmation resend and sign-out.
 - Onboarding: authenticated profile setup.
 - Dashboard: private founder workspace and progress overview.
 - Discover: authenticated profile-matched ideas, shortlist and selection.
 - Missions: six-stage roadmap; mission completion must be tied to evidence and server-authorised XP.
-- Future workspace: business record, deliverables, reports, mentor conversations and launch checklist.
+- Workspace: business record, deliverables and launch preparation.
+- Future services: evidence-backed reports, mentor conversations and launch checklist automation.
 
 ## Data model already present in Supabase
 - `profiles`: identity, onboarding preferences and leaderboard privacy settings.
@@ -38,6 +39,7 @@
 - Review SECURITY DEFINER functions, EXECUTE grants, search_path and auth triggers before public release.
 - Authenticated pages must not be publicly cached or shared across sessions.
 - Validate and bound all server action inputs; scope every mutation by authenticated user ID.
+- Enable leaked-password protection in Supabase Auth before public release; current Security Advisor reports it is disabled.
 
 ## Current schema contract
 The profile onboarding fields verified in the database are:
@@ -50,16 +52,17 @@ The `reports` table has owner, idea reference and JSONB `sections`. Its current 
 ## Environment variables
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_SITE_URL` (preview currently set to the stable Vercel branch URL)
 - Future server-only AI key (provider-specific; never NEXT_PUBLIC).
 - Future Stripe test secret and webhook secret (server-only).
 
 ## Build and release gates
-1. Verify TypeScript, ESLint and production build.
-2. Test signup, email confirmation, login, logout and onboarding.
-3. Test cross-user isolation for every user-owned table.
-4. Audit grants, RLS, functions and triggers.
-5. Test Discover generation, shortlist and selection under real authenticated sessions.
-6. Build evidence-backed opportunity reports and mission deliverables.
-7. Confirm Stripe account identity; integrate in test mode and test webhooks/idempotency.
-8. Link Vercel to the app repository only after a verified build. Keep the existing static site live until replacement is ready.
+1. Verify TypeScript, ESLint and production build on every material change.
+2. Test signup, confirmation resend, email redirect, login, logout and onboarding on the deployed preview.
+3. Confirm Supabase Auth redirect allowlist includes the preview and eventual production callback URLs.
+4. Test cross-user isolation for every user-owned table.
+5. Audit grants, RLS, functions and triggers; resolve leaked-password protection warning.
+6. Test Discover generation, shortlist and selection under real authenticated sessions.
+7. Build evidence-backed opportunity reports and mission deliverables.
+8. Confirm Stripe account identity; integrate in test mode and test webhooks/idempotency.
+9. Keep the existing production site live until the replacement is fully tested and explicitly approved.
