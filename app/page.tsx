@@ -1,3 +1,4 @@
+import Link from "next/link";
 const steps = [
   { number: "01", title: "Discover", description: "Find a business opportunity shaped around your skills, interests and resources." },
   { number: "02", title: "Define", description: "Turn a promising idea into a clear customer, problem, offer and business model." },
@@ -11,9 +12,9 @@ export default function Home() {
   return (
     <main>
       <nav className="nav shell">
-        <a className="brand" href="/" aria-label="IGNITEHUB home"><span className="brand-mark">I</span> IGNITE<span>HUB</span></a>
-        <div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a></div>
-        <a className="nav-login" href="/login">Log in <span aria-hidden="true">↗</span></a>
+        <a className="brand" href="/" aria-label="IGNITEHUB home"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link>
+        <div className="nav-links"><a href="#how-it-works">How it works</Link><a href="#journey">The journey</Link></div>
+        <a className="nav-login" href="/login">Log in <span aria-hidden="true">↗</span></Link>
       </nav>
 
       <section className="hero shell">
@@ -22,8 +23,8 @@ export default function Home() {
           <h1>From zero<br />to <em>launched.</em></h1>
           <p className="hero-lede">The business-building platform that turns your ambition into a plan — and your plan into a real business.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/discover">Discover your business <span>↗</span></a>
-            <a className="button button-quiet" href="#how-it-works">See how it works <span>↓</span></a>
+            <a className="button button-primary" href="/discover">Discover your business <span>↗</span></Link>
+            <a className="button button-quiet" href="#how-it-works">See how it works <span>↓</span></Link>
           </div>
           <div className="hero-note"><span className="note-dot" /> Start free. Build at your own pace.</div>
         </div>
@@ -60,10 +61,10 @@ export default function Home() {
       </section>
 
       <section className="cta-section shell">
-        <div className="cta-panel"><div className="eyebrow"><span className="pulse" /> YOUR FIRST MISSION</div><h2>Find the business<br />you were <em>made to build.</em></h2><p>Start with what you know. Discover what’s possible. Take the first step today.</p><a className="button button-primary" href="/discover">Start discovering <span>↗</span></a><div className="cta-orb" /></div>
+        <div className="cta-panel"><div className="eyebrow"><span className="pulse" /> YOUR FIRST MISSION</div><h2>Find the business<br />you were <em>made to build.</em></h2><p>Start with what you know. Discover what’s possible. Take the first step today.</p><a className="button button-primary" href="/discover">Start discovering <span>↗</span></Link><div className="cta-orb" /></div>
       </section>
 
-      <footer className="footer shell"><a className="brand" href="/"><span className="brand-mark">I</span> IGNITE<span>HUB</span></a><span>From zero to launched.</span><span>© {new Date().getFullYear()} IGNITEHUB</span></footer>
+      <footer className="footer shell"><a className="brand" href="/"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><span>From zero to launched.</span><span>© {new Date().getFullYear()} IGNITEHUB</span></footer>
     </main>
   );
 }
