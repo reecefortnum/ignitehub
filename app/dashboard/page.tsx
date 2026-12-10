@@ -41,6 +41,12 @@ export default async function DashboardPage() {
     <form action={signOut}><button className="signout-button">↗ Sign out</button></form>
    </div>
   </aside>
+  <nav className="mobile-app-nav" aria-label="Main navigation">
+   <Link className="mobile-nav-item selected" href="/dashboard"><span>⌂</span><small>Home</small></Link>
+   <Link className="mobile-nav-item" href="/discover"><span>✳</span><small>Discover</small></Link>
+   <Link className="mobile-nav-item" href="/missions"><span>◈</span><small>Missions</small></Link>
+   {canReview&&<Link className="mobile-nav-item" href="/review"><span>▤</span><small>Review</small></Link>}
+  </nav>
   <section className="dashboard-main">
    <header className="dash-header"><div><span className="eyebrow">YOUR COMMAND CENTRE</span><h1>Welcome back, <em>{first}.</em></h1><p>Your next move starts here.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
    <div className="stats-grid">
