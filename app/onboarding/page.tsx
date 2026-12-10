@@ -16,29 +16,29 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   if (profile?.onboarding_completed_at) redirect("/dashboard");
   const { error } = await searchParams;
 
-  return <main className="auth-shell onboarding-shell">
+  return <main className="auth-shell onboarding-shell ih-onboarding">
     <Link className="brand auth-brand" href="/"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link>
     <section className="onboarding-card">
-      <div className="eyebrow"><span className="pulse" /> PLAYER SETUP · 01 / 01</div>
-      <h1 className="auth-title">Let’s get to<br/><em>know you.</em></h1>
-      <p className="auth-description">Your answers shape the opportunities we show you. This is your starting point, not a test.</p>
+      <div className="ih-quiz-progress"><span>YOUR BUSINESS MATCH QUIZ</span><b>01 / 04</b></div>
+      <div className="eyebrow"><span className="pulse"/> NO IDEA NEEDED</div>
+      <h1 className="auth-title">Let’s find<br/><em>your thing.</em></h1>
+      <p className="auth-description">A few quick questions. We’ll use your answers to find business ideas that could fit your life.</p>
       {error && <p className="form-message error">{error}</p>}
       <form action={saveOnboarding} className="onboarding-form">
-        <label>Your name<input name="display_name" maxLength={60} placeholder="What should we call you?" required /></label>
-        <label>Your experience<textarea name="background" rows={3} maxLength={500} placeholder="Work, education, experience or anything useful..." /></label>
+        <label>First, what should we call you?<input name="display_name" maxLength={60} placeholder="Your first name" required /></label>
+        <fieldset><legend>01 · What are you into?</legend><div className="choice-grid">{interests.map(x=><label className="choice" key={x}><input type="checkbox" name="interests" value={x}/><span>{x}</span></label>)}</div></fieldset>
+        <fieldset><legend>02 · What are you good at?</legend><div className="choice-grid">{skills.map(x=><label className="choice" key={x}><input type="checkbox" name="skills" value={x}/><span>{x}</span></label>)}</div></fieldset>
         <div className="form-two">
-          <label>Starting capital (£)<input name="startup_capital_gbp" type="number" min="0" max="10000000" defaultValue="500" required /></label>
-          <label>Hours available each week<input name="hours_per_week" type="number" min="1" max="168" defaultValue="10" required /></label>
+          <label>03 · How much could you start with? (£)<input name="startup_capital_gbp" type="number" min="0" max="10000000" defaultValue="500" required /></label>
+          <label>Time each week (hours)<input name="hours_per_week" type="number" min="1" max="168" defaultValue="10" required /></label>
         </div>
-        <fieldset><legend>What are you interested in?</legend><div className="choice-grid">{interests.map(x=><label className="choice" key={x}><input type="checkbox" name="interests" value={x}/><span>{x}</span></label>)}</div></fieldset>
-        <fieldset><legend>What are your skills?</legend><div className="choice-grid">{skills.map(x=><label className="choice" key={x}><input type="checkbox" name="skills" value={x}/><span>{x}</span></label>)}</div></fieldset>
-        <fieldset><legend>Which business areas appeal to you?</legend><div className="choice-grid">{industries.map(x=><label className="choice" key={x}><input type="checkbox" name="industries" value={x}/><span>{x}</span></label>)}</div></fieldset>
-        <div className="form-two">
-          <label>Risk comfort<select name="risk_tolerance" defaultValue="balanced"><option value="low">Prefer lower risk</option><option value="balanced">Balanced approach</option><option value="high">Comfortable taking risks</option></select></label>
-          <label>Your ambition<select name="ambition" defaultValue="side_income"><option value="side_income">Extra income alongside work</option><option value="full_time">Full-time business</option><option value="scalable">Build something scalable</option><option value="explore">Explore my options</option></select></label>
-        </div>
-        <button className="button button-primary auth-submit" type="submit">Build my profile <span>↗</span></button>
+        <fieldset><legend>04 · What are you aiming for?</legend><div className="choice-grid ih-ambition-grid"><label className="choice"><input type="radio" name="ambition" value="side_income" defaultChecked/><span>Extra income</span></label><label className="choice"><input type="radio" name="ambition" value="full_time"/><span>My own full-time business</span></label><label className="choice"><input type="radio" name="ambition" value="scalable"/><span>Build something big</span></label><label className="choice"><input type="radio" name="ambition" value="explore"/><span>Just exploring</span></label></div></fieldset>
+        <input type="hidden" name="background" value=""/>
+        <input type="hidden" name="risk_tolerance" value="balanced"/>
+        {industries.map(x=><input key={x} type="hidden" name="industries" value={x}/>)}
+        <button className="button button-primary auth-submit" type="submit">Find my business ideas <span>↗</span></button>
       </form>
+      <p className="ih-quiz-foot">NO BUSINESS PLAN. NO EXPERIENCE. JUST YOU.</p>
     </section>
     <p className="auth-foot">YOUR JOURNEY. YOUR PACE.</p>
   </main>;
