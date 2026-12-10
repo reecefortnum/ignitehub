@@ -96,9 +96,19 @@ export async function chooseIdea(formData: FormData) {
   if (!userId) redirect("/login");
   const id = String(formData.get("idea_id") ?? "");
   if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/discover");
-  const { error: clearError } = await supabase.from("ideas").update({ selected: false }).eq("user_id", userId);
-  if (clearError) redirect("/discover?error=Could%20not%20update%20your%20selection.");
-  const { error } = await supabase.from("ideas").update({ selected: true, saved: true }).eq("id", id).eq("user_id", userId);
-  if (error) redirect("/discover?error=Could%20not%20select%20that%20opportunity.");
-  redirect("/discover?selected=1");
+  const { data: idea, error: ideaError } = await supabase.from("ideas").select("id,title,summary,details,business_id").eq("id",id).eq("user_id",userId).maybeSingle();
+  if (ideaError || !idea) redirect("/discover?error=That%20opportunity%20could%20not%20be%20found.");
+  let businessId = idea.business_id as string | null;
+  if (!businessId) {
+    const { data: business, error: businessError } = await supabase.from("businesses").insert({ user_id:userId, name:idea.title, current_stage:1, concept:{source_idea_id:idea.id,title:idea.title,summary:idea.summary,details:idea.details} }).select("id").single();
+    if (businessError || !business) redirect("/discover?error=Could%20not%20create%20your%20business%20workspace.");
+    businessId=business.id;
+    const {error:linkError}=await supabase.from("ideas").update({business_id:businessId}).eq("id",id).eq("user_id",userId);
+    if(linkError) redirect("/discover?error=Workspace%20created%20but%20could%20not%20be%20linked.");
+  }
+  const {error:clearError}=await supabase.from("ideas").update({selected:false}).eq("user_id",userId);
+  if(clearError) redirect("/discover?error=Could%20not%20update%20your%20selection.");
+  const {error}=await supabase.from("ideas").update({selected:true,saved:true}).eq("id",id).eq("user_id",userId);
+  if(error) redirect("/discover?error=Could%20not%20select%20that%20opportunity.");
+  redirect(`/workspace/${businessId}`);
 }
