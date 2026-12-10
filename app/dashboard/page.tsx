@@ -8,7 +8,7 @@ export default async function DashboardPage() {
  const supabase=await createClient(); const {data}=await supabase.auth.getClaims(); const userId=data?.claims?.sub; if(!userId) redirect("/login");
  const [pr,br,mr,xr]=await Promise.all([
   supabase.from("profiles").select("display_name,username,onboarding_completed_at").eq("id",userId).maybeSingle(),
-  supabase.from("businesses").select("id,name,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}).limit(1),
+  supabase.from("businesses").select("id,name,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}),
   supabase.from("missions").select("id,title,objective,xp,stage").eq("requires_purchase",false).order("stage").order("position").limit(3),
   supabase.from("xp_events").select("amount").eq("user_id",userId)
  ]);
