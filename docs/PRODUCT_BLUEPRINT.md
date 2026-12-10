@@ -24,7 +24,7 @@ The intended completion outcome is a publicly available offer with a clear price
 - Clearly separate sourced evidence, estimates, assumptions, illustrative scenarios and unknowns.
 - Profile, avatar, dashboard, introductory missions and saved progress.
 
-### Launch — £149.99 one-time
+### Launch — £69.99 one-time
 - Six-stage practical business-building journey.
 - AI guidance, missions, XP, levels, achievements, persistent workspace and deliverables.
 - No mandatory subscription.
