@@ -33,9 +33,9 @@ export async function generateOpportunities() {
   if (!userId) redirect("/login");
 
   const { data: profile } = await supabase.from("profiles")
-    .select("interests,skills,startup_capital_gbp,hours_per_week,preferred_industries")
+    .select("interests,skills,startup_capital_gbp,hours_per_week,preferred_industries,onboarding_completed_at")
     .eq("id", userId).maybeSingle();
-  if (!profile?.onboarding_completed_at && !profile?.interests) redirect("/onboarding");
+  if (!profile?.onboarding_completed_at) redirect("/onboarding");
 
   const interests = (profile?.interests ?? []) as string[];
   const skills = (profile?.skills ?? []) as string[];

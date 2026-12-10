@@ -1,0 +1,65 @@
+# IGNITEHUB technical architecture
+
+## Stack
+- Next.js 15 App Router and React 19.
+- TypeScript.
+- Tailwind CSS 4 plus authored component styles.
+- Supabase Auth and Postgres with Row Level Security.
+- Vercel hosting (deployment intentionally deferred).
+- Stripe for one-off Launch purchase (test mode only after account confirmation).
+- Server-side AI provider abstraction; no provider key in browser code.
+
+## Application boundaries
+- Public marketing routes: landing page and product information.
+- Auth routes: signup, login, PKCE callback and sign-out.
+- Onboarding: authenticated profile setup.
+- Dashboard: private founder workspace and progress overview.
+- Discover: authenticated profile-matched ideas, shortlist and selection.
+- Missions: six-stage roadmap; mission completion must be tied to evidence and server-authorised XP.
+- Future workspace: business record, deliverables, reports, mentor conversations and launch checklist.
+
+## Data model already present in Supabase
+- `profiles`: identity, onboarding preferences and leaderboard privacy settings.
+- `ideas`: user-owned concepts, batch, details, saved/selected state.
+- `reports`: user-owned report sections.
+- `businesses`: user-owned business workspace and current stage.
+- `missions`: seeded mission catalogue and purchase gating.
+- `user_missions`: user progress.
+- `xp_events`: XP ledger; read-only to end users.
+- Additional tables: avatars, deliverables, mentor_messages, levels, achievements, user_achievements, purchases, mission_reviews.
+
+## Security rules
+- Use the authenticated Supabase session and RLS for user-scoped data.
+- Never put service-role or AI provider secrets in client code.
+- Treat user metadata as profile data, never as an authorization source.
+- Do not allow the browser to award XP. Award XP only through trusted server-side workflows after checking deliverable evidence and idempotency.
+- Do not treat a user-editable mission status as proof of completion.
+- Review table grants as well as RLS policies. RLS being enabled is not by itself a complete security audit.
+- Review SECURITY DEFINER functions, EXECUTE grants, search_path and auth triggers before public release.
+- Authenticated pages must not be publicly cached or shared across sessions.
+- Validate and bound all server action inputs; scope every mutation by authenticated user ID.
+
+## Current schema contract
+The profile onboarding fields verified in the database are:
+`display_name`, `background`, `startup_capital_gbp`, `hours_per_week`, `risk_tolerance`, `ambition`, `interests`, `skills`, `preferred_industries`, `onboarding_completed_at`.
+
+The `ideas` table has `user_id`, `batch_id`, `title`, `summary`, `details` (jsonb), `saved`, `selected`, and optional `business_id`.
+
+The `reports` table has owner, idea reference and JSONB `sections`. Its current RLS policy is SELECT-only, so report writes need a trusted workflow/policy decision before implementation.
+
+## Environment variables
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_SITE_URL`
+- Future server-only AI key (provider-specific; never NEXT_PUBLIC).
+- Future Stripe test secret and webhook secret (server-only).
+
+## Build and release gates
+1. Verify TypeScript, ESLint and production build.
+2. Test signup, email confirmation, login, logout and onboarding.
+3. Test cross-user isolation for every user-owned table.
+4. Audit grants, RLS, functions and triggers.
+5. Test Discover generation, shortlist and selection under real authenticated sessions.
+6. Build evidence-backed opportunity reports and mission deliverables.
+7. Confirm Stripe account identity; integrate in test mode and test webhooks/idempotency.
+8. Link Vercel to the app repository only after a verified build. Keep the existing static site live until replacement is ready.
