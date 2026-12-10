@@ -1,70 +1,93 @@
 import Link from "next/link";
-const steps = [
-  { number: "01", title: "Discover", description: "Find a business opportunity shaped around your skills, interests and resources." },
-  { number: "02", title: "Define", description: "Turn a promising idea into a clear customer, problem, offer and business model." },
-  { number: "03", title: "Build", description: "Create the foundations: pricing, costs, brand and the way your business will operate." },
-  { number: "04", title: "Validate", description: "Test your assumptions with real people before committing to the full launch." },
-  { number: "05", title: "Prepare", description: "Bring your marketing, sales, operations and launch checklist together." },
-  { number: "06", title: "Launch", description: "Open your business to customers with a practical route to enquiries and payments." },
+import Reveal from "./components/Reveal";
+
+const stages = [
+  { number: "01", icon: "💡", title: "Find your thing", copy: "Get business ideas that actually fit you.", tag: "DISCOVER" },
+  { number: "02", icon: "🎯", title: "Make it make sense", copy: "Work out who it's for and why they'd care.", tag: "DEFINE" },
+  { number: "03", icon: "🛠️", title: "Build the basics", copy: "Shape your offer, price and brand.", tag: "BUILD" },
+  { number: "04", icon: "🗣️", title: "See if people want it", copy: "Talk to real people. Get real feedback.", tag: "VALIDATE" },
+  { number: "05", icon: "🚀", title: "Get launch-ready", copy: "Sort your socials, setup and first customers plan.", tag: "PREPARE" },
+  { number: "06", icon: "🏁", title: "Open your doors", copy: "Put your business out there and start taking enquiries.", tag: "LAUNCH" },
 ];
 
 export default function Home() {
   return (
-    <main>
+    <main className="site-main">
       <nav className="nav shell">
-        <Link className="brand" href="/" aria-label="IGNITEHUB home"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link>
-        <div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a></div>
-        <a className="nav-login" href="/login">Log in <span aria-hidden="true">↗</span></a>
+        <Link className="brand" href="/" aria-label="IGNITEHUB home"><span className="brand-mark">I</span><span>IGNITE<span className="brand-muted">HUB</span></span></Link>
+        <div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">Your journey</a></div>
+        <Link className="nav-login" href="/login">Log in <span aria-hidden="true">↗</span></Link>
       </nav>
 
       <section className="hero shell">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse" /> YOUR NEXT CHAPTER STARTS HERE</div>
-          <h1>From zero<br />to <em>launched.</em></h1>
-          <p className="hero-lede">The business-building platform that turns your ambition into a plan — and your plan into a real business.</p>
+          <div className="eyebrow"><span className="pulse" /> YOUR IDEA. YOUR NEXT LEVEL.</div>
+          <h1>Got an idea?<br /><em>Let’s make it real.</em></h1>
+          <p className="hero-lede">Turn that “one day” business idea into something real. We’ll help you figure it out, build it and get it ready for customers.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/discover">Discover your business <span>↗</span></a>
-            <a className="button button-quiet" href="#how-it-works">See how it works <span>↓</span></a>
+            <Link className="button button-primary" href="/discover">Find my business idea <span>↗</span></Link>
+            <a className="button button-quiet" href="#how-it-works">Show me how <span>↓</span></a>
           </div>
-          <div className="hero-note"><span className="note-dot" /> Start free. Build at your own pace.</div>
+          <div className="hero-note"><span className="note-dot" /> Free to start. No business experience needed.</div>
+          <div className="hero-social-proof"><span className="tiny-avatars"><i>✦</i><i>⚡</i><i>✳</i></span><span>Big ideas start small.</span></div>
         </div>
 
-        <div className="hero-visual" aria-label="Illustration of the IGNITEHUB business-building dashboard">
-          <div className="visual-glow" />
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="dashboard-card">
-            <div className="dash-top"><div className="dash-brand"><span className="mini-mark">I</span> IGNITEHUB</div><span className="dash-status">YOUR JOURNEY</span></div>
-            <div className="dash-greeting">YOUR NEXT MOVE</div>
-            <div className="dash-title">Build something<br /><span>that’s yours.</span></div>
-            <div className="dash-progress"><div><span>YOUR PROGRESS</span><strong>01 <small>/ 06</small></strong></div><div className="progress-track"><i /></div></div>
-            <div className="dash-mission"><div className="mission-icon">✳</div><div><span>FIRST MISSION</span><strong>Find your opportunity</strong><small>Discover a business worth building.</small></div><span className="mission-arrow">↗</span></div>
+        <div className="hero-visual" aria-label="Illustration of an IGNITEHUB player dashboard">
+          <div className="visual-spark spark-one">✦</div><div className="visual-spark spark-two">✳</div><div className="visual-spark spark-three">✧</div>
+          <div className="hero-halo" />
+          <div className="hero-art-card">
+            <div className="art-top"><span className="art-logo"><b>I</b> IGNITEHUB</span><span className="online-pill"><i /> YOUR WORLD</span></div>
+            <div className="avatar-scene">
+              <div className="scene-sun" /><div className="scene-mountain mountain-back" /><div className="scene-mountain mountain-front" />
+              <div className="character"><div className="character-hair" /><div className="character-head"><i /><i /><b /></div><div className="character-body"><span /></div><div className="character-arm" /></div>
+              <div className="scene-flag">✦</div>
+              <div className="scene-caption"><span>NEW ADVENTURE</span><strong>Your story starts here.</strong></div>
+            </div>
+            <div className="art-progress">
+              <div className="progress-label"><span>YOUR FIRST QUEST</span><b>0 / 6</b></div>
+              <div className="progress-track"><i /></div>
+              <div className="quest-row"><span className="quest-icon">💡</span><span><b>Find your business idea</b><small>Let's find something that fits you.</small></span><span className="quest-arrow">↗</span></div>
+            </div>
           </div>
-          <div className="floating-chip chip-top"><span className="chip-icon">✦</span><div><strong>YOUR POTENTIAL</strong><small>Starts with one idea.</small></div></div>
-          <div className="floating-chip chip-bottom"><span className="chip-level">01</span><div><strong>LEVEL ONE</strong><small>Every move counts.</small></div></div>
-          <div className="visual-caption">A new way to build your future.</div>
+          <div className="float-card float-xp"><span className="xp-gem">✦</span><span><b>+100 XP</b><small>First steps!</small></span></div>
+          <div className="float-card float-level"><span className="level-badge">01</span><span><b>LEVEL ONE</b><small>Every founder starts here.</small></span></div>
+          <div className="visual-caption">YOUR BUSINESS JOURNEY STARTS HERE</div>
         </div>
-        <div className="hero-bottom"><span>IDEA → OPPORTUNITY → BUSINESS</span><span>BUILT FOR THE AMBITIOUS</span></div>
+        <div className="hero-bottom"><span>IDEA <i>✦</i> BUILD <i>✦</i> LAUNCH</span><span>MADE FOR FIRST-TIME FOUNDERS</span></div>
       </section>
 
       <section className="intro-section" id="how-it-works">
         <div className="shell intro-grid">
-          <div><div className="eyebrow">MORE THAN AN IDEA GENERATOR</div><h2>Stop wondering<br />what if. Start <em>building.</em></h2></div>
-          <div className="intro-copy"><p>Starting a business can feel overwhelming when you don’t know where to begin. IGNITEHUB gives you the structure, guidance and momentum to move forward — one meaningful step at a time.</p><p>Think of it as your business journey, with an AI mentor in your corner and real progress you can see.</p></div>
+          <Reveal className="intro-heading"><div className="eyebrow">NO CLUE WHERE TO START? PERFECT.</div><h2>You bring the idea.<br />We’ll bring the <em>game plan.</em></h2></Reveal>
+          <Reveal className="intro-copy" delay={120}><p>Starting a business can feel like a lot. What do you sell? Who buys it? How much money do you need?</p><p>IGNITEHUB breaks the big stuff into small, doable missions. You’ll always know what to do next — and why it matters.</p><div className="mini-promise"><span>✓</span> No experience needed <span>✓</span> One step at a time</div></Reveal>
         </div>
       </section>
 
       <section className="journey-section shell" id="journey">
-        <div className="section-heading"><div><div className="eyebrow">THE IGNITEHUB METHOD</div><h2>Six stages. <em>One launch.</em></h2></div><p>Not another course to watch.<br />A business to build.</p></div>
+        <Reveal className="section-heading"><div><div className="eyebrow">THE SIX-LEVEL JOURNEY</div><h2>Small steps.<br /><em>Big main-character energy.</em></h2></div><p>Six stages. Loads of little wins.<br />One real business at the end.</p></Reveal>
         <div className="steps-grid">
-          {steps.map((step) => <article className="step-card" key={step.number}><span className="step-number">{step.number}</span><span className="step-line" /><h3>{step.title}</h3><p>{step.description}</p></article>)}
+          {stages.map((stage, index) => <Reveal className="step-card" delay={index * 75} key={stage.number}><div className="step-card-top"><span className="step-icon">{stage.icon}</span><span className="step-number">LEVEL {stage.number}</span></div><span className="step-tag">{stage.tag}</span><h3>{stage.title}</h3><p>{stage.copy}</p><span className="step-arrow">↗</span></Reveal>)}
+        </div>
+      </section>
+
+      <section className="feature-band">
+        <div className="shell feature-grid">
+          <Reveal className="feature-copy"><div className="eyebrow">YOUR OWN LITTLE CORNER OF THE INTERNET</div><h2>Build your character.<br /><em>Build your business.</em></h2><p>Pick your avatar, earn XP for real progress and watch your idea turn into a proper business. This is your journey — make it yours.</p><Link className="text-link" href="/signup">I’m ready. Let’s go <span>↗</span></Link></Reveal>
+          <Reveal className="profile-card" delay={130}>
+            <div className="profile-top"><span>YOUR PLAYER CARD</span><span className="profile-menu">•••</span></div>
+            <div className="profile-avatar"><div className="avatar-glow" /><div className="avatar-person"><i /><b /><span /></div><span className="avatar-star">✦</span></div>
+            <div className="profile-name">THE FUTURE FOUNDER</div><div className="profile-rank">LEVEL 01 · THE BEGINNING</div>
+            <div className="profile-xp"><span>EXPERIENCE</span><b>100 <small>/ 500 XP</small></b></div><div className="profile-track"><i /></div>
+            <div className="profile-stats"><div><b>01</b><span>QUESTS DONE</span></div><div><b>06</b><span>LEVELS AHEAD</span></div><div><b>∞</b><span>POSSIBILITIES</span></div></div>
+          </Reveal>
         </div>
       </section>
 
       <section className="cta-section shell">
-        <div className="cta-panel"><div className="eyebrow"><span className="pulse" /> YOUR FIRST MISSION</div><h2>Find the business<br />you were <em>made to build.</em></h2><p>Start with what you know. Discover what’s possible. Take the first step today.</p><a className="button button-primary" href="/discover">Start discovering <span>↗</span></a><div className="cta-orb" /></div>
+        <Reveal className="cta-panel"><div className="cta-decoration">✦</div><div className="eyebrow"><span className="pulse" /> YOUR FIRST QUEST IS WAITING</div><h2>Stop saying<br />“one day”. <em>Start today.</em></h2><p>You don’t need the perfect idea or loads of money. Just start with you. We’ll take it from there.</p><Link className="button button-primary" href="/discover">Let’s find my idea <span>↗</span></Link><div className="cta-orbit orbit-a" /><div className="cta-orbit orbit-b" /></Reveal>
       </section>
 
-      <footer className="footer shell"><Link className="brand" href="/"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><span>From zero to launched.</span><span>© {new Date().getFullYear()} IGNITEHUB</span></footer>
+      <footer className="footer shell"><Link className="brand" href="/"><span className="brand-mark">I</span><span>IGNITE<span className="brand-muted">HUB</span></span></Link><span>From “one day” to day one.</span><span>© {new Date().getFullYear()} IGNITEHUB</span></footer>
     </main>
   );
 }
