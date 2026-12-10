@@ -59,7 +59,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
         {step === 3 && <div className="ih-quiz-panel ih-quiz-final">
           <label>What could you start with?<span className="ih-input-prefix">£<input type="number" min="0" max="10000000" value={capital} onChange={(event)=>setCapital(event.target.value)} required/></span></label>
           <label>How much time each week?<span className="ih-input-suffix"><input type="number" min="1" max="168" value={hours} onChange={(event)=>setHours(event.target.value)} required/> hours</span></label>
-          <fieldset><legend>What&apos;s the big goal?</legend><div className="ih-ambition-options">{[["side_hustle","Earn extra income"],["full_time","Work for myself"],["scalable","Build something big"],["replace_income","See what's possible"]].map(([value,label])=><button type="button" key={value} className={ambition===value?"ih-quiz-choice active":"ih-quiz-choice"} onClick={()=>setAmbition(value)}><span>{ambition===value?"✓":"○"}</span>{label}</button>)}</div></fieldset>
+          <fieldset><legend>What&apos;s the big goal?</legend><div className="ih-ambition-options">{[["side_hustle","Earn extra income"],["full_time","Work for myself"],["scalable","Build something big"],["replace_income","Replace my income"],["exit","Build to sell"]].map(([value,label])=><button type="button" key={value} className={ambition===value?"ih-quiz-choice active":"ih-quiz-choice"} onClick={()=>setAmbition(value)}><span>{ambition===value?"✓":"○"}</span>{label}</button>)}</div></fieldset>
         </div>}
         <div className="ih-quiz-controls">
           {step > 0 && <button type="button" className="ih-quiz-back" onClick={()=>setStep((current)=>current-1)}>← Back</button>}
