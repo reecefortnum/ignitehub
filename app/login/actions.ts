@@ -77,7 +77,7 @@ export async function requestPasswordReset(formData: FormData) {
   if (!baseUrl) redirect("/forgot-password?error=Password%20reset%20is%20temporarily%20unavailable");
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${baseUrl.replace(/\\/$/, "")}/auth/callback?next=/reset-password`,
+    redirectTo: `${baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl}/auth/callback?next=/reset-password`,
   });
   if (error) redirect("/forgot-password?error=We%20could%20not%20send%20a%20reset%20link.%20Please%20try%20again.");
   redirect("/forgot-password?message=If%20an%20account%20exists%20for%20that%20email,%20a%20password%20reset%20link%20has%20been%20sent.");
