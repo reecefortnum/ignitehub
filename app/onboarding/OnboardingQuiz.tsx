@@ -6,7 +6,6 @@ import { saveOnboarding } from "./actions";
 
 const interestOptions = ["Technology","Fitness","Fashion","Food & drink","Beauty","Cars","Property","Media & content","Home & lifestyle","Sport"];
 const skillOptions = ["Sales","Marketing","Communication","Design","Technology","Operations","Making things","Customer service","Leadership","Project management"];
-const industryOptions = ["Digital products","E-commerce","Services","Food & drink","Fitness & wellbeing","Creative & media","Trades & local services","Technology"];
 const steps = [
   { title: "A little about you", subtitle: "First, what should we call you?" },
   { title: "What makes you tick?", subtitle: "Pick the things you enjoy." },
@@ -51,7 +50,6 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
         <input type="hidden" name="ambition" value={ambition}/>
         <input type="hidden" name="background" value=""/>
         <input type="hidden" name="risk_tolerance" value="medium"/>
-        {industryOptions.map((value)=><input key={value} type="hidden" name="industries" value={value}/>)}
 
         {step === 0 && <div className="ih-quiz-panel"><label>What should we call you?<input value={name} onChange={(event)=>setName(event.target.value)} maxLength={60} placeholder="Your first name" autoComplete="given-name" required/></label><p className="ih-quiz-hint">We&apos;ll use this to make your workspace feel like yours.</p></div>}
         {step === 1 && <div className="ih-quiz-panel"><div className="ih-quiz-choice-grid">{interestOptions.map((value)=><button type="button" key={value} className={interests.includes(value)?"ih-quiz-choice active":"ih-quiz-choice"} onClick={()=>toggle(value,interests,setInterests)}><span>{interests.includes(value)?"✓":"＋"}</span>{value}</button>)}</div><p className="ih-quiz-hint">Choose at least one. You can change this later.</p></div>}
