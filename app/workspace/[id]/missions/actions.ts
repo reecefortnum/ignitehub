@@ -38,3 +38,16 @@ export async function saveMissionWork(formData:FormData){
  }
  redirect("/workspace/"+businessId+"/missions/"+missionId+"?saved=1");
 }
+
+export async function submitMissionForReview(formData:FormData){
+ const supabase=await createClient();
+ const {data:auth}=await supabase.auth.getClaims();
+ const userId=auth?.claims?.sub;
+ if(!userId)redirect("/login");
+ const businessId=String(formData.get("business_id")??"");
+ const missionId=String(formData.get("mission_id")??"");
+ if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionGuides[missionId])redirect("/dashboard");
+ const {error}=await supabase.rpc("submit_mission_for_review",{p_business_id:businessId,p_mission_id:missionId});
+ if(error)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=submit");
+ redirect("/workspace/"+businessId+"/missions/"+missionId+"?submitted=1");
+}
