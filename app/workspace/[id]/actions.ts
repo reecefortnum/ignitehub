@@ -31,8 +31,8 @@ export async function saveFounderToolkit(formData: FormData) {
  const num=(key:string)=>{const n=Number(formData.get(key));return Number.isFinite(n)&&n>=0?Math.min(n,100000000):0};
  const content={version:1,business_name:get("business_name",80),customer:get("customer",1000),problem:get("problem",1500),offer:get("offer",1500),positioning:get("positioning",1500),customer_feedback:get("customer_feedback",2000),marketing_channel:get("marketing_channel",1000),target_launch_date:get("target_launch_date",20),pricing:{selling_price:num("selling_price"),variable_cost:num("variable_cost"),monthly_fixed_costs:num("monthly_fixed_costs"),startup_costs:num("startup_costs"),target_monthly_sales:num("target_monthly_sales")},updated_at:new Date().toISOString()};
  if(deliverableId && /^[0-9a-f-]{36}$/i.test(deliverableId)) {
-  const {error}=await supabase.from("deliverables").update({content,title:"Founder toolkit · "+(content.business_name||"Business plan")}).eq("id",deliverableId).eq("business_id",businessId).eq("user_id",userId).eq("type","founder_toolkit");
-  if(error) redirect("/workspace/"+businessId+"/toolkit?error=Could%20not%20save%20your%20toolkit.");
+  const {data:updated,error}=await supabase.from("deliverables").update({content,title:"Founder toolkit · "+(content.business_name||"Business plan"),updated_at:new Date().toISOString()}).eq("id",deliverableId).eq("business_id",businessId).eq("user_id",userId).eq("type","founder_toolkit").select("id").maybeSingle();
+  if(error||!updated) redirect("/workspace/"+businessId+"/toolkit?error=Could%20not%20save%20your%20toolkit.");
  } else {
   const {error}=await supabase.from("deliverables").insert({user_id:userId,business_id:businessId,type:"founder_toolkit",title:"Founder toolkit · "+(content.business_name||"Business plan"),content});
   if(error) redirect("/workspace/"+businessId+"/toolkit?error=Could%20not%20save%20your%20toolkit.");
