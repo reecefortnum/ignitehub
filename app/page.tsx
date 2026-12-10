@@ -46,7 +46,7 @@ export default function Home() {
             <div className="art-progress">
               <div className="progress-label"><span>YOUR FIRST QUEST</span><b>0 / 6</b></div>
               <div className="progress-track"><i /></div>
-              <div className="quest-row"><span className="quest-icon">💡</span><span><b>Find your business idea</b><small>Let's find something that fits you.</small></span><span className="quest-arrow">↗</span></div>
+              <div className="quest-row"><span className="quest-icon">💡</span><span><b>Find your business idea</b><small>Let&apos;s find something that fits you.</small></span><span className="quest-arrow">↗</span></div>
             </div>
           </div>
           <div className="float-card float-xp"><span className="xp-gem">✦</span><span><b>+100 XP</b><small>First steps!</small></span></div>
