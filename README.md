@@ -7,7 +7,7 @@ IGNITEHUB is an AI-powered business-building platform. It helps people discover 
 ## Product model
 
 - **Discover — Free:** personalised business ideas and an opportunity report.
-- **Launch — £149.99 one-time:** a guided six-stage business-building journey.
+- **Launch — £69.99 one-time:** the complete six-stage business-building journey, practical founder toolkit and downloadable launch plan.
 - No mandatory subscription in the initial product.
 - No promise or guarantee of sales, revenue or profit.
 
