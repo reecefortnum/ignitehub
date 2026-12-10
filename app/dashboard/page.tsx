@@ -7,7 +7,9 @@ import { signOut } from "@/app/login/actions";
 export default async function DashboardPage() {
  const supabase=await createClient();
  const {data}=await supabase.auth.getClaims();
- const userId=data?.claims?.sub;
+ const claims=data?.claims as {sub?:string;app_metadata?:{role?:string}}|undefined;
+ const userId=claims?.sub;
+ const canReview=["admin","reviewer"].includes(claims?.app_metadata?.role??"");
  if(!userId) redirect("/login");
  const [pr,br,mr,xr,lr]=await Promise.all([
   supabase.from("profiles").select("display_name,username,onboarding_completed_at").eq("id",userId).maybeSingle(),
@@ -31,6 +33,7 @@ export default async function DashboardPage() {
    <Link className="side-link active" href="/dashboard">⌂　Overview</Link>
    <Link className="side-link" href="/discover">✳　Discover</Link>
    <Link className="side-link" href="/missions">◈　Missions</Link>
+   {canReview&&<Link className="side-link" href="/review">▤　Mission review desk</Link>}
    <div className="side-bottom">
     <div className="side-level">LEVEL {String(currentLevel?.level??1).padStart(2,"0")} <span>{(currentLevel?.name??"BEGINNER").toUpperCase()}</span></div>
     <div className="side-xp"><i style={{width:xpProgress+"%"}}/></div>
