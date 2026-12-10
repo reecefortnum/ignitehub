@@ -31,3 +31,18 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/");
 }
+
+export async function resendConfirmation(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email) redirect("/signup?error=Enter%20your%20email%20address%20first");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: {
+      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback?next=/onboarding`,
+    },
+  });
+  if (error) redirect("/signup?error=We%20could%20not%20resend%20the%20email.%20Please%20wait%20a%20moment%20and%20try%20again.");
+  redirect("/signup?message=If%20your%20account%20needs%20confirmation,%20a%20new%20email%20has%20been%20requested.%20Check%20your%20inbox%20and%20spam.");
+}

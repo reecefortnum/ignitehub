@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { signUp } from "../login/actions";
+import { signUp, resendConfirmation } from "../login/actions";
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const { error, message } = await searchParams;
@@ -15,6 +15,12 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
         <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
         <label>Create password<input name="password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required/></label>
         <button className="button button-primary auth-submit" type="submit">Create free account <span>↗</span></button>
+      </form>
+      <form action={resendConfirmation} className="auth-resend-form">
+        <label>Already signed up? Resend your confirmation email
+          <input name="email" type="email" autoComplete="email" placeholder="Enter your email again" required/>
+        </label>
+        <button className="button button-outline auth-resend-button" type="submit">Resend confirmation email</button>
       </form>
       <p className="auth-legal">By continuing, you agree to use IGNITEHUB responsibly. Business outcomes are never guaranteed.</p>
       <p className="auth-switch">Already have an account? <Link href="/login">Log in</Link></p>
