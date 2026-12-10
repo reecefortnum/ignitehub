@@ -42,12 +42,23 @@ export async function generateOpportunities() {
   const capital = profile?.startup_capital_gbp ?? 0;
   const hours = profile?.hours_per_week ?? 0;
 
-  const ranked = catalogue.map((idea) => {
+  // Avoid repeating the immediately previous set. The catalogue is deliberately
+  // small for the MVP, so rotate through unseen concepts before recycling any.
+  const { data: recentIdeas } = await supabase.from("ideas")
+    .select("title,created_at")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(3);
+  const recentlyShown = new Set((recentIdeas ?? []).map((row) => row.title));
+  let candidates = catalogue.filter((idea) => !recentlyShown.has(idea.title));
+  if (candidates.length < 3) candidates = catalogue;
+
+  const ranked = candidates.map((idea) => {
     const interestScore = idea.interests.filter((x) => interests.includes(x)).length * 3;
     const skillScore = idea.skills.filter((x) => skills.includes(x)).length * 2;
     const resourceScore = (capital >= idea.capital ? 2 : capital >= idea.capital / 2 ? 1 : 0) + (hours >= idea.hours ? 2 : hours >= 3 ? 1 : 0);
-    return { idea, score: interestScore + skillScore + resourceScore };
-  }).sort((a, b) => b.score - a.score).slice(0, 3);
+    return { idea, score: interestScore + skillScore + resourceScore, tieBreak: Math.random() };
+  }).sort((a, b) => b.score - a.score || a.tieBreak - b.tieBreak).slice(0, 3);
 
   const batchId = crypto.randomUUID();
   const rows = ranked.map(({ idea, score }) => ({
