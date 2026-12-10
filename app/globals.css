@@ -94,3 +94,18 @@ h2 { margin: 20px 0 0; font-size: clamp(38px, 5vw, 57px); line-height: 1.04; let
   .shell { width: calc(100% - 36px); }.hero { padding-top: 68px; }.hero-actions { align-items: flex-start; flex-direction: column; gap: 8px; }.hero-visual { height: 355px; margin-left: -8px; margin-right: -8px; }.dashboard-card { padding: 18px; }.dash-title { font-size: 29px; }.chip-top { right: 0; top: 18px; }.chip-bottom { left: 0; bottom: 20px; }.floating-chip { padding: 9px; }.orbit-one { width: 380px; }.orbit-two { width: 340px; }
   .hero-bottom { font-size: 6px; letter-spacing: .1em; }.steps-grid { grid-template-columns: 1fr; }.step-card { min-height: 165px; }.footer { gap: 12px; flex-wrap: wrap; padding: 22px 0; }.footer > span:nth-child(2) { display: none; }
 }
+
+.auth-shell { min-height: 100vh; width: min(100% - 48px, 1080px); margin: 0 auto; padding: 32px 0 70px; }
+.auth-card { width: min(100%, 480px); margin: 9vh auto 0; padding: 42px; background: linear-gradient(145deg,#17191d,#101114); border: 1px solid var(--line); box-shadow: 0 25px 80px rgba(0,0,0,.35); }
+.auth-title { margin: 23px 0 14px; font-size: clamp(46px,7vw,65px); line-height: .98; letter-spacing: -.07em; }
+.auth-copy { color: #9a9c9f; font-size: 13px; line-height: 1.8; }
+.auth-form { display: grid; gap: 10px; margin-top: 27px; }
+.auth-form label { margin-top: 8px; color: #c7c6c2; font-size: 10px; font-weight: 700; }
+.auth-form input { width: 100%; height: 46px; padding: 0 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 0; outline: none; background: #0c0d0f; color: var(--text); font: inherit; }
+.auth-form input:focus { border-color: var(--orange); }
+.auth-submit { width: 100%; margin-top: 14px; border: 0; cursor: pointer; font: inherit; font-size: 11px; }
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+.auth-foot { margin: 24px 0 0; color: #85878a; font-size: 11px; text-align: center; }.auth-foot a { color: var(--orange-soft); }
+.form-message { color: var(--orange-soft); font-size: 11px; line-height: 1.6; }
+.discover-card { width: min(100%, 560px); }.discover-points { margin: 28px 0; border-top: 1px solid var(--line); }.discover-points p { display: flex; gap: 16px; padding: 15px 0; margin: 0; border-bottom: 1px solid var(--line); color: #c4c4c1; font-size: 11px; }.discover-points span { color: var(--orange); font-weight: 800; }
+@media(max-width:520px) { .auth-shell { width: calc(100% - 36px); }.auth-card { margin-top: 7vh; padding: 27px 22px; } }
