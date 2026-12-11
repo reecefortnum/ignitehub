@@ -38,3 +38,5 @@
 @keyframes ih-step-pulse{50%{box-shadow:0 0 0 12px #ffad8200,0 0 28px #ffad8244}}
 @media(max-width:600px){.ih-step-form{min-height:410px;margin-top:25px}.ih-step-options{grid-template-columns:1fr}.ih-step-options button{min-height:58px}.ih-step-top h2{font-size:18px}.ih-step-question h3{font-size:28px}.ih-step-controls button{min-height:49px}.mission-editor{padding:16px}}
 @media(prefers-reduced-motion:reduce){.ih-step-question,.ih-step-locked>span{animation:none}.ih-step-progress i,.ih-step-options button,.ih-step-controls button,.ih-step-dots button{transition:none}}
+
+.mission-work-grid{grid-template-columns:minmax(0,1fr);max-width:790px;margin:0 auto}.mission-work-hero{max-width:790px;margin:0 auto}.mission-work-back{max-width:790px;margin:0 auto}.mission-work-nav{max-width:790px;margin:0 auto}.mission-work-footer{max-width:790px;margin:0 auto}
