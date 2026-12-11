@@ -14,6 +14,7 @@ export async function reviewSubmission(formData:FormData) {
  const decision=String(formData.get("decision")??"");
  const feedback=String(formData.get("feedback")??"").trim().slice(0,2000);
  if(!/^[0-9a-f-]{36}$/i.test(id)||(decision!=="approved"&&decision!=="revision_required")) redirect("/review");
+ if(decision==="revision_required"&&!feedback) redirect("/review?error=feedback");
  const {error}=await supabase.rpc("review_mission_submission",{p_submission_id:id,p_decision:decision,p_feedback:feedback});
  if(error) redirect("/review?error=1");
  revalidatePath("/review");
