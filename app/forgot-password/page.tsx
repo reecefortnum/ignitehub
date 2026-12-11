@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { sendPasswordReset } from "./actions";
+import { requestPasswordReset as sendPasswordReset } from "../login/actions";
 
 export default async function ForgotPasswordPage({searchParams}:{searchParams:Promise<{error?:string;message?:string}>}) {
  const query=await searchParams;
