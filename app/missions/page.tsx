@@ -29,7 +29,8 @@ export default async function MissionsPage() {
  const progressById=new Map((progress??[]).map(item=>[item.mission_id,item.status]));
  const allMissions=missions??[];
  const freeMissions=allMissions.filter(m=>!m.requires_purchase);
- const completedCount=(progress??[]).filter(item=>item.status==="completed").length;
+ const freeMissionIds=new Set(freeMissions.map(m=>m.id));
+ const completedCount=(progress??[]).filter(item=>item.status==="completed"&&freeMissionIds.has(item.mission_id)).length;
  const business=businesses?.[0];
  const hasLaunchAccess=(purchases??[]).length>0;
  const journey=stages.map(stage=>{
