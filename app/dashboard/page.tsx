@@ -54,7 +54,7 @@ export default async function DashboardPage() {
    </div>
   </aside>
   <section className="dashboard-main">
-   <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let's get your business moving.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
+   <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let&apos;s get your business moving.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
    <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link></nav>
    <section className="dash-next-card">
     <div className="dash-next-copy"><span className="eyebrow"><i/> YOUR NEXT MOVE</span><h2>{business?"Keep building momentum.":"Your idea is closer than you think."}</h2><p>{business?"Pick up where you left off and turn the next part of your plan into action.":"We'll use what you told us to find opportunities that fit your interests, strengths, time and starting budget."}</p><Link className="button button-primary" href={nextHref}>{nextLabel} <span>↗</span></Link></div>
