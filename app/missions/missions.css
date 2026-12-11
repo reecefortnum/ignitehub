@@ -37,3 +37,7 @@
 .journey-next-step>span:last-child{font-size:10px;color:#ffc09b;white-space:nowrap}
 @media(max-width:540px){.journey-overview{padding:19px;border-radius:17px}.journey-overview-top{gap:8px}.journey-overview-top p{font-size:11px}.journey-overview-bottom{gap:8px}.journey-overview-bottom strong{font-size:17px}.journey-overview-bottom small{font-size:6px}.journey-next-step{padding:12px}.journey-next-step strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.journey-next-step{transition:none}.journey-next-step:hover{transform:none}}
+
+.stage-card.is-current-stage{border-color:#ffad8245;box-shadow:0 18px 55px #0002,0 0 0 1px #ffad8210}
+.stage-card.is-current-stage .stage-heading>div>span{color:#ffb58e}
+.stage-card.is-current-stage .stage-heading>small{color:#ffc09b;background:#ff9a6514;border:1px solid #ffad8238;border-radius:99px;padding:6px 9px}
