@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./auth.css";
 import ScrollToTop from "./components/ScrollToTop";
+import XPRewardToast from "./components/XPRewardToast";
 
 export const metadata: Metadata = {
   title: "IGNITEHUB — From zero to launched",
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ScrollToTop />{children}</body></html>;
+  return <html lang="en"><body><ScrollToTop /><XPRewardToast />{children}</body></html>;
 }
