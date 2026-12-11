@@ -183,3 +183,19 @@ label{font-size:15px!important;line-height:1.5}
 @keyframes ih-xp-twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
 @media(max-width:560px){.ih-xp-toast{top:12px;width:calc(100vw - 24px);padding:13px 15px}.ih-xp-burst{width:43px;height:43px}}
 @media(prefers-reduced-motion:reduce){.ih-xp-toast,.ih-xp-burst,.ih-xp-burst span,.ih-xp-burst i,.ih-xp-burst b,.ih-xp-burst em,.ih-xp-spark,.ih-xp-toast:after{animation:none!important}}
+
+
+/* App-wide motion language: tactile controls, soft entrances and progress feedback */
+@keyframes ih-reveal-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ih-tap-ring{0%{box-shadow:0 0 0 0 #ff9a6455}100%{box-shadow:0 0 0 12px #ff9a6400}}
+@keyframes ih-progress-glow{0%,100%{filter:drop-shadow(0 0 0 #ff9a6400)}50%{filter:drop-shadow(0 0 7px #ff9a64aa)}}
+@keyframes ih-orbit-drift{to{transform:rotate(360deg)}}
+button,.button,[role=button]{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s}
+button:active,.button:active,[role=button]:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #ffb18a;outline-offset:4px}
+.ih-stage-detail{animation:ih-reveal-up .42s cubic-bezier(.16,1,.3,1) both}
+.ih-stage-node.active .ih-stage-node-icon{animation:ih-tap-ring 1.5s ease-out infinite}
+.dash-journey-track i,.dash-level-track i,.side-xp i{animation:ih-progress-glow 2.8s ease-in-out infinite}
+.ih-onboard-preset,.ih-stage-node,.ih-stage-mission,.dash-stage,.workspace-card{transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .22s,background .22s,box-shadow .22s}
+.ih-onboard-preset:active,.ih-stage-node:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
