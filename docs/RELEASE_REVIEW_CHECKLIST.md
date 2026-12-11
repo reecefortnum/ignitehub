@@ -24,6 +24,8 @@
 - [ ] Create a trusted reviewer account with the reviewer app-metadata role; verify ordinary founders cannot open /review or call reviewer RPCs.
 - [ ] Verify owners can read only their own enquiries, mission submissions and progress.
 - [ ] Verify anonymous visitors can read only published business-page fields and cannot query the enquiries table.
+- [ ] Verify business owners can delete enquiry records and the public form clearly explains how enquiry details are shared and stored.
+- [ ] Finalise and publish the platform privacy notice, terms, cookie disclosures and data-retention details; confirm the legal operator/contact details and explain each business owner\u2019s responsibility for customer enquiries.
 - [ ] Enable Supabase Auth leaked-password protection.
 - [ ] Review Supabase security warnings for the intentionally public, narrow business-page RPCs; confirm all exposed SECURITY DEFINER functions retain empty search paths and their role/ownership checks.
 - [ ] Confirm the preview and production projects use the intended Supabase environment and no test payment can unlock production access.
