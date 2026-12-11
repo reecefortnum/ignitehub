@@ -49,3 +49,14 @@
 @media(prefers-reduced-motion:reduce){.workspace-shell .mission-work-card{transition:none}}
 
 .workspace-shell .mission-pending-note{margin-top:9px;padding:11px 12px;border:1px solid #ffb18a30;border-radius:10px;background:#ff925b0c;color:#ffbd9a;font-size:10px;font-weight:850;letter-spacing:.03em}
+
+.workspace-shell .mission-choice-field{min-width:0;margin:0;padding:0;border:0}
+.workspace-shell .mission-choice-field legend{margin-bottom:9px;color:#c5c6cc;font-size:10px;font-weight:850}
+.workspace-shell .mission-choice-field>div{display:flex;flex-wrap:wrap;gap:7px}
+.workspace-shell .mission-choice-field label{position:relative;cursor:pointer}
+.workspace-shell .mission-choice-field input{position:absolute;opacity:0;pointer-events:none}
+.workspace-shell .mission-choice-field span{display:block;padding:9px 11px;border:1px solid #ffffff1c;border-radius:999px;background:#1a1c22;color:#c4c5ca;font-size:10px;font-weight:750;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.workspace-shell .mission-choice-field input:checked+span{border-color:#ffb18a99;background:#ff925b18;color:#ffd0b7;box-shadow:0 0 0 2px #ff925b0c}
+.workspace-shell .mission-choice-field input:focus-visible+span{outline:2px solid #ffb18a;outline-offset:3px}
+.workspace-shell .mission-choice-field label:active span{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.workspace-shell .mission-choice-field span{transition:none}}
