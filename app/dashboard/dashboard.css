@@ -35,3 +35,4 @@
 .ih-dashboard .dash-stage{display:block;color:inherit;text-decoration:none;cursor:pointer}
 .ih-dashboard a.dash-stage:focus-visible{outline:2px solid #ffad7e;outline-offset:3px}
 .ih-dashboard .dash-stage-status{display:inline-flex;align-items:center}
+.avatar-placeholder{text-decoration:none;cursor:pointer}
