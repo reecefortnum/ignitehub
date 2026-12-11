@@ -12,7 +12,7 @@ const presets:Record<string,string[]>={
  voice:["Premium and minimal","Friendly and approachable","Bold and energetic","Trustworthy and practical","Playful and creative"],
 };
 const icons=["✳","◈","✦","↗","◇","◎","⌁","✧"];
-export default function StepByStepMission({businessId,missionId,missionTitle,stage,objective,fields,saved,locked}:{businessId:string;missionId:string;missionTitle:string;stage:number;objective:string;fields:Field[];saved:Record<string,string>;locked:boolean}){
+export default function StepByStepMission({businessId,missionId,missionTitle,objective,fields,saved,locked}:{businessId:string;missionId:string;missionTitle:string;objective:string;fields:Field[];saved:Record<string,string>;locked:boolean}){
  const [step,setStep]=useState(0);const [answers,setAnswers]=useState<Record<string,string>>(saved);const [direction,setDirection]=useState(1);const [hydrated,setHydrated]=useState(false);
  const storageKey="ignitehub-mission-"+businessId+"-"+missionId;
  useEffect(()=>{try{const raw=window.sessionStorage.getItem(storageKey);if(raw){const parsed=JSON.parse(raw) as Record<string,string>;setAnswers(a=>({...parsed,...a}));}}catch{}setHydrated(true);},[storageKey]);
