@@ -3,6 +3,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/login/actions";
+import BrandLogo from "../components/BrandLogo";
+
+const stages = [
+ { n:"01", name:"Discover", line:"Find an opportunity", icon:"✳" },
+ { n:"02", name:"Define", line:"Know your customer", icon:"◎" },
+ { n:"03", name:"Build", line:"Shape your offer", icon:"✦" },
+ { n:"04", name:"Validate", line:"Get real-world proof", icon:"↗" },
+ { n:"05", name:"Prepare", line:"Get launch-ready", icon:"◇" },
+ { n:"06", name:"Launch", line:"Open your doors", icon:"↟" },
+];
 
 export default async function DashboardPage() {
  const supabase=await createClient();
@@ -24,13 +34,17 @@ export default async function DashboardPage() {
  const xpProgress=nextLevel?Math.max(0,Math.min(100,Math.round(((xp-currentLevel.min_xp)/(nextLevel.min_xp-currentLevel.min_xp))*100))):100;
  const business=br.data?.[0];
  const first=pr.data.display_name?.split(" ")[0]||pr.data.username||"Founder";
- return <main className="app-shell">
+ const activeStage=business?Math.min(6,Math.max(1,business.current_stage??1)):1;
+ const journeyProgress=business?Math.round(((activeStage-1)/6)*100):0;
+ const nextHref=business?"/workspace/"+business.id:"/discover";
+ const nextLabel=business?"Continue your business":"Find your business idea";
+ return <main className="app-shell ih-dashboard">
   <aside className="sidebar">
-   <Link className="brand" href="/"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link>
+   <Link className="brand" href="/"><BrandLogo /></Link>
    <div className="side-label">YOUR WORKSPACE</div>
-   <Link className="side-link active" href="/dashboard">⌂　Overview</Link>
-   <Link className="side-link" href="/discover">✳　Discover</Link>
-   <Link className="side-link" href="/missions">◈　Missions</Link>
+   <Link className="side-link active" href="/dashboard"><span>⌂</span> Overview</Link>
+   <Link className="side-link" href="/discover"><span>✳</span> Discover</Link>
+   <Link className="side-link" href="/missions"><span>◈</span> Missions</Link>
    <div className="side-bottom">
     <div className="side-level">LEVEL {String(currentLevel?.level??1).padStart(2,"0")} <span>{(currentLevel?.name??"BEGINNER").toUpperCase()}</span></div>
     <div className="side-xp"><i style={{width:xpProgress+"%"}}/></div>
@@ -39,14 +53,23 @@ export default async function DashboardPage() {
    </div>
   </aside>
   <section className="dashboard-main">
-   <header className="dash-header"><div><span className="eyebrow">YOUR COMMAND CENTRE</span><h1>Welcome back, <em>{first}.</em></h1><p>Your next move starts here.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
-   <div className="stats-grid">
-    <article className="stat-card"><span>YOUR LEVEL</span><strong>{String(currentLevel?.level??1).padStart(2,"0")}</strong><small>{currentLevel?.name??"Beginner"}</small></article>
-    <article className="stat-card"><span>TOTAL XP</span><strong>{xp}</strong><small>{nextLevel?(nextLevel.min_xp-xp)+" XP to "+nextLevel.name:"Top level unlocked"}</small></article>
-    <article className="stat-card"><span>BUSINESS PROJECTS</span><strong>{br.data?.length??0}</strong><small>Your ideas, taking shape</small></article>
-   </div>
-   <section className="workspace-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR BUSINESS</span><h2>{business?.name||"Your first business starts with an idea."}</h2></div><span className="status-pill">{business?"STAGE "+business.current_stage+" / 6":"NOT STARTED"}</span></div><p>{business?"Continue building your business and keep your progress moving.":"Discover opportunities that fit your skills, interests and resources. Save the ones worth exploring."}</p><Link className="button button-primary" href={business?"/workspace/"+business.id:"/discover"}>{business?"Continue your business":"Discover business ideas"} <span>↗</span></Link></section>
-   <section className="missions-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR FIRST OBJECTIVES</span><h2>Start making moves.</h2></div><Link href="/missions" className="text-link">All missions ↗</Link></div>{(mr.data??[]).map((mission)=><article className="mission-row" key={mission.id}><span className="mission-index">0{mission.stage}</span><div><strong>{mission.title}</strong><p>{mission.objective}</p></div><span className="mission-xp">+{mission.xp} XP</span></article>)}</section>
+   <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let's get your business moving.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
+   <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link></nav>
+   <section className="dash-next-card">
+    <div className="dash-next-copy"><span className="eyebrow"><i/> YOUR NEXT MOVE</span><h2>{business?"Keep building momentum.":"Your idea is closer than you think."}</h2><p>{business?"Pick up where you left off and turn the next part of your plan into action.":"We'll use what you told us to find opportunities that fit your interests, strengths, time and starting budget."}</p><Link className="button button-primary" href={nextHref}>{nextLabel} <span>↗</span></Link></div>
+    <div className="dash-next-art" aria-hidden="true"><div className="dash-art-orbit orbit-a"/><div className="dash-art-orbit orbit-b"/><div className="dash-art-core">{business?"✦":"✳"}</div><span className="dash-art-chip chip-one">01 <b>START</b></span><span className="dash-art-chip chip-two">✦ <b>YOUR IDEA</b></span><span className="dash-art-chip chip-three">↗ <b>YOUR FUTURE</b></span></div>
+   </section>
+   <section className="dash-journey">
+    <div className="dash-section-head"><div><span className="eyebrow">THE ROAD AHEAD</span><h2>Your launch journey</h2><p>Six clear stages. Each one brings you closer to your first customer.</p></div><Link href="/missions">View all missions ↗</Link></div>
+    <div className="dash-journey-meta"><span>{business?"STAGE 0"+activeStage+" OF 06":"READY WHEN YOU ARE"}</span><strong>{journeyProgress}% <small>journey progress</small></strong></div>
+    <div className="dash-journey-track"><i style={{width:journeyProgress+"%"}}/></div>
+    <div className="dash-stage-grid">{stages.map((stage,index)=>{const status=index+1<activeStage?"complete":index+1===activeStage?"active":"upcoming";return <article className={"dash-stage "+status} key={stage.n}><div className="dash-stage-top"><span>{stage.icon}</span><small>{stage.n}</small></div><strong>{stage.name}</strong><p>{stage.line}</p><span className="dash-stage-status">{status==="complete"?"✓ COMPLETE":status==="active"?"YOUR FOCUS":"UP NEXT"}</span></article>})}</div>
+   </section>
+   <section className="dash-lower-grid">
+    <article className="dash-level-card"><div className="dash-section-head"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Keep levelling up.</h2></div><span className="dash-level-emblem">✦</span></div><div className="dash-level-number">{String(currentLevel?.level??1).padStart(2,"0")}<span> / LEVEL</span></div><strong className="dash-level-name">{currentLevel?.name??"Beginner"}</strong><div className="dash-level-track"><i style={{width:xpProgress+"%"}}/></div><div className="dash-level-foot"><span>{xp} XP earned</span><span>{nextLevel?(nextLevel.min_xp-xp)+" XP to "+nextLevel.name:"Top level reached"}</span></div></article>
+    <article className="dash-missions-card"><div className="dash-section-head"><div><span className="eyebrow">SMALL STEPS. REAL PROGRESS.</span><h2>Start making moves.</h2></div><Link href="/missions">All ↗</Link></div>{(mr.data??[]).map((mission)=><div className="dash-mission-row" key={mission.id}><span className="dash-mission-icon">✦</span><div><strong>{mission.title}</strong><p>{mission.objective}</p></div><small>+{mission.xp} XP</small></div>)}</article>
+   </section>
+   <footer className="dash-footer"><BrandLogo/><span>FROM ZERO TO LAUNCHED.</span><form action={signOut}><button className="signout-button">Sign out ↗</button></form></footer>
   </section>
  </main>;
 }
