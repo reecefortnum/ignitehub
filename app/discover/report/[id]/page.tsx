@@ -28,6 +28,7 @@ export default async function OpportunityReportPage({ params }: { params: Promis
     .eq("user_id", userId)
     .maybeSingle();
   if (!idea) notFound();
+  await supabase.rpc("sync_discover_mission_rewards", { p_report_idea_id: id });
 
   const details = (idea.details ?? {}) as unknown as ReportDetails;
   const firstSteps = details.first_steps ?? [];
