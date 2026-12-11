@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import XPRewardToast from "@/app/components/XPRewardToast";
 import { chooseIdea, generateOpportunities, toggleSavedIdea } from "./actions";
 import "./discover.css";
 
@@ -8,10 +9,10 @@ type Idea = { id:string; title:string; summary:string|null; saved:boolean; selec
 
 export default async function DiscoverPage({ searchParams }: { searchParams:Promise<{error?:string;generated?:string;selected?:string}> }) {
  const supabase=await createClient();const {data:auth}=await supabase.auth.getClaims();const userId=auth?.claims?.sub;if(!userId)redirect("/login");
- const [{data:profile},{data:ideas},params]=await Promise.all([supabase.from("profiles").select("display_name,interests,skills,startup_capital_gbp,hours_per_week,onboarding_completed_at").eq("id",userId).maybeSingle(),supabase.from("ideas").select("id,title,summary,saved,selected,details,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(12),searchParams]);
+ const [{data:profile},{data:ideas},{data:latestXp},params]=await Promise.all([supabase.from("profiles").select("display_name,interests,skills,startup_capital_gbp,hours_per_week,onboarding_completed_at").eq("id",userId).maybeSingle(),supabase.from("ideas").select("id,title,summary,saved,selected,details,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(12),supabase.from("xp_events").select("id,amount,reason,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(1).maybeSingle(),searchParams]);
  if(!profile?.onboarding_completed_at)redirect("/onboarding");
  await supabase.rpc("sync_discover_mission_rewards");const firstName=profile.display_name?.split(" ")[0]||"Founder";const savedIdeas=(ideas??[]) as Idea[];
- return <main className="discover-shell ih-discover">
+ return <><XPRewardToast initialReward={latestXp?{id:latestXp.id,amount:latestXp.amount,label:"Discovery progress saved",created_at:latestXp.created_at}:null}/><main className="discover-shell ih-discover">
   <header className="discover-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/dashboard">Home</Link><Link className="current" href="/discover">Discover</Link><Link href="/missions">Missions</Link></nav><span className="discover-user">{firstName}</span></header>
   <section className="discover-hero"><div className="eyebrow"><span className="pulse"/> STAGE 01 · DISCOVER</div><h1>No idea?<br/><em>Let’s find one.</em></h1><p>These ideas are starting points shaped around you. Explore the feeling first; open the details only when something catches your eye.</p>
    <div className="profile-strip"><div><small>STARTING BUDGET</small><strong>£{(profile.startup_capital_gbp??0).toLocaleString("en-GB")}</strong></div><div><small>TIME EACH WEEK</small><strong>{profile.hours_per_week??0} hrs</strong></div><div><small>YOUR INTERESTS</small><strong>{profile.interests?.length??0}</strong></div><div><small>YOUR SKILLS</small><strong>{profile.skills?.length??0}</strong></div></div>
@@ -30,5 +31,5 @@ export default async function DiscoverPage({ searchParams }: { searchParams:Prom
     <div className="idea-actions"><form action={toggleSavedIdea}><input type="hidden" name="idea_id" value={idea.id}/><input type="hidden" name="saved" value={String(idea.saved)}/><button className="button button-outline" type="submit">{idea.saved?"♥ Saved":"♡ Save"}</button></form><form action={chooseIdea}><input type="hidden" name="idea_id" value={idea.id}/><button className="button button-primary" type="submit">{idea.selected?"Open my workspace":"I like this idea"} <span>↗</span></button></form></div>
    </article>)}</div>}
   </section><footer className="discover-footer"><span>IGNITEHUB · FROM ZERO TO LAUNCHED</span><Link href="/dashboard">Back home ↗</Link></footer>
- </main>;
+ </main></>;
 }
