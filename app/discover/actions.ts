@@ -45,7 +45,7 @@ export async function generateOpportunities() {
   if (!userId) redirect("/login");
 
   const { data: profile } = await supabase.from("profiles")
-    .select("interests,skills,startup_capital_gbp,hours_per_week,preferred_industries,onboarding_completed_at")
+    .select("interests,skills,startup_capital_gbp,hours_per_week,risk_tolerance,ambition,onboarding_completed_at")
     .eq("id", userId).maybeSingle();
   if (!profile?.onboarding_completed_at) redirect("/onboarding");
 
@@ -53,7 +53,8 @@ export async function generateOpportunities() {
   const skills = (profile?.skills ?? []) as string[];
   const capital = profile?.startup_capital_gbp ?? 0;
   const hours = profile?.hours_per_week ?? 0;
-  const preferredIndustries = (profile?.preferred_industries ?? []) as string[];
+  const risk = profile?.risk_tolerance ?? "medium";
+  const ambition = profile?.ambition ?? "side_hustle";
 
   // Avoid repeating the immediately previous set. The catalogue is deliberately
   // small for the MVP, so rotate through unseen concepts before recycling any.
@@ -68,10 +69,12 @@ export async function generateOpportunities() {
 
   const ranked = candidates.map((idea) => {
     const interestScore = idea.interests.filter((x) => interests.includes(x)).length * 3;
-    const industryScore = idea.interests.filter((x) => preferredIndustries.includes(x)).length * 2;
     const skillScore = idea.skills.filter((x) => skills.includes(x)).length * 2;
     const resourceScore = (capital >= idea.capital ? 2 : capital >= idea.capital / 2 ? 1 : 0) + (hours >= idea.hours ? 2 : hours >= 3 ? 1 : 0);
-    return { idea, score: interestScore + industryScore + skillScore + resourceScore, tieBreak: Math.random() };
+    const riskScore = risk === "low" ? (idea.capital <= 250 ? 2 : 0) : risk === "high" ? (idea.capital >= 500 ? 2 : 0) : (idea.capital > 100 && idea.capital <= 500 ? 1 : 0);
+    const scalesWell = /digital|online|micro agency|curator/i.test(idea.title);
+    const ambitionScore = ambition === "side_hustle" ? (idea.hours <= 6 ? 2 : 0) : ambition === "full_time" || ambition === "replace_income" ? (idea.hours >= 6 ? 2 : 0) : ambition === "scalable" || ambition === "exit" ? (scalesWell ? 3 : 0) : 0;
+    return { idea, score: interestScore + skillScore + resourceScore + riskScore + ambitionScore, tieBreak: Math.random() };
   }).sort((a, b) => b.score - a.score || a.tieBreak - b.tieBreak).slice(0, 3);
 
   const batchId = crypto.randomUUID();
