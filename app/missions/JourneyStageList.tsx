@@ -13,7 +13,21 @@ type Props = { stages: JourneyStage[]; businessId: string | null };
 
 export default function JourneyStageList({ stages, businessId }: Props) {
   const reduceMotion = useReducedMotion();
+  const allMissions = stages.flatMap((stage) => stage.missions);
+  const completedMissions = allMissions.filter((mission) => mission.status === "completed");
+  const overallPercent = allMissions.length ? Math.round((completedMissions.length / allMissions.length) * 100) : 0;
+  const earnedXp = completedMissions.reduce((total, mission) => total + mission.xp, 0);
+  const nextMission = allMissions.find((mission) => mission.status !== "completed");
+  const nextStage = nextMission ? stages.find((stage) => stage.missions.some((mission) => mission.id === nextMission.id)) : null;
+  const nextHref = !businessId ? "/discover" : nextMission ? (nextMission.requires_purchase ? "/missions?locked=1" : "/workspace/" + businessId + "/missions/" + nextMission.id) : "/dashboard";
   return <section className="stage-list journey-stage-list">
+    <motion.div className="journey-overview" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+      <div className="journey-overview-top"><div><span className="eyebrow">YOUR LAUNCH PROGRESS</span><h2>{overallPercent === 100 ? "The journey is complete." : "Every step moves it forward."}</h2><p>{overallPercent === 100 ? "You have completed every mission in the journey." : "Build your business one practical milestone at a time."}</p></div><div className="journey-overview-percent"><strong>{overallPercent}%</strong><span>COMPLETE</span></div></div>
+      <div className="journey-overview-track" role="progressbar" aria-label="Overall business journey progress" aria-valuemin={0} aria-valuemax={allMissions.length} aria-valuenow={completedMissions.length}><motion.i initial={reduceMotion ? overallPercent + "%" : "0%"} animate={{ width: overallPercent + "%" }} transition={{ duration: 1, ease: "easeOut" }} /></div>
+      <div className="journey-overview-bottom"><div><strong>{completedMissions.length}<span> / {allMissions.length}</span></strong><small>MISSIONS COMPLETED</small></div><div><strong>{earnedXp.toLocaleString("en-GB")}</strong><small>XP EARNED</small></div><div><strong>{stages.filter((stage) => stage.missions.length > 0 && stage.missions.every((mission) => mission.status === "completed")).length} / 6</strong><small>STAGES CLEARED</small></div></div>
+      {overallPercent < 100 && <Link className="journey-next-step" href={nextHref}><span><small>NEXT STEP{nextStage ? " · " + nextStage.name.toUpperCase() : ""}</small><strong>{nextMission?.title ?? "Choose your opportunity"}</strong></span><span>Continue ↗</span></Link>}
+      {overallPercent === 100 && <Link className="journey-next-step" href="/dashboard"><span><small>YOUR NEXT MOVE</small><strong>Return to your command centre</strong></span><span>Continue ↗</span></Link>}
+    </motion.div>
     {stages.map((stage, index) => {
       const completed = stage.missions.filter((mission) => mission.status === "completed").length;
       const total = stage.missions.length;
