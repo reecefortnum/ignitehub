@@ -10,24 +10,13 @@ export default function XPRewardToast() {
   useEffect(() => {
     let dismiss: ReturnType<typeof setTimeout> | undefined;
     const show = (detail: Reward) => {
-      if (!Number.isFinite(detail.amount) || detail.amount <= 0) return;
-      setReward(detail);
+      if (!detail || !Number.isFinite(detail.amount) || detail.amount <= 0) return;
+      setReward({ amount: Math.min(10000, Math.floor(detail.amount)), label: detail.label?.slice(0, 100), id: detail.id });
       if (dismiss) clearTimeout(dismiss);
       dismiss = setTimeout(() => setReward(null), 4200);
     };
     const onReward = (event: Event) => show((event as CustomEvent<Reward>).detail);
     window.addEventListener("ignitehub:xp", onReward);
-
-    const params = new URLSearchParams(window.location.search);
-    const amount = Number(params.get("xp"));
-    if (amount > 0) {
-      show({ amount, label: params.get("reward") || "Mission completed" });
-      params.delete("xp");
-      params.delete("reward");
-      const query = params.toString();
-      window.history.replaceState({}, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
-    }
-
     return () => {
       window.removeEventListener("ignitehub:xp", onReward);
       if (dismiss) clearTimeout(dismiss);
