@@ -17,7 +17,7 @@ export async function saveValidationNote(formData: FormData) {
  const reaction=String(formData.get("reaction")??"").trim().slice(0,1200);
  const followUp=String(formData.get("follow_up")??"").trim().slice(0,500);
  if(!/^[0-9a-f-]{36}$/i.test(businessId)||!customerType||!problem||!reaction) redirect("/dashboard");
- const {data:business}=await supabase.from("businesses").select("id").eq("id",businessId).eq("user_id",userId).maybeSingle();
+ const {data:business}=await supabase.from("businesses").select("id,current_stage").eq("id",businessId).eq("user_id",userId).maybeSingle();
  if(!business) redirect("/dashboard");
  const {error}=await supabase.from("deliverables").insert({user_id:userId,business_id:businessId,type:"customer_validation",title:"Conversation with "+customerType,content:{customer_type:customerType,problem,alternative,reaction,follow_up:followUp,evidence_type:"founder_recorded_conversation"}});
  if(error) redirect(`/workspace/${businessId}?error=Could%20not%20save%20the%20customer%20note.`);
@@ -31,7 +31,7 @@ export async function saveMissionWork(formData: FormData) {
  if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId||work.length<20) redirect(`/workspace/${businessId}?missionError=Add%20a%20little%20more%20detail%20before%20saving.`);
  const [{data:business},{data:mission},{data:purchase}]=await Promise.all([
   supabase.from("businesses").select("id").eq("id",businessId).eq("user_id",userId).maybeSingle(),
-  supabase.from("missions").select("id,title,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
+  supabase.from("missions").select("id,stage,title,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
   supabase.from("purchases").select("id").eq("user_id",userId).eq("product","launch").eq("status","paid").limit(1).maybeSingle()
  ]);
  if(!business||!mission) redirect("/dashboard");
