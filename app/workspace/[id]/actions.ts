@@ -36,10 +36,10 @@ export async function saveMissionWork(formData: FormData) {
  ]);
  if(!business||!mission) redirect("/dashboard");
  if(mission.requires_purchase&&!purchase) redirect(`/workspace/${businessId}?missionLocked=1`);
- const {data:existing}=await supabase.from("deliverables").select("id").eq("user_id",userId).eq("business_id",businessId).eq("mission_id",missionId).eq("type","mission_work").order("updated_at",{ascending:false}).limit(1).maybeSingle();
+ const {data:existing}=await supabase.from("deliverables").select("id").eq("user_id",userId).eq("mission_id",missionId).eq("type","mission_work").order("updated_at",{ascending:false}).limit(1).maybeSingle();
  const payload={user_id:userId,business_id:businessId,mission_id:missionId,type:"mission_work",title:mission.deliverable_type||mission.title,content:{work,submitted_at:null}};
  const result=existing
-  ? await supabase.from("deliverables").update({title:payload.title,content:payload.content,updated_at:new Date().toISOString()}).eq("id",existing.id).eq("user_id",userId)
+  ? await supabase.from("deliverables").update({business_id:businessId,title:payload.title,content:payload.content,updated_at:new Date().toISOString()}).eq("id",existing.id).eq("user_id",userId)
   : await supabase.from("deliverables").insert(payload);
  if(result.error) redirect(`/workspace/${businessId}?missionError=Could%20not%20save%20your%20work.`);
  await supabase.from("user_missions").upsert({user_id:userId,business_id:businessId,mission_id:missionId,status:"in_progress"},{onConflict:"user_id,mission_id"});
