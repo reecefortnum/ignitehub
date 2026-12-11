@@ -203,3 +203,15 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .auth-forgot-link{margin:-4px 0 4px;text-align:right;font-size:11px}
 .auth-forgot-link a{color:#ffb18a;text-decoration:none;font-weight:800}
 .auth-forgot-link a:hover{text-decoration:underline}
+
+.ih-onboard-risk{margin-top:18px;border:0;padding:0}
+.ih-onboard-risk legend{margin-bottom:9px}
+.ih-onboard-risk-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ih-onboard-risk-options button{position:relative;min-width:0;display:grid;gap:5px;padding:12px 10px;text-align:left;border:1px solid #ffffff19;border-radius:12px;background:#1a1c22;color:#f5f0e9;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.ih-onboard-risk-options button.selected{border-color:#ffb18a99;background:#ff925b17}
+.ih-onboard-risk-options button:active{transform:scale(.98)}
+.ih-onboard-risk-options button b{font-size:10px}
+.ih-onboard-risk-options button small{color:#a6a6ad;font-size:9px}
+.ih-onboard-risk-options button i{position:absolute;right:9px;top:8px;color:#ffbd9a;font-size:10px;font-style:normal}
+@media(max-width:520px){.ih-onboard-risk-options{grid-template-columns:1fr}.ih-onboard-risk-options button{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.ih-onboard-risk-options button{transition:none}}
