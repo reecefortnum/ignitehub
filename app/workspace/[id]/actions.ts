@@ -1,10 +1,12 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+
 export async function updateBusinessName(formData: FormData) {
  const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
  const id=String(formData.get("business_id")??""); const name=String(formData.get("name")??"").trim().slice(0,80); if(!/^[0-9a-f-]{36}$/i.test(id)||!name) redirect("/dashboard");
- const {error}=await supabase.from("businesses").update({name}).eq("id",id).eq("user_id",userId); if(error) redirect(`/workspace/${id}?error=Could%20not%20save%20the%20business%20name.`); redirect(`/workspace/${id}?saved=1`);
+ const {error}=await supabase.from("businesses").update({name}).eq("id",id).eq("user_id",userId); if(error) redirect(`/workspace/${id}?error=Could%20not%20save%20the%20business%20name.`); revalidatePath(`/workspace/${id}`); redirect(`/workspace/${id}?saved=1`);
 }
 export async function saveValidationNote(formData: FormData) {
  const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
@@ -19,5 +21,36 @@ export async function saveValidationNote(formData: FormData) {
  if(!business) redirect("/dashboard");
  const {error}=await supabase.from("deliverables").insert({user_id:userId,business_id:businessId,type:"customer_validation",title:"Conversation with "+customerType,content:{customer_type:customerType,problem,alternative,reaction,follow_up:followUp,evidence_type:"founder_recorded_conversation"}});
  if(error) redirect(`/workspace/${businessId}?error=Could%20not%20save%20the%20customer%20note.`);
- redirect(`/workspace/${businessId}?note=1`);
+ revalidatePath(`/workspace/${businessId}`); redirect(`/workspace/${businessId}?note=1`);
+}
+
+export async function saveMissionWork(formData: FormData) {
+ const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
+ const businessId=String(formData.get("business_id")??""); const missionId=String(formData.get("mission_id")??"");
+ const work=String(formData.get("work")??"").trim().slice(0,5000);
+ if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId||work.length<20) redirect(`/workspace/${businessId}?missionError=Add%20a%20little%20more%20detail%20before%20saving.`);
+ const [{data:business},{data:mission},{data:purchase}]=await Promise.all([
+  supabase.from("businesses").select("id").eq("id",businessId).eq("user_id",userId).maybeSingle(),
+  supabase.from("missions").select("id,title,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
+  supabase.from("purchases").select("id").eq("user_id",userId).eq("product","launch").eq("status","paid").limit(1).maybeSingle()
+ ]);
+ if(!business||!mission) redirect("/dashboard");
+ if(mission.requires_purchase&&!purchase) redirect(`/workspace/${businessId}?missionLocked=1`);
+ const {data:existing}=await supabase.from("deliverables").select("id").eq("user_id",userId).eq("business_id",businessId).eq("mission_id",missionId).eq("type","mission_work").maybeSingle();
+ const payload={user_id:userId,business_id:businessId,mission_id:missionId,type:"mission_work",title:mission.deliverable_type||mission.title,content:{work,submitted_at:null}};
+ const result=existing
+  ? await supabase.from("deliverables").update({title:payload.title,content:payload.content,updated_at:new Date().toISOString()}).eq("id",existing.id).eq("user_id",userId)
+  : await supabase.from("deliverables").insert(payload);
+ if(result.error) redirect(`/workspace/${businessId}?missionError=Could%20not%20save%20your%20work.`);
+ await supabase.from("user_missions").upsert({user_id:userId,business_id:businessId,mission_id:missionId,status:"in_progress"},{onConflict:"user_id,mission_id"});
+ revalidatePath(`/workspace/${businessId}`); redirect(`/workspace/${businessId}?missionSaved=1`);
+}
+
+export async function submitMissionForReview(formData: FormData) {
+ const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
+ const businessId=String(formData.get("business_id")??""); const missionId=String(formData.get("mission_id")??"");
+ if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId) redirect("/dashboard");
+ const {data,error}=await supabase.rpc("submit_mission_for_review",{p_business_id:businessId,p_mission_id:missionId});
+ if(error||!data) redirect(`/workspace/${businessId}?missionError=Save%20your%20work%20before%20submitting%20it%20for%20review.`);
+ revalidatePath(`/workspace/${businessId}`); redirect(`/workspace/${businessId}?missionSubmitted=1`);
 }
