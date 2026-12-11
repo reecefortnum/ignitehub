@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import JourneyStageList from "./JourneyStageList";
 import "./missions.css";
 
 const stages = [
@@ -31,23 +32,25 @@ export default async function MissionsPage() {
   const submissionStatus = new Map((submissions ?? []).map((item) => [item.mission_id,item.status]));
   const freeCount = (missions ?? []).filter((mission) => !mission.requires_purchase).length;
   const completedCount = (progress ?? []).filter((item) => item.status === "completed").length;
+  const journeyStages = stages.map((stage) => {
+    const stageMissions = (missions ?? []).filter((mission) => mission.stage === stage.id);
+    return {
+      ...stage,
+      locked: stageMissions.length > 0 && stageMissions.every((mission) => mission.requires_purchase),
+      missions: stageMissions.map((mission) => ({
+        id: mission.id, title: mission.title, objective: mission.objective, xp: mission.xp,
+        requires_purchase: mission.requires_purchase, deliverable_type: mission.deliverable_type,
+        status: progressById.get(mission.id) ?? null,
+        submission_status: submissionStatus.get(mission.id) ?? null,
+        draft_saved: savedMissionIds.has(mission.id)
+      }))
+    };
+  });
 
   return <main className="missions-shell">
     <header className="missions-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/dashboard">Dashboard</Link><Link href="/discover">Discover</Link><Link className="current" href="/missions">Missions</Link></nav></header>
     <section className="missions-hero"><div className="eyebrow"><span className="pulse"/> YOUR BUSINESS JOURNEY</div><h1>Six stages.<br/><em>One real launch.</em></h1><p>Every mission is designed to move the business forward. Progress should come from useful work and evidence, not simply clicking a button.</p><div className="mission-summary"><div><small>MISSIONS AVAILABLE FREE</small><strong>{freeCount}</strong></div><div><small>MISSIONS COMPLETED</small><strong>{completedCount}</strong></div><div><small>JOURNEY STAGES</small><strong>06</strong></div></div></section>
-    <section className="stage-list">{stages.map((stage) => {
-      const stageMissions = (missions ?? []).filter((mission) => mission.stage === stage.id);
-      const isLocked = stageMissions.length > 0 && stageMissions.every((mission) => mission.requires_purchase);
-      return <section className={isLocked ? "stage-card locked" : "stage-card"} key={stage.id}>
-        <div className="stage-heading"><div><span>STAGE 0{stage.id}</span><h2>{stage.name}</h2><p>{stage.description}</p></div><small>{isLocked ? "IGNITEHUB LAUNCH" : stage.id === 1 ? "FREE DISCOVER" : "YOUR JOURNEY"}</small></div>
-        <div className="stage-missions">{stageMissions.map((mission) => {
-          const status = progressById.get(mission.id);
-          return <article className="stage-mission" key={mission.id}><div className="mission-status">{status === "completed" ? "✓" : mission.requires_purchase ? "◇" : "○"}</div><div className="stage-mission-copy"><strong>{mission.title}</strong><p>{mission.objective}</p><small>DELIVERABLE · {mission.deliverable_type || "Practical business work"}{submissionStatus.get(mission.id)==="submitted" ? " · SUBMITTED FOR REVIEW" : submissionStatus.get(mission.id)==="revision_required" ? " · CHANGES REQUESTED" : submissionStatus.get(mission.id)==="approved" ? " · APPROVED" : savedMissionIds.has(mission.id) ? " · DRAFT SAVED" : ""}</small></div><div className="mission-reward">+{mission.xp} XP</div>{business&&<Link className="mission-open-link" href={"/workspace/"+business.id+"/missions/"+mission.id}>Open mission ↗</Link>}</article>;
-        })}{stageMissions.length === 0 && <p className="empty-stage">Missions for this stage are being prepared.</p>}</div>
-        {stage.id === 1 && <Link className="stage-action" href="/discover">Continue in Discover ↗</Link>}
-        {isLocked && <p className="locked-note">Included with IGNITEHUB Launch. Your free Discover progress carries forward.</p>}{!business&&<p className="locked-note">Choose an opportunity in Discover to open missions and save work to a business workspace.</p>}
-      </section>;
-    })}</section>
+    <JourneyStageList stages={journeyStages} businessId={business?.id ?? null} />
     <footer className="missions-footer"><span>IGNITEHUB · FROM ZERO TO LAUNCHED</span><Link href="/dashboard">Back to command centre ↗</Link></footer>
   </main>;
 }
