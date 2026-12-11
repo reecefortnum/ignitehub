@@ -64,3 +64,18 @@ Never place Supabase secret/service-role keys or Stripe secret keys in browser-e
 - Carry free Discover work into the paid Launch journey.
 - Make validation involve real customer feedback.
 - Protect user data with least-privilege access and Row Level Security.
+
+
+## Founder workspace
+
+- Each business workspace links to a persistent founder toolkit at `/workspace/[id]/toolkit`.
+- The toolkit saves the business blueprint, pricing assumptions, contribution and break-even estimates, customer validation prompts, first marketing test and seven-day launch sprint in the owner's `deliverables` record.
+- Each seeded mission has a guided working page at `/workspace/[id]/missions/[missionId]`. Drafts are saved against the selected business.
+- Mission submissions are reviewed in the private `/review` area. Only trusted signed JWT `app_metadata.role` values of `admin` or `reviewer` can access the queue.
+- XP is awarded only on reviewer approval. The database prevents self-review, duplicate pending submissions and repeat awards. Submitted and approved drafts are locked against edits.
+- The mission review schema and security-definer functions are tracked in `supabase/migrations/20261211123000_mission_review_and_submission_workflow.sql` and `20261211130000_prevent_duplicate_pending_mission_submissions.sql`.
+- Password recovery uses Supabase's email reset flow and the existing auth callback route.
+
+## Payment status
+
+- No live checkout or Stripe payment integration is present in this branch. The documented Launch price is not a live charge until the correct payment account, price, webhook handling and test-mode flow are implemented and verified.
