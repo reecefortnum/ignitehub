@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { updatePassword } from "./actions";
+import { updatePassword } from "../login/actions";
 
 export default async function ResetPasswordPage({searchParams}:{searchParams:Promise<{error?:string}>}) {
  const query=await searchParams;
