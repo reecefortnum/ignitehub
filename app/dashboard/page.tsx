@@ -23,7 +23,7 @@ export default async function DashboardPage() {
  await supabase.rpc("sync_discover_mission_rewards");
  const [pr,br,mr,xr,lr]=await Promise.all([
   supabase.from("profiles").select("display_name,username,onboarding_completed_at").eq("id",userId).maybeSingle(),
-  supabase.from("businesses").select("id,name,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}),
+  supabase.from("businesses").select("id,name,current_stage,launched_at").eq("user_id",userId).order("updated_at",{ascending:false}),
   supabase.from("missions").select("id,title,objective,xp,stage").eq("requires_purchase",false).order("stage").order("position").limit(3),
   supabase.from("xp_events").select("id,amount,reason,created_at,mission_id").eq("user_id",userId).order("created_at",{ascending:false}),
   supabase.from("levels").select("level,name,min_xp").order("level")
@@ -37,7 +37,7 @@ export default async function DashboardPage() {
  const business=br.data?.[0];
  const first=pr.data.display_name?.split(" ")[0]||pr.data.username||"Founder";
  const activeStage=business?Math.min(6,Math.max(1,business.current_stage??1)):1;
- const journeyProgress=business?Math.round(((activeStage-1)/6)*100):0;
+ const journeyProgress=business?(business.launched_at?100:Math.round(((activeStage-1)/6)*100)):0;
  const nextHref=business?"/workspace/"+business.id:"/discover";
  const nextLabel=business?"Continue your business":"Find your business idea";
  const stageHref=(stage:number)=>stage===1?"/discover":business?"/workspace/"+business.id:"/discover";
@@ -68,7 +68,7 @@ export default async function DashboardPage() {
     <div className="dash-section-head"><div><span className="eyebrow">THE ROAD AHEAD</span><h2>Your launch journey</h2><p>Six clear stages. Each one brings you closer to your first customer.</p></div><Link href="/missions">View all missions ↗</Link></div>
     <div className="dash-journey-meta"><span>{business?"STAGE 0"+activeStage+" OF 06":"READY WHEN YOU ARE"}</span><strong>{journeyProgress}% <small>journey progress</small></strong></div>
     <div className="dash-journey-track"><i style={{width:journeyProgress+"%"}}/></div>
-    <div className="dash-stage-grid">{stages.map((stage,index)=>{const status=index+1<activeStage?"complete":index+1===activeStage?"active":"upcoming";return <Link href={stageHref(index+1)} className={"dash-stage "+status} key={stage.n}><div className="dash-stage-top"><span>{stage.icon}</span><small>{stage.n}</small></div><strong>{stage.name}</strong><p>{stage.line}</p><span className="dash-stage-status">{status==="complete"?"✓ COMPLETE":status==="active"?"YOUR FOCUS":"UP NEXT"}</span></Link>})}</div>
+    <div className="dash-stage-grid">{stages.map((stage,index)=>{const status=business?.launched_at||index+1<activeStage?"complete":index+1===activeStage?"active":"upcoming";return <Link href={stageHref(index+1)} className={"dash-stage "+status} key={stage.n}><div className="dash-stage-top"><span>{stage.icon}</span><small>{stage.n}</small></div><strong>{stage.name}</strong><p>{stage.line}</p><span className="dash-stage-status">{status==="complete"?"✓ COMPLETE":status==="active"?"YOUR FOCUS":"UP NEXT"}</span></Link>})}</div>
    </section>
    <section className="dash-lower-grid">
     <article className="dash-level-card"><div className="dash-section-head"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Keep levelling up.</h2></div><span className="dash-level-emblem">✦</span></div><div className="dash-level-number">{String(currentLevel?.level??1).padStart(2,"0")}<span> / LEVEL</span></div><strong className="dash-level-name">{currentLevel?.name??"Beginner"}</strong><div className="dash-level-track"><i style={{width:xpProgress+"%"}}/></div><div className="dash-level-foot"><span>{xp} XP earned</span><span>{nextLevel?(nextLevel.min_xp-xp)+" XP to "+nextLevel.name:"Top level reached"}</span></div></article>
