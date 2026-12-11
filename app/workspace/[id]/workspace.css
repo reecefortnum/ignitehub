@@ -97,3 +97,16 @@
 .workspace-shell .business-enquiry-delete{margin-top:10px}
 .workspace-shell .business-enquiry-delete button{padding:6px 9px;border:1px solid #ffffff20;border-radius:8px;background:transparent;color:#aaa;font-size:9px;font-weight:800;cursor:pointer}
 .workspace-shell .business-enquiry-delete button:hover{border-color:#d88e8e88;color:#f0b4b4}
+
+.workspace-shell .workspace-review-updates{display:grid;gap:10px;margin:0 0 18px;padding:15px;border:1px solid #ffffff15;border-radius:14px;background:#191c22}
+.workspace-shell .workspace-review-updates>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.workspace-shell .workspace-review-updates>div span{color:#ffbd9a;font-size:9px;font-weight:900;letter-spacing:.14em}
+.workspace-shell .workspace-review-updates>div small{color:#888;font-size:9px}
+.workspace-shell .workspace-review-updates article{display:flex;align-items:center;gap:11px;padding-top:9px;border-top:1px solid #ffffff10}
+.workspace-shell .workspace-review-updates article>b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#6d9d7a22;color:#9ed7ad;font-size:12px}
+.workspace-shell .workspace-review-updates article>div{display:grid;gap:3px}
+.workspace-shell .workspace-review-updates article strong{color:#eee;font-size:11px}
+.workspace-shell .workspace-review-updates article small{color:#9ed7ad;font-size:9px}
+.workspace-shell .mission-review-feedback{margin:12px 0;padding:11px 12px;border:1px solid #e4ad6b44;border-radius:10px;background:#e4ad6b0c}
+.workspace-shell .mission-review-feedback b{font-size:9px;letter-spacing:.12em;color:#f0bd7d}
+.workspace-shell .mission-review-feedback p{margin:6px 0 0;color:#c9b59e;font-size:10px;line-height:1.6}
