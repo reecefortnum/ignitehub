@@ -13,7 +13,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
       {message && <p className="form-message success">{message}</p>}
       <form action={signUp} className="auth-form">
         <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
-        <label>Create password<input name="password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required/></label>
+        <label>Create password<input name="password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" required/></label>
         <button className="button button-primary auth-submit" type="submit">Create free account <span>↗</span></button>
       </form>
       <section className="auth-resend-panel" aria-labelledby="resend-heading">
