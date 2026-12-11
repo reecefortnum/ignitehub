@@ -33,14 +33,14 @@ export default function JourneyStageList({ stages, businessId }: Props) {
       const total = stage.missions.length;
       const percentage = total ? Math.round((completed / total) * 100) : 0;
       return <motion.section
-        className={stage.locked ? "stage-card locked" : "stage-card"}
+        className={[ "stage-card", stage.locked ? "locked" : "", nextStage?.id === stage.id ? "is-current-stage" : "" ].filter(Boolean).join(" ")}
         key={stage.id}
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.14 }}
         transition={{ duration: 0.42, delay: reduceMotion ? 0 : index * 0.055, ease: "easeOut" }}
       >
-        <div className="stage-heading"><div><span>STAGE 0{stage.id}</span><h2>{stage.name}</h2><p>{stage.description}</p></div><small>{stage.locked ? "IGNITEHUB LAUNCH" : stage.id === 1 ? "FREE DISCOVER" : "YOUR JOURNEY"}</small></div>
+        <div className="stage-heading"><div><span>STAGE 0{stage.id}</span><h2>{stage.name}</h2><p>{stage.description}</p></div><small>{stage.locked ? "IGNITEHUB LAUNCH" : nextStage?.id === stage.id ? "CURRENT STAGE" : stage.id === 1 ? "FREE DISCOVER" : "YOUR JOURNEY"}</small></div>
         <div className="stage-progress-meta"><span>{completed === total && total > 0 ? "STAGE COMPLETE" : "STAGE PROGRESS"}</span><strong>{completed}/{total} missions</strong></div>
         <div className="stage-progress-track" role="progressbar" aria-label={stage.name + " stage progress"} aria-valuemin={0} aria-valuemax={total} aria-valuenow={completed}><motion.i initial={{ width: reduceMotion ? percentage + "%" : "0%" }} whileInView={{ width: percentage + "%" }} viewport={{ once: true }} transition={{ duration: 0.8, delay: reduceMotion ? 0 : 0.2, ease: "easeOut" }} /></div>
         <div className="stage-missions">{stage.missions.map((mission, missionIndex) => {
