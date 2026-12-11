@@ -50,6 +50,7 @@ export default async function DashboardPage() {
    <Link className="side-link active" href="/dashboard"><span>⌂</span> Overview</Link>
    <Link className="side-link" href="/discover"><span>✳</span> Discover</Link>
    <Link className="side-link" href="/missions"><span>◈</span> Missions</Link>
+   <Link className="side-link" href="/settings"><span>⚙</span> Settings</Link>
    <div className="side-bottom">
     <div className="side-level">LEVEL {String(currentLevel?.level??1).padStart(2,"0")} <span>{(currentLevel?.name??"BEGINNER").toUpperCase()}</span></div>
     <div className="side-xp"><i style={{width:xpProgress+"%"}}/></div>
@@ -58,8 +59,8 @@ export default async function DashboardPage() {
    </div>
   </aside>
   <section className="dashboard-main">
-   <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let&apos;s get your business moving.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
-   <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link></nav>
+   <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let&apos;s get your business moving.</p></div><Link href="/settings" className="avatar-placeholder" aria-label="Open account settings">{first.slice(0,1).toUpperCase()}</Link></header>
+   <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link><Link href="/settings">Settings</Link></nav>
    <section className="dash-next-card">
     <div className="dash-next-copy"><span className="eyebrow"><i/> YOUR NEXT MOVE</span><h2>{business?"Keep building momentum.":"Your idea is closer than you think."}</h2><p>{business?"Pick up where you left off and turn the next part of your plan into action.":"We'll use what you told us to find opportunities that fit your interests, strengths, time and starting budget."}</p><Link className="button button-primary" href={nextHref}>{nextLabel} <span>↗</span></Link></div>
     <div className="dash-next-art" aria-hidden="true"><div className="dash-art-orbit orbit-a"/><div className="dash-art-orbit orbit-b"/><div className="dash-art-core">{business?"✦":"✳"}</div><span className="dash-art-chip chip-one">01 <b>START</b></span><span className="dash-art-chip chip-two">✦ <b>YOUR IDEA</b></span><span className="dash-art-chip chip-three">↗ <b>YOUR FUTURE</b></span></div>
