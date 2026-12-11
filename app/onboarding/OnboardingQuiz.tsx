@@ -45,7 +45,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
     <div className="ih-onboard-heading"><span className="ih-onboard-eyebrow"><i/> {current.eyebrow}</span><h1>{current.title}</h1><p>{current.subtitle}</p></div>
     {error&&<p className="ih-onboard-error">{error}</p>}
     <form action={saveOnboarding} className="ih-onboard-form">
-     <input type="hidden" name="display_name" value="Founder"/>
+     <input type="hidden" name="display_name" value=""/>
      {interests.map(v=><input key={v} type="hidden" name="interests" value={v}/>)}{skills.map(v=><input key={v} type="hidden" name="skills" value={v}/>)}
      <input type="hidden" name="startup_capital_gbp" value={capital}/><input type="hidden" name="hours_per_week" value={hours}/><input type="hidden" name="ambition" value={ambition}/><input type="hidden" name="background" value=""/><input type="hidden" name="risk_tolerance" value="medium"/>
      {step===0&&<div className="ih-onboard-panel"><div className="ih-onboard-choice-grid">{interestOptions.map(([v,icon])=><button type="button" key={v} aria-pressed={interests.includes(v)} className={interests.includes(v)?"ih-onboard-choice selected":"ih-onboard-choice"} onClick={()=>toggle(v,interests,setInterests)}><span>{icon}</span>{v}<i>{interests.includes(v)?"✓":"＋"}</i></button>)}</div><small>{interests.length} selected · Pick as many as you like.</small></div>}
