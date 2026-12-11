@@ -20,6 +20,7 @@ export default async function DashboardPage() {
  const {data}=await supabase.auth.getClaims();
  const userId=data?.claims?.sub;
  if(!userId) redirect("/login");
+ await supabase.rpc("sync_discover_mission_rewards");
  const [pr,br,mr,xr,lr]=await Promise.all([
   supabase.from("profiles").select("display_name,username,onboarding_completed_at").eq("id",userId).maybeSingle(),
   supabase.from("businesses").select("id,name,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}),
