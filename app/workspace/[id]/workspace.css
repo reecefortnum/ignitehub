@@ -9,3 +9,20 @@
 .workspace-shell .validation-panel{padding:30px;border-radius:20px;background:radial-gradient(ellipse at 0 0,#ff925b13,transparent 55%),linear-gradient(145deg,#242731,#17191f)}.workspace-shell .validation-panel>div:first-child>p{font-size:13px;line-height:1.8}.workspace-shell .question-list>div{font-size:12px;padding:14px 0}.workspace-shell .question-list span{font-size:9px}
 .workspace-shell .evidence-section{padding:29px;border-radius:20px;background:linear-gradient(145deg,#22252c,#17191f)}.workspace-shell .evidence-intro{font-size:12px;line-height:1.8}.workspace-shell .evidence-form{gap:15px}.workspace-shell .evidence-form label{font-size:11px}.workspace-shell .evidence-form input,.workspace-shell .evidence-form textarea{padding:14px;font-size:13px;border-radius:11px}.workspace-shell .evidence-form .button{min-height:52px;padding:0 18px;font-size:12px}.workspace-shell .saved-notes h3{font-size:18px}.workspace-shell .saved-notes strong{font-size:13px}.workspace-shell .saved-notes p{font-size:12px}
 @media(max-width:720px){.workspace-shell .workspace-hero{padding-top:43px}.workspace-shell .workspace-hero h1{font-size:49px}.workspace-shell .business-title-panel{padding:20px}.workspace-shell .business-title-panel h2{font-size:27px}.workspace-shell .workspace-card{min-height:0;padding:20px}.workspace-shell .workspace-card p{font-size:12px}.workspace-shell .workspace-section{padding-top:35px}.workspace-shell .workspace-section-heading h2,.workspace-shell .validation-panel h2{font-size:25px}.workspace-shell .action-item{grid-template-columns:34px 1fr 55px;padding:15px 0}.workspace-shell .action-item p{font-size:11px}.workspace-shell .validation-panel,.workspace-shell .evidence-section{padding:20px}}
+
+
+/* Optional actions stay out of the way until the founder wants them */
+.workspace-edit-details,.workspace-evidence-details{position:relative;z-index:2}
+.workspace-edit-details>summary,.workspace-evidence-details>summary{min-height:48px;display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;color:#ffb18a;font-size:11px;font-weight:850}
+.workspace-edit-details>summary::-webkit-details-marker,.workspace-evidence-details>summary::-webkit-details-marker{display:none}
+.workspace-edit-details>summary>span,.workspace-evidence-details>summary>span{width:26px;height:26px;display:grid;place-items:center;border:1px solid #ffb18a44;border-radius:9px;background:#ff925b12}
+.workspace-edit-details>summary>b,.workspace-evidence-details>summary>b{margin-left:auto;color:#92959e;font-size:9px;font-weight:600}
+.workspace-edit-details[open]>summary>b{transform:rotate(45deg)}
+.workspace-edit-details .business-name-form{padding-top:12px;animation:workspace-reveal .2s ease}
+.workspace-evidence-details{margin-top:17px;padding:0 15px;border:1px solid #ffffff15;border-radius:14px;background:#111318}
+.workspace-evidence-details>summary{min-height:60px}
+.workspace-evidence-details[open]{padding-bottom:18px;border-color:#ffb18a44}
+.workspace-evidence-details .evidence-form{padding-top:8px;animation:workspace-reveal .2s ease}
+@keyframes workspace-reveal{from{opacity:.35;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.workspace-evidence-details{padding-inline:12px}.workspace-evidence-details>summary{font-size:10px}.workspace-edit-details>summary{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.workspace-edit-details .business-name-form,.workspace-evidence-details .evidence-form{animation:none}}
