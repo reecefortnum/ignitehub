@@ -24,7 +24,7 @@ export async function signIn(formData: FormData) {
 export async function signUp(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  if (!email || password.length < 8) redirect("/signup?error=Enter%20a%20valid%20email%20and%20password%20of%20at%20least%208%20characters");
+  if (!email || password.length < 12) redirect("/signup?error=Enter%20a%20valid%20email%20and%20password%20of%20at%20least%2012%20characters");
   const emailRedirectTo = getAuthRedirectUrl();
   if (!emailRedirectTo) redirect("/signup?error=Account%20registration%20is%20temporarily%20unavailable.%20Please%20try%20again%20shortly.");
   const supabase = await createClient();
