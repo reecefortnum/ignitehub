@@ -46,6 +46,12 @@ export async function submitMissionForReview(formData:FormData){
  const businessId=String(formData.get("business_id")??"");
  const missionId=String(formData.get("mission_id")??"");
  if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionGuides[missionId])redirect("/dashboard");
+ const guide=missionGuides[missionId];
+ const {data:draft,error:draftError}=await supabase.from("deliverables").select("content").eq("user_id",userId).eq("business_id",businessId).eq("mission_id",missionId).eq("type","mission_work").limit(1).maybeSingle();
+ if(draftError||!draft)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=complete");
+ const saved=(draft.content??{}) as Record<string,unknown>;
+ const complete=guide.fields.every(field=>!field.required||String(saved[field.name]??"").trim().length>0);
+ if(!complete)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=complete");
  const {error}=await supabase.rpc("submit_mission_for_review",{p_business_id:businessId,p_mission_id:missionId});
  if(error)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=submit");
  redirect("/workspace/"+businessId+"/missions/"+missionId+"?submitted=1");
