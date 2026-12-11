@@ -9,7 +9,8 @@ type Idea = { id:string; title:string; summary:string|null; saved:boolean; selec
 export default async function DiscoverPage({ searchParams }: { searchParams:Promise<{error?:string;generated?:string;selected?:string}> }) {
  const supabase=await createClient();const {data:auth}=await supabase.auth.getClaims();const userId=auth?.claims?.sub;if(!userId)redirect("/login");
  const [{data:profile},{data:ideas},params]=await Promise.all([supabase.from("profiles").select("display_name,interests,skills,startup_capital_gbp,hours_per_week,onboarding_completed_at").eq("id",userId).maybeSingle(),supabase.from("ideas").select("id,title,summary,saved,selected,details,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(12),searchParams]);
- if(!profile?.onboarding_completed_at)redirect("/onboarding");const firstName=profile.display_name?.split(" ")[0]||"Founder";const savedIdeas=(ideas??[]) as Idea[];
+ if(!profile?.onboarding_completed_at)redirect("/onboarding");
+ await supabase.rpc("sync_discover_mission_rewards");const firstName=profile.display_name?.split(" ")[0]||"Founder";const savedIdeas=(ideas??[]) as Idea[];
  return <main className="discover-shell ih-discover">
   <header className="discover-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/dashboard">Home</Link><Link className="current" href="/discover">Discover</Link><Link href="/missions">Missions</Link></nav><span className="discover-user">{firstName}</span></header>
   <section className="discover-hero"><div className="eyebrow"><span className="pulse"/> STAGE 01 · DISCOVER</div><h1>No idea?<br/><em>Let’s find one.</em></h1><p>These ideas are starting points shaped around you. Explore the feeling first; open the details only when something catches your eye.</p>
