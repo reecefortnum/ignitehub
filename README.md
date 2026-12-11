@@ -53,6 +53,7 @@ Never place Supabase secret/service-role keys or Stripe secret keys in browser-e
 
 - Stripe Checkout and verified webhook integration are not connected. The only currently connected Stripe account is unrelated and live-mode; connect the dedicated IGNITEHUB account in test mode before enabling purchases.
 - Supabase Auth leaked-password protection is disabled and must be enabled in the Supabase Dashboard.
+- Platform privacy notice, terms, cookie disclosures, retention rules and legal operator/contact details still need to be finalised before public launch.
 - The latest READY preview is commit `a40d70f`. Newer public-page and password-recovery changes are committed on `foundation` but could not be deployed because the Vercel deployment API reached its 100-deploy daily limit. Retry after the limit resets or resolve the team plan limit.
 - Vercel preview SSO is enabled. Complete the signed-in founder and reviewer browser test on the latest preview before any production promotion.
 
