@@ -26,3 +26,24 @@
 @keyframes workspace-reveal{from{opacity:.35;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.workspace-evidence-details{padding-inline:12px}.workspace-evidence-details>summary{font-size:10px}.workspace-edit-details>summary{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.workspace-edit-details .business-name-form,.workspace-evidence-details .evidence-form{animation:none}}
+
+
+/* Evidence-led mission cards */
+.workspace-shell .mission-work-section{padding:29px;border:1px solid #ffffff12;border-radius:20px;background:radial-gradient(ellipse at 100% 0,#ff925b10,transparent 48%),linear-gradient(145deg,#20232b,#17191f)}
+.workspace-shell .mission-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.workspace-shell .mission-work-card{min-width:0;padding:20px;border:1px solid #ffffff12;border-radius:16px;background:#111318;transition:transform .2s,border-color .2s}
+.workspace-shell .mission-work-card:hover{transform:translateY(-2px);border-color:#ffb18a45}
+.workspace-shell .mission-work-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.workspace-shell .mission-work-card-top>span{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffb18a44;border-radius:10px;background:#ff925b12;color:#ffb18a;font-size:12px;font-weight:900}
+.workspace-shell .mission-work-card-top>strong{color:#ffb18a;font-size:10px;letter-spacing:.08em}
+.workspace-shell .mission-work-card h3{margin:0 0 7px;font-size:17px;letter-spacing:-.03em}
+.workspace-shell .mission-work-card>p{min-height:40px;margin:0 0 15px;color:#a5a7ae;font-size:11px;line-height:1.65}
+.workspace-shell .mission-work-form{display:grid;gap:9px}
+.workspace-shell .mission-work-form label{color:#c5c6cc;font-size:10px;font-weight:800}
+.workspace-shell .mission-work-form textarea{width:100%;min-height:88px;resize:vertical;padding:12px;border:1px solid #ffffff19;border-radius:10px;outline:none;background:#1a1c22;color:#f5f2ed;font:inherit;font-size:12px;line-height:1.6}
+.workspace-shell .mission-work-form textarea:focus{border-color:#ffb18a88;box-shadow:0 0 0 3px #ff925b12}
+.workspace-shell .mission-work-form .button,.workspace-shell .mission-submit-form .button{min-height:42px;padding:0 13px;font-size:10px}
+.workspace-shell .mission-submit-form{margin-top:8px}
+.workspace-shell .mission-locked-note{padding:12px;border:1px solid #ffb18a24;border-radius:10px;background:#ff925b0c;color:#ffb18a;font-size:10px;font-weight:800}
+@media(max-width:720px){.workspace-shell .mission-work-section{padding:19px}.workspace-shell .mission-work-grid{grid-template-columns:1fr;gap:10px}.workspace-shell .mission-work-card{padding:17px}.workspace-shell .mission-work-card>p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.workspace-shell .mission-work-card{transition:none}}
