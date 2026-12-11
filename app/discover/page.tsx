@@ -5,7 +5,7 @@ import XPRewardToast from "@/app/components/XPRewardToast";
 import { chooseIdea, generateOpportunities, toggleSavedIdea } from "./actions";
 import "./discover.css";
 
-type Idea = { id:string; title:string; summary:string|null; saved:boolean; selected:boolean; details:{customer?:string;problem?:string;offer?:string;indicative_startup_capital_gbp?:number;indicative_hours_per_week?:number;first_steps?:string[];validation_questions?:string[];caveat?:string} };
+type Idea = { id:string; title:string; summary:string|null; saved:boolean; selected:boolean; details:{fit_summary?:string;customer?:string;problem?:string;offer?:string;indicative_startup_capital_gbp?:number;indicative_hours_per_week?:number;first_steps?:string[];validation_questions?:string[];caveat?:string} };
 
 export default async function DiscoverPage({ searchParams }: { searchParams:Promise<{error?:string;generated?:string;selected?:string}> }) {
  const supabase=await createClient();const {data:auth}=await supabase.auth.getClaims();const userId=auth?.claims?.sub;if(!userId)redirect("/login");
