@@ -93,3 +93,7 @@
 .workspace-shell .mission-task-list{display:grid;gap:6px;margin:12px 0 16px;padding:0;list-style:none}
 .workspace-shell .mission-task-list li{position:relative;padding-left:19px;color:#aaaab2;font-size:10px;line-height:1.55}
 .workspace-shell .mission-task-list li:before{content:"";position:absolute;left:2px;top:5px;width:7px;height:7px;border:1px solid #ffb18a77;border-radius:50%;background:#ff925b18}
+
+.workspace-shell .business-enquiry-delete{margin-top:10px}
+.workspace-shell .business-enquiry-delete button{padding:6px 9px;border:1px solid #ffffff20;border-radius:8px;background:transparent;color:#aaa;font-size:9px;font-weight:800;cursor:pointer}
+.workspace-shell .business-enquiry-delete button:hover{border-color:#d88e8e88;color:#f0b4b4}
