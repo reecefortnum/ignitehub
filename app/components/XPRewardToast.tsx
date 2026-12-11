@@ -24,7 +24,7 @@ export default function XPRewardToast({ initialReward }: { initialReward?:XPRewa
    const age=initialReward.created_at?Date.now()-new Date(initialReward.created_at).getTime():Infinity;
    if(age>=0&&age<30*60*1000)show(initialReward);
   }
-  return()=>{window.removeEventListener("ignitehub:xp",onReward);if(dismiss)clearTimeout(dismiss);};
+  return()=>{if(dismiss)clearTimeout(dismiss);};
  },[initialReward]);
  if(!reward)return null;
  return <div className="ih-xp-toast" role="status" aria-live="polite"><div className="ih-xp-burst" aria-hidden="true"><span>✦</span><i/><b/><em/></div><div className="ih-xp-copy"><small>REWARD UNLOCKED</small><strong>+{reward.amount} XP</strong><span>{reward.label||"Mission approved"}</span></div><div className="ih-xp-spark" aria-hidden="true">✧</div></div>;
