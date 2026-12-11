@@ -2,7 +2,10 @@
   "name": "ignitehub",
   "version": "0.1.0",
   "private": true,
-  "overrides": {\n    "postcss": "^8.5.32"\n  },\n  "scripts": {
+  "overrides": {
+    "postcss": "^8.5.32"
+  },
+  "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
