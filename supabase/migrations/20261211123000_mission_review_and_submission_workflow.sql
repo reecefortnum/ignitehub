@@ -19,6 +19,7 @@ create policy read_own_mission_submissions on public.mission_submissions for sel
 revoke all on public.mission_submissions from anon,authenticated;
 grant select on public.mission_submissions to authenticated;
 drop policy if exists own_user_missions on public.user_missions;
+drop policy if exists read_own_user_missions on public.user_missions;
 create policy read_own_user_missions on public.user_missions for select to authenticated using (user_id=(select auth.uid()));
 revoke insert,update,delete on public.user_missions from anon,authenticated;
 
