@@ -18,7 +18,9 @@ const stages = [
 export default async function DashboardPage() {
  const supabase=await createClient();
  const {data}=await supabase.auth.getClaims();
- const userId=data?.claims?.sub;
+ const claims=data?.claims as {sub?:string;app_metadata?:{role?:string}}|undefined;
+ const userId=claims?.sub;
+ const canReview=["admin","reviewer"].includes(claims?.app_metadata?.role??"");
  if(!userId) redirect("/login");
  await supabase.rpc("sync_discover_mission_rewards");
  const [pr,br,mr,xr,lr]=await Promise.all([
@@ -58,6 +60,7 @@ export default async function DashboardPage() {
     <form action={signOut}><button className="signout-button">↗ Sign out</button></form>
    </div>
   </aside>
+  <nav className="mobile-app-nav" aria-label="Main navigation"><Link className="mobile-nav-item selected" href="/dashboard"><span>⌂</span><small>Home</small></Link><Link className="mobile-nav-item" href="/discover"><span>✳</span><small>Discover</small></Link><Link className="mobile-nav-item" href="/missions"><span>◈</span><small>Missions</small></Link><Link className="mobile-nav-item" href="/settings"><span>⚙</span><small>Settings</small></Link>{canReview&&<Link className="mobile-nav-item" href="/review"><span>▤</span><small>Review</small></Link>}</nav>
   <section className="dashboard-main">
    <header className="dash-header"><div><span className="eyebrow"><i/> YOUR COMMAND CENTRE</span><h1>Good to see you, <em>{first}.</em></h1><p>One focused step at a time. Let&apos;s get your business moving.</p></div><Link href="/settings" className="avatar-placeholder" aria-label="Open account settings">{first.slice(0,1).toUpperCase()}</Link></header>
    <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link><Link href="/settings">Settings</Link></nav>
