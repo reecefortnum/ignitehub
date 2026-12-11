@@ -19,3 +19,32 @@
 .ih-discover .profile-strip>div{position:relative;overflow:hidden;min-height:86px;border-radius:15px;transition:transform .2s,border-color .2s}.ih-discover .profile-strip>div:after{content:"";position:absolute;right:-16px;bottom:-28px;width:70px;height:70px;border:1px solid #ffb18a22;border-radius:50%;box-shadow:0 0 0 12px #ffb18a08,0 0 0 24px #ffb18a05}.ih-discover .profile-strip>div:hover{transform:translateY(-3px);border-color:#ffb18a44}
 .ih-discover .opportunity-section{border-top:1px solid #ffffff13;margin-top:14px;padding-top:37px}.ih-discover .opportunity-heading{align-items:center;margin-bottom:25px}.ih-discover .opportunity-heading h2{font-size:34px}.ih-discover .idea-grid{gap:16px}.ih-discover .idea-card{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#242731,#17191f);box-shadow:0 14px 40px #0002;transition:transform .24s,border-color .24s,box-shadow .24s}.ih-discover .idea-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ff7540,#ffd0a2);opacity:.65}.ih-discover .idea-card:after{content:"✳";position:absolute;right:22px;top:47px;color:#ffb18a12;font-size:90px;line-height:1;pointer-events:none}.ih-discover .idea-card:hover{transform:translateY(-4px);border-color:#ffb18a55;box-shadow:0 20px 48px #0004}.ih-discover .idea-card.selected{border-color:#ffb18a99}.ih-discover .idea-card h3{position:relative;z-index:1;font-size:27px;max-width:85%}.ih-discover .idea-card-top span:first-child{color:#ffb18a}.ih-discover .idea-detail{position:relative;z-index:1}.ih-discover .idea-metrics{margin-top:7px;padding:15px 0}.ih-discover .idea-actions{position:relative;z-index:1}.ih-discover .idea-actions .button-primary{box-shadow:0 7px 22px #ff925b20}.ih-discover .empty-opportunities{padding:60px 25px}.ih-discover .empty-symbol{width:78px;height:78px;border-radius:25px;font-size:36px;box-shadow:0 0 55px #ff925b22}
 @media(max-width:720px){.ih-discover .discover-hero{padding-top:43px}.ih-discover .discover-hero h1{font-size:56px}.ih-discover .opportunity-heading h2{font-size:27px}.ih-discover .idea-card h3{font-size:24px}.ih-discover .profile-strip>div{min-height:79px}}
+
+
+/* Tap-first idea cards: details are progressive, not dumped on the screen */
+.ih-discover .idea-card{display:flex;flex-direction:column;min-height:0}
+.ih-discover .idea-card h3{font-size:29px;margin-top:19px}
+.ih-discover .idea-summary{min-height:0;max-width:460px;font-size:13px;line-height:1.65}
+.ih-discover .idea-metrics{margin-top:15px;padding:15px 0 13px;gap:25px}
+.ih-discover .idea-metrics>span{font-size:10px}
+.ih-discover .idea-metrics strong{font-size:17px}
+.ih-discover .idea-more{margin-top:2px;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.ih-discover .idea-more summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;color:#ffb18a;font-size:12px;font-weight:800}
+.ih-discover .idea-more summary::-webkit-details-marker{display:none}
+.ih-discover .idea-more summary b{width:24px;height:24px;display:grid;place-items:center;border:1px solid #ffb18a44;border-radius:8px;font-size:16px;transition:transform .2s}
+.ih-discover .idea-more[open] summary b{transform:rotate(45deg)}
+.ih-discover .idea-more-content{padding:0 0 13px;animation:idea-reveal .2s ease}
+.ih-discover .idea-more-content .idea-detail{padding:10px 0}
+.ih-discover .idea-more-content .idea-detail p{font-size:12px}
+.ih-discover .idea-first-steps{padding:13px 0 7px}
+.ih-discover .idea-first-steps>b{font-size:9px;color:#ffb18a;letter-spacing:.13em}
+.ih-discover .idea-first-steps p{display:flex;gap:10px;align-items:start;margin:10px 0;color:#d0cfca;font-size:11px;line-height:1.6}
+.ih-discover .idea-first-steps p span{color:#ffb18a;font-size:9px}
+.ih-discover .idea-snapshot-link{display:inline-flex;margin-top:10px;color:#ffb18a;font-size:11px}
+.ih-discover .idea-actions{margin-top:auto;padding-top:17px;display:grid;grid-template-columns:.7fr 1.3fr}
+.ih-discover .idea-actions form{min-width:0}
+.ih-discover .idea-actions button{width:100%;min-height:54px}
+.ih-discover .idea-actions .button-outline{background:#ffffff08;border-color:#ffffff22}
+@keyframes idea-reveal{from{opacity:.3;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.ih-discover .idea-card h3{font-size:25px}.ih-discover .idea-actions{grid-template-columns:.7fr 1.3fr}.ih-discover .idea-actions button{min-height:55px;font-size:13px}.ih-discover .idea-more summary{min-height:52px}}
+@media(prefers-reduced-motion:reduce){.ih-discover .idea-more-content{animation:none}.ih-discover .idea-more summary b{transition:none}}
