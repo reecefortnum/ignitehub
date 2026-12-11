@@ -27,8 +27,8 @@ export async function saveValidationNote(formData: FormData) {
 export async function saveMissionWork(formData: FormData) {
  const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
  const businessId=String(formData.get("business_id")??""); const missionId=String(formData.get("mission_id")??"");
- const work=String(formData.get("work")??"").trim().slice(0,5000);
- if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId||work.length<20) redirect(`/workspace/${businessId}?missionError=Add%20a%20little%20more%20detail%20before%20saving.`);
+ const work=String(formData.get("work")??"").trim().slice(0,5000);\n const choices=formData.getAll("choices").map(value=>String(value).trim().slice(0,100)).filter(Boolean).slice(0,12);\n const evidenceRequired=["know-your-competition","customer-conversations","refine-offer","legal-admin","launch-checklist","launch"].includes(missionId);
+ if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId||(evidenceRequired?work.length<20:work.length<20&&choices.length===0)) redirect(`/workspace/${businessId}?missionError=Add%20a%20little%20more%20detail%20before%20saving.`);
  const [{data:business},{data:mission},{data:purchase}]=await Promise.all([
   supabase.from("businesses").select("id,current_stage").eq("id",businessId).eq("user_id",userId).maybeSingle(),
   supabase.from("missions").select("id,stage,title,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
@@ -37,7 +37,7 @@ export async function saveMissionWork(formData: FormData) {
  if(!business||!mission||mission.stage!==business.current_stage) redirect("/dashboard");
  if(mission.requires_purchase&&!purchase) redirect(`/workspace/${businessId}?missionLocked=1`);
  const {data:existing}=await supabase.from("deliverables").select("id").eq("user_id",userId).eq("mission_id",missionId).eq("type","mission_work").order("updated_at",{ascending:false}).limit(1).maybeSingle();
- const payload={user_id:userId,business_id:businessId,mission_id:missionId,type:"mission_work",title:mission.deliverable_type||mission.title,content:{work,submitted_at:null}};
+ const payload={user_id:userId,business_id:businessId,mission_id:missionId,type:"mission_work",title:mission.deliverable_type||mission.title,content:{work,choices,submitted_at:null}};
  const result=existing
   ? await supabase.from("deliverables").update({business_id:businessId,title:payload.title,content:payload.content,updated_at:new Date().toISOString()}).eq("id",existing.id).eq("user_id",userId)
   : await supabase.from("deliverables").insert(payload);
