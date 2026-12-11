@@ -13,6 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <form action={signIn} className="auth-form">
         <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" placeholder="Your password" required/></label>
+        <p className="auth-forgot-link"><Link href="/forgot-password">Forgot your password?</Link></p>
         <button className="button button-primary auth-submit" type="submit">Log in <span>↗</span></button>
       </form>
       <p className="auth-switch">New to IGNITEHUB? <Link href="/signup">Create an account</Link></p>
