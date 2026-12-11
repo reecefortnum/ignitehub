@@ -48,12 +48,12 @@ export default function JourneyStageList({ stages, businessId }: Props) {
           const submitted = mission.submission_status === "submitted";
           const revision = mission.submission_status === "revision_required";
           const done = mission.status === "completed";
-          const statusText = approved ? "APPROVED" : submitted ? "SUBMITTED FOR REVIEW" : revision ? "CHANGES REQUESTED" : mission.draft_saved ? "DRAFT SAVED" : "";
+          const statusText = approved ? "APPROVED" : submitted ? "IN REVIEW" : revision ? "CHANGES REQUESTED" : mission.draft_saved ? "DRAFT SAVED" : "";
           return <motion.article className={done ? "stage-mission is-complete" : "stage-mission"} key={mission.id} initial={reduceMotion ? false : { opacity: 0, x: -8 }} whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.28, delay: reduceMotion ? 0 : missionIndex * 0.035 }}>
             <motion.div className="mission-status" animate={reduceMotion ? undefined : done ? { scale: [1, 1.12, 1] } : undefined} transition={{ duration: 0.35 }}>{done ? "✓" : mission.requires_purchase ? "◇" : "○"}</motion.div>
-            <div className="stage-mission-copy"><strong>{mission.title}</strong><p>{mission.objective}</p><small>DELIVERABLE · {mission.deliverable_type || "Practical business work"}{statusText ? " · " + statusText : ""}</small></div>
+            <div className="stage-mission-copy"><strong>{mission.title}</strong><p>{mission.objective}</p><small>DELIVERABLE · {mission.deliverable_type || "Practical business work"}</small>{statusText && <span className={"mission-progress-tag " + (approved ? "approved" : submitted ? "in-review" : revision ? "needs-changes" : "draft")}>{statusText}</span>}</div>
             <div className="mission-reward">+{mission.xp} XP</div>
-            {businessId && <Link className="mission-open-link" href={"/workspace/" + businessId + "/missions/" + mission.id}>{done ? "Review work ↗" : "Open mission ↗"}</Link>}
+            {businessId && <Link className="mission-open-link" href={mission.requires_purchase ? "/missions?locked=1" : "/workspace/" + businessId + "/missions/" + mission.id}>{mission.requires_purchase ? "Unlock with Launch ↗" : done ? "Review work ↗" : "Open mission ↗"}</Link>}
           </motion.article>;
         })}{total === 0 && <p className="empty-stage">Missions for this stage are being prepared.</p>}</div>
         {stage.id === 1 && <Link className="stage-action" href="/discover">Continue in Discover ↗</Link>}
