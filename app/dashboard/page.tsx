@@ -41,7 +41,9 @@ export default async function DashboardPage() {
  const nextHref=business?"/workspace/"+business.id:"/discover";
  const nextLabel=business?"Continue your business":"Find your business idea";
  const stageHref=(stage:number)=>stage===1?"/discover":business?"/workspace/"+business.id:"/discover";
- const latestXP=xr.data?.[0];\n return <main className="app-shell ih-dashboard">\n  <XPRewardToast initialReward={latestXP?{id:latestXP.id,amount:latestXP.amount,label:latestXP.reason==="mission_completed"?"Mission approved":"Progress reward",created_at:latestXP.created_at}:null}/>
+ const latestXP=xr.data?.[0];
+ return <main className="app-shell ih-dashboard">
+  <XPRewardToast initialReward={latestXP?{id:latestXP.id,amount:latestXP.amount,label:latestXP.reason==="mission_completed"?"Mission approved":"Progress reward",created_at:latestXP.created_at}:null}/>
   <aside className="sidebar">
    <Link className="brand" href="/"><BrandLogo /></Link>
    <div className="side-label">YOUR WORKSPACE</div>
