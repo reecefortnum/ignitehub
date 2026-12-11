@@ -23,7 +23,6 @@ export async function saveMissionWork(formData:FormData){
  const content:Record<string,string>={};
  for(const field of guide.fields){
   const value=String(formData.get(field.name)??"").trim().slice(0,4000);
-  if(field.required&&!value)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=Complete%20the%20required%20fields.");
   content[field.name]=value;
  }
  content._saved_at=new Date().toISOString();
