@@ -199,3 +199,7 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .ih-onboard-preset,.ih-stage-node,.ih-stage-mission,.dash-stage,.workspace-card{transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .22s,background .22s,box-shadow .22s}
 .ih-onboard-preset:active,.ih-stage-node:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.auth-forgot-link{margin:-4px 0 4px;text-align:right;font-size:11px}
+.auth-forgot-link a{color:#ffb18a;text-decoration:none;font-weight:800}
+.auth-forgot-link a:hover{text-decoration:underline}
