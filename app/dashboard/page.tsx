@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/login/actions";
 import BrandLogo from "../components/BrandLogo";
+import XPRewardToast from "../components/XPRewardToast";
 
 const stages = [
  { n:"01", name:"Discover", line:"Find an opportunity", icon:"✳" },
@@ -23,7 +24,7 @@ export default async function DashboardPage() {
   supabase.from("profiles").select("display_name,username,onboarding_completed_at").eq("id",userId).maybeSingle(),
   supabase.from("businesses").select("id,name,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}),
   supabase.from("missions").select("id,title,objective,xp,stage").eq("requires_purchase",false).order("stage").order("position").limit(3),
-  supabase.from("xp_events").select("amount").eq("user_id",userId),
+  supabase.from("xp_events").select("id,amount,reason,created_at,mission_id").eq("user_id",userId).order("created_at",{ascending:false}),
   supabase.from("levels").select("level,name,min_xp").order("level")
  ]);
  if(!pr.data?.onboarding_completed_at) redirect("/onboarding");
@@ -39,7 +40,7 @@ export default async function DashboardPage() {
  const nextHref=business?"/workspace/"+business.id:"/discover";
  const nextLabel=business?"Continue your business":"Find your business idea";
  const stageHref=(stage:number)=>stage===1?"/discover":business?"/workspace/"+business.id:"/discover";
- return <main className="app-shell ih-dashboard">
+ const latestXP=xr.data?.[0];\n return <main className="app-shell ih-dashboard">\n  <XPRewardToast initialReward={latestXP?{id:latestXP.id,amount:latestXP.amount,label:latestXP.reason==="mission_completed"?"Mission approved":"Progress reward",created_at:latestXP.created_at}:null}/>
   <aside className="sidebar">
    <Link className="brand" href="/"><BrandLogo /></Link>
    <div className="side-label">YOUR WORKSPACE</div>
