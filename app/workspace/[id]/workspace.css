@@ -110,3 +110,11 @@
 .workspace-shell .mission-review-feedback{margin:12px 0;padding:11px 12px;border:1px solid #e4ad6b44;border-radius:10px;background:#e4ad6b0c}
 .workspace-shell .mission-review-feedback b{font-size:9px;letter-spacing:.12em;color:#f0bd7d}
 .workspace-shell .mission-review-feedback p{margin:6px 0 0;color:#c9b59e;font-size:10px;line-height:1.6}
+
+.workspace-toolkit-promo{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:15px;padding:21px 23px;border:1px solid #ffab7c35;border-radius:16px;background:radial-gradient(circle at 90% 10%,#ff925b16,transparent 42%),linear-gradient(135deg,#25232a,#191b20)}
+.workspace-toolkit-promo h2{margin:8px 0 6px;font-size:21px;letter-spacing:-.045em;color:#f5f0e9}
+.workspace-toolkit-promo p{max-width:560px;margin:0;color:#a7a9b0;font-size:10px;line-height:1.7}
+.workspace-toolkit-promo .button{white-space:nowrap;min-height:44px;font-size:9px}
+.mission-guided-link{display:inline-flex;margin:5px 0 12px;padding:8px 10px;border:1px solid #ffab7c44;border-radius:8px;color:#ffbd9a;font-size:9px;font-weight:850}
+.mission-guided-link:hover{background:#ff925b15}
+@media(max-width:620px){.workspace-toolkit-promo{align-items:stretch;flex-direction:column;padding:17px}.workspace-toolkit-promo .button{width:100%}}
