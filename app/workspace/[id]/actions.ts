@@ -27,7 +27,9 @@ export async function saveValidationNote(formData: FormData) {
 export async function saveMissionWork(formData: FormData) {
  const supabase=await createClient(); const {data:auth}=await supabase.auth.getClaims(); const userId=auth?.claims?.sub; if(!userId) redirect("/login");
  const businessId=String(formData.get("business_id")??""); const missionId=String(formData.get("mission_id")??"");
- const work=String(formData.get("work")??"").trim().slice(0,5000);\n const choices=formData.getAll("choices").map(value=>String(value).trim().slice(0,100)).filter(Boolean).slice(0,12);\n const evidenceRequired=["know-your-competition","customer-conversations","refine-offer","legal-admin","launch-checklist","launch"].includes(missionId);
+ const work=String(formData.get("work")??"").trim().slice(0,5000);
+ const choices=formData.getAll("choices").map(value=>String(value).trim().slice(0,100)).filter(Boolean).slice(0,12);
+ const evidenceRequired=["know-your-competition","customer-conversations","refine-offer","legal-admin","launch-checklist","launch"].includes(missionId);
  if(!/^[0-9a-f-]{36}$/i.test(businessId)||!missionId||(evidenceRequired?work.length<20:work.length<20&&choices.length===0)) redirect(`/workspace/${businessId}?missionError=Add%20a%20little%20more%20detail%20before%20saving.`);
  const [{data:business},{data:mission},{data:purchase}]=await Promise.all([
   supabase.from("businesses").select("id,current_stage").eq("id",businessId).eq("user_id",userId).maybeSingle(),
