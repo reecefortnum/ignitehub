@@ -36,7 +36,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
   <div className="ih-onboard-layout">
    <section className="ih-onboard-visual" aria-hidden="true">
     <div className="ih-onboard-glow"/><div className="ih-onboard-orbit orbit-one"/><div className="ih-onboard-orbit orbit-two"/>
-    <div className="ih-onboard-visual-copy"><span>THE FIRST STEP IS THE ONLY ONE YOU NEED TO TAKE.</span><h2>You bring the<br/><em>ambition.</em><br/>We'll build the<br/>business with you.</h2><p>No idea? No experience? No problem.</p></div>
+    <div className="ih-onboard-visual-copy"><span>THE FIRST STEP IS THE ONLY ONE YOU NEED TO TAKE.</span><h2>You bring the<br/><em>ambition.</em><br/>We&apos;ll build the<br/>business with you.</h2><p>No idea? No experience? No problem.</p></div>
     <div className="ih-onboard-floating-card"><span>✦</span><div><b>YOUR POTENTIAL</b><small>{step===0?"Your interests":step===1?"Your strengths":"Your starting point"}</small></div><i>0{step+1}</i></div>
     <div className="ih-onboard-visual-foot"><span>01 — 03</span><span>FROM ZERO TO LAUNCHED</span></div>
    </section>
@@ -49,7 +49,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
      {interests.map(v=><input key={v} type="hidden" name="interests" value={v}/>)}{skills.map(v=><input key={v} type="hidden" name="skills" value={v}/>)}
      <input type="hidden" name="startup_capital_gbp" value={capital}/><input type="hidden" name="hours_per_week" value={hours}/><input type="hidden" name="ambition" value={ambition}/><input type="hidden" name="background" value=""/><input type="hidden" name="risk_tolerance" value="medium"/>
      {step===0&&<div className="ih-onboard-panel"><div className="ih-onboard-choice-grid">{interestOptions.map(([v,icon])=><button type="button" key={v} aria-pressed={interests.includes(v)} className={interests.includes(v)?"ih-onboard-choice selected":"ih-onboard-choice"} onClick={()=>toggle(v,interests,setInterests)}><span>{icon}</span>{v}<i>{interests.includes(v)?"✓":"＋"}</i></button>)}</div><small>{interests.length} selected · Pick as many as you like.</small></div>}
-     {step===1&&<div className="ih-onboard-panel"><div className="ih-onboard-choice-grid">{skillOptions.map(([v,icon])=><button type="button" key={v} aria-pressed={skills.includes(v)} className={skills.includes(v)?"ih-onboard-choice selected":"ih-onboard-choice"} onClick={()=>toggle(v,skills,setSkills)}><span>{icon}</span>{v}<i>{skills.includes(v)?"✓":"＋"}</i></button>)}</div><small>{skills.length} selected · You don't need formal experience.</small></div>}
+     {step===1&&<div className="ih-onboard-panel"><div className="ih-onboard-choice-grid">{skillOptions.map(([v,icon])=><button type="button" key={v} aria-pressed={skills.includes(v)} className={skills.includes(v)?"ih-onboard-choice selected":"ih-onboard-choice"} onClick={()=>toggle(v,skills,setSkills)}><span>{icon}</span>{v}<i>{skills.includes(v)?"✓":"＋"}</i></button>)}</div><small>{skills.length} selected · You don&apos;t need formal experience.</small></div>}
      {step===2&&<div className="ih-onboard-panel ih-onboard-final">
       <label>YOUR STARTING BUDGET</label><div className="ih-onboard-preset-grid">{budgets.map(option=><button type="button" key={option.value} aria-pressed={capital===option.value} className={capital===option.value?"ih-onboard-preset selected":"ih-onboard-preset"} onClick={()=>setCapital(option.value)}><b>{option.label}</b><small>{option.hint}</small><i>{capital===option.value?"✓":"＋"}</i></button>)}</div>
       <label>TIME YOU CAN GIVE EACH WEEK</label><div className="ih-onboard-preset-grid ih-time-grid">{timeOptions.map(option=><button type="button" key={option.value} aria-pressed={hours===option.value} className={hours===option.value?"ih-onboard-preset selected":"ih-onboard-preset"} onClick={()=>setHours(option.value)}><b>{option.label}</b><i>{hours===option.value?"✓":"＋"}</i></button>)}</div>
@@ -57,7 +57,7 @@ export default function OnboardingQuiz({ error }: { error?: string }) {
      </div>}
      <div className="ih-onboard-controls">{step>0&&<button type="button" className="ih-onboard-back" onClick={()=>setStep(v=>v-1)}>← Back</button>}{step<2?<button type="button" className="ih-onboard-continue" onClick={()=>setStep(v=>v+1)}>Continue <span>↗</span></button>:<button type="submit" className="ih-onboard-continue">Build my business matches <span>✦</span></button>}</div>
     </form>
-    <p className="ih-onboard-reassurance"><span>✦</span> NO IDEA NEEDED. WE'LL HELP YOU FIND ONE.</p>
+    <p className="ih-onboard-reassurance"><span>✦</span> NO IDEA NEEDED. WE&apos;LL HELP YOU FIND ONE.</p>
    </section>
   </div>
   <footer className="ih-onboard-footer"><span>IGNITEHUB © 2026</span><span>YOUR JOURNEY. YOUR PACE.</span><span>BUILT FOR THE NEXT GENERATION OF FOUNDERS.</span></footer>
