@@ -47,3 +47,5 @@
 .workspace-shell .mission-locked-note{padding:12px;border:1px solid #ffb18a24;border-radius:10px;background:#ff925b0c;color:#ffb18a;font-size:10px;font-weight:800}
 @media(max-width:720px){.workspace-shell .mission-work-section{padding:19px}.workspace-shell .mission-work-grid{grid-template-columns:1fr;gap:10px}.workspace-shell .mission-work-card{padding:17px}.workspace-shell .mission-work-card>p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.workspace-shell .mission-work-card{transition:none}}
+
+.workspace-shell .mission-pending-note{margin-top:9px;padding:11px 12px;border:1px solid #ffb18a30;border-radius:10px;background:#ff925b0c;color:#ffbd9a;font-size:10px;font-weight:850;letter-spacing:.03em}
