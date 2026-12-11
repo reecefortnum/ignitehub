@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/login/actions";
+import MotionReveal from "@/app/components/MotionReveal";
 
 export default async function DashboardPage() {
  const supabase=await createClient();
@@ -49,13 +50,13 @@ export default async function DashboardPage() {
   </nav>
   <section className="dashboard-main">
    <header className="dash-header"><div><span className="eyebrow">YOUR COMMAND CENTRE</span><h1>Welcome back, <em>{first}.</em></h1><p>Your next move starts here.</p></div><div className="avatar-placeholder">{first.slice(0,1).toUpperCase()}</div></header>
-   <div className="stats-grid">
+   <MotionReveal className="stats-grid" stagger>
     <article className="stat-card"><span>YOUR LEVEL</span><strong>{String(currentLevel?.level??1).padStart(2,"0")}</strong><small>{currentLevel?.name??"Beginner"}</small></article>
     <article className="stat-card"><span>TOTAL XP</span><strong>{xp}</strong><small>{nextLevel?(nextLevel.min_xp-xp)+" XP to "+nextLevel.name:"Top level unlocked"}</small></article>
     <article className="stat-card"><span>BUSINESS PROJECTS</span><strong>{br.data?.length??0}</strong><small>Your ideas, taking shape</small></article>
-   </div>
-   <section className="workspace-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR BUSINESS</span><h2>{business?.name||"Your first business starts with an idea."}</h2></div><span className="status-pill">{business?"STAGE "+business.current_stage+" / 6":"NOT STARTED"}</span></div><p>{business?"Continue building your business and keep your progress moving.":"Discover opportunities that fit your skills, interests and resources. Save the ones worth exploring."}</p><Link className="button button-primary" href={business?"/workspace/"+business.id:"/discover"}>{business?"Continue your business":"Discover business ideas"} <span>↗</span></Link></section>
-   <section className="missions-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR FIRST OBJECTIVES</span><h2>Start making moves.</h2></div><Link href="/missions" className="text-link">All missions ↗</Link></div>{(mr.data??[]).map((mission)=><article className="mission-row" key={mission.id}><span className="mission-index">0{mission.stage}</span><div><strong>{mission.title}</strong><p>{mission.objective}</p></div><span className="mission-xp">+{mission.xp} XP</span></article>)}</section>
+   </MotionReveal>
+   <MotionReveal className="workspace-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR BUSINESS</span><h2>{business?.name||"Your first business starts with an idea."}</h2></div><span className="status-pill">{business?"STAGE "+business.current_stage+" / 6":"NOT STARTED"}</span></div><p>{business?"Continue building your business and keep your progress moving.":"Discover opportunities that fit your skills, interests and resources. Save the ones worth exploring."}</p><Link className="button button-primary" href={business?"/workspace/"+business.id:"/discover"}>{business?"Continue your business":"Discover business ideas"} <span>↗</span></Link></MotionReveal>
+   <MotionReveal className="missions-panel" stagger><div className="panel-heading"><div><span className="eyebrow">YOUR FIRST OBJECTIVES</span><h2>Start making moves.</h2></div><Link href="/missions" className="text-link">All missions ↗</Link></div>{(mr.data??[]).map((mission)=><article className="mission-row" key={mission.id}><span className="mission-index">0{mission.stage}</span><div><strong>{mission.title}</strong><p>{mission.objective}</p></div><span className="mission-xp">+{mission.xp} XP</span></article>)}</MotionReveal>
   </section>
  </main>;
 }
