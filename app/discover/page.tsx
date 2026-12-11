@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import XPRewardToast from "@/app/components/XPRewardToast";
+import IdeaReveal from "./IdeaReveal";
 import { chooseIdea, generateOpportunities, toggleSavedIdea } from "./actions";
 import "./discover.css";
 
@@ -19,7 +20,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams:Prom
   </section>
   <section className="opportunity-section"><div className="opportunity-heading"><div><span className="eyebrow">YOUR IDEA MATCHES</span><h2>What could you build?</h2><p>Keep what excites you. Skip what doesn&apos;t. There are no wrong taps.</p></div><form action={generateOpportunities}><button className="button button-primary" type="submit">More ideas <span>✦</span></button></form></div>
    {params.error&&<p className="discover-alert">{params.error}</p>}{params.generated&&<p className="discover-success">Fresh ideas, just for you. Explore what feels right.</p>}{params.selected&&<p className="discover-success">Your business workspace is ready.</p>}
-   {savedIdeas.length===0?<div className="empty-opportunities"><div className="empty-symbol">✳</div><h3>Your ideas are waiting.</h3><p>We&apos;ll use your answers to create business ideas to explore.</p><form action={generateOpportunities}><button className="button button-primary" type="submit">Find my ideas ↗</button></form></div>:<div className="idea-grid">{savedIdeas.map((idea,index)=><article className={idea.selected?"idea-card selected":"idea-card"} key={idea.id}>
+   {savedIdeas.length===0?<div className="empty-opportunities"><div className="empty-symbol">✳</div><h3>Your ideas are waiting.</h3><p>We&apos;ll use your answers to create business ideas to explore.</p><form action={generateOpportunities}><button className="button button-primary" type="submit">Find my ideas ↗</button></form></div>:<IdeaReveal>{savedIdeas.map((idea,index)=><article className={idea.selected?"idea-card selected":"idea-card"} key={idea.id}>
     <div className="idea-card-top"><span>YOUR MATCH · 0{index+1}</span>{idea.selected?<span className="selected-tag">YOUR PICK ✓</span>:<span>IDEA CONCEPT</span>}</div>
     <h3>{idea.title}</h3><p className="idea-summary">{idea.summary}</p>{idea.details.fit_summary&&<p className="idea-fit-note"><span>✦</span>{idea.details.fit_summary}</p>}
     <div className="idea-metrics"><span>Starting spend<strong>£{idea.details.indicative_startup_capital_gbp??"—"}</strong></span><span>Time to test<strong>{idea.details.indicative_hours_per_week??"—"} hrs / week</strong></span></div>
@@ -29,7 +30,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams:Prom
      <Link className="idea-snapshot-link" href={"/discover/report/"+idea.id}>View full opportunity snapshot ↗</Link><p className="idea-caveat">{idea.details.caveat}</p>
     </div></details>
     <div className="idea-actions"><form action={toggleSavedIdea}><input type="hidden" name="idea_id" value={idea.id}/><input type="hidden" name="saved" value={String(idea.saved)}/><button className="button button-outline" type="submit">{idea.saved?"♥ Saved":"♡ Save"}</button></form><form action={chooseIdea}><input type="hidden" name="idea_id" value={idea.id}/><button className="button button-primary" type="submit">{idea.selected?"Open my workspace":"I like this idea"} <span>↗</span></button></form></div>
-   </article>)}</div>}
+   </article>)}</IdeaReveal>}
   </section><footer className="discover-footer"><span>IGNITEHUB · FROM ZERO TO LAUNCHED</span><Link href="/dashboard">Back home ↗</Link></footer>
  </main></>;
 }
