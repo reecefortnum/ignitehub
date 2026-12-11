@@ -38,6 +38,7 @@ export default async function DashboardPage() {
  const journeyProgress=business?Math.round(((activeStage-1)/6)*100):0;
  const nextHref=business?"/workspace/"+business.id:"/discover";
  const nextLabel=business?"Continue your business":"Find your business idea";
+ const stageHref=(stage:number)=>stage===1?"/discover":business?"/workspace/"+business.id:"/discover";
  return <main className="app-shell ih-dashboard">
   <aside className="sidebar">
    <Link className="brand" href="/"><BrandLogo /></Link>
@@ -63,7 +64,7 @@ export default async function DashboardPage() {
     <div className="dash-section-head"><div><span className="eyebrow">THE ROAD AHEAD</span><h2>Your launch journey</h2><p>Six clear stages. Each one brings you closer to your first customer.</p></div><Link href="/missions">View all missions ↗</Link></div>
     <div className="dash-journey-meta"><span>{business?"STAGE 0"+activeStage+" OF 06":"READY WHEN YOU ARE"}</span><strong>{journeyProgress}% <small>journey progress</small></strong></div>
     <div className="dash-journey-track"><i style={{width:journeyProgress+"%"}}/></div>
-    <div className="dash-stage-grid">{stages.map((stage,index)=>{const status=index+1<activeStage?"complete":index+1===activeStage?"active":"upcoming";return <article className={"dash-stage "+status} key={stage.n}><div className="dash-stage-top"><span>{stage.icon}</span><small>{stage.n}</small></div><strong>{stage.name}</strong><p>{stage.line}</p><span className="dash-stage-status">{status==="complete"?"✓ COMPLETE":status==="active"?"YOUR FOCUS":"UP NEXT"}</span></article>})}</div>
+    <div className="dash-stage-grid">{stages.map((stage,index)=>{const status=index+1<activeStage?"complete":index+1===activeStage?"active":"upcoming";return <Link href={stageHref(index+1)} className={"dash-stage "+status} key={stage.n}><div className="dash-stage-top"><span>{stage.icon}</span><small>{stage.n}</small></div><strong>{stage.name}</strong><p>{stage.line}</p><span className="dash-stage-status">{status==="complete"?"✓ COMPLETE":status==="active"?"YOUR FOCUS":"UP NEXT"}</span></Link>})}</div>
    </section>
    <section className="dash-lower-grid">
     <article className="dash-level-card"><div className="dash-section-head"><div><span className="eyebrow">YOUR PROGRESS</span><h2>Keep levelling up.</h2></div><span className="dash-level-emblem">✦</span></div><div className="dash-level-number">{String(currentLevel?.level??1).padStart(2,"0")}<span> / LEVEL</span></div><strong className="dash-level-name">{currentLevel?.name??"Beginner"}</strong><div className="dash-level-track"><i style={{width:xpProgress+"%"}}/></div><div className="dash-level-foot"><span>{xp} XP earned</span><span>{nextLevel?(nextLevel.min_xp-xp)+" XP to "+nextLevel.name:"Top level reached"}</span></div></article>
