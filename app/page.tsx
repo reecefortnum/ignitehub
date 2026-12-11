@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Reveal from "./components/Reveal";
+import BrandLogo from "./components/BrandLogo";
+import IntroSequence from "./components/IntroSequence";
 
 const steps = [
   { n:"01", icon:"🧭", title:"Take the quiz", copy:"A few quick answers. No idea needed." },
@@ -18,7 +20,8 @@ const stages = [
 
 export default function Home() {
   return <main className="site-main ih-home">
-    <nav className="nav shell"><Link className="brand" href="/" aria-label="IGNITEHUB home"><span className="brand-mark">I</span><span>IGNITE<span className="brand-muted">HUB</span></span></Link><div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a></div><Link className="nav-login" href="/login">Log in <span>↗</span></Link></nav>
+    <IntroSequence />
+    <nav className="nav shell"><Link className="brand" href="/" aria-label="IGNITEHUB home"><BrandLogo /></Link><div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a></div><Link className="nav-login" href="/login">Log in <span>↗</span></Link></nav>
 
     <section className="ih-hero shell">
       <div className="ih-hero-copy">
