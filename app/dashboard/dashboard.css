@@ -36,3 +36,5 @@
 .ih-dashboard a.dash-stage:focus-visible{outline:2px solid #ffad7e;outline-offset:3px}
 .ih-dashboard .dash-stage-status{display:inline-flex;align-items:center}
 .avatar-placeholder{text-decoration:none;cursor:pointer}
+.mobile-app-nav{display:none}
+@media(max-width:760px){.mobile-app-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;gap:4px;padding:8px;border:1px solid #ffffff1c;border-radius:18px;background:rgba(24,26,32,.95);backdrop-filter:blur(22px);box-shadow:0 12px 38px #0008}.mobile-nav-item{flex:1;min-width:0;display:grid;justify-items:center;gap:4px;padding:6px 2px;border-radius:11px;color:#92949c;text-decoration:none}.mobile-nav-item span{font-size:17px;line-height:1.1}.mobile-nav-item small{font-size:8px;font-weight:800}.mobile-nav-item.selected,.mobile-nav-item:hover{color:#ffb28b;background:#ff925b14}.dashboard-main{padding-bottom:115px}}
