@@ -18,8 +18,6 @@ export default function XPRewardToast({ initialReward }: { initialReward?:XPRewa
    if(dismiss)clearTimeout(dismiss);
    dismiss=setTimeout(()=>setReward(null),4200);
   };
-  const onReward=(event:Event)=>show((event as CustomEvent<XPReward>).detail);
-  window.addEventListener("ignitehub:xp",onReward);
   if(initialReward){
    const age=initialReward.created_at?Date.now()-new Date(initialReward.created_at).getTime():Infinity;
    if(age>=0&&age<30*60*1000)show(initialReward);
