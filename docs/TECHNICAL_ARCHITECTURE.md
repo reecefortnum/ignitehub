@@ -15,9 +15,10 @@
 - Onboarding: authenticated profile setup.
 - Dashboard: private founder workspace and progress overview.
 - Discover: authenticated profile-matched ideas, shortlist and selection.
-- Missions: six-stage roadmap; mission completion must be tied to evidence and server-authorised XP.
+- Missions: six-stage roadmap; draft deliverables are saved under owner-scoped RLS. Submissions are reviewed through a private reviewer queue; reviewer approval awards XP idempotently and advances the business stage only when all missions in that stage are complete. Discover milestones are reconciled from actual profile, ideas, selection and report-view records through an authenticated RPC.
 - Workspace: business record, deliverables and launch preparation.
-- Future services: evidence-backed reports, mentor conversations and launch checklist automation.
+- Reviewer route: `/review`, restricted to trusted `app_metadata.role` values `admin` or `reviewer`; review RPCs validate the role server-side as well.
+- Future services: evidence-backed market reports, mentor conversations and launch checklist automation.
 
 ## Data model already present in Supabase
 - `profiles`: identity, onboarding preferences and leaderboard privacy settings.
@@ -61,8 +62,8 @@ The `reports` table has owner, idea reference and JSONB `sections`. Its current 
 2. Test signup, confirmation resend, email redirect, login, logout and onboarding on the deployed preview.
 3. Confirm Supabase Auth redirect allowlist includes the preview and eventual production callback URLs.
 4. Test cross-user isolation for every user-owned table.
-5. Audit grants, RLS, functions and triggers; resolve leaked-password protection warning.
+5. Audit grants, RLS, functions and triggers; enable leaked-password protection. SECURITY DEFINER reviewer/progress RPCs must remain narrowly role/ownership-checked, with empty search paths and restricted anon grants.
 6. Test Discover generation, shortlist and selection under real authenticated sessions.
-7. Build evidence-backed opportunity reports and mission deliverables.
-8. Confirm Stripe account identity; integrate in test mode and test webhooks/idempotency.
+7. Build evidence-backed opportunity reports and complete mission review workflows. Current Discover snapshots remain unvalidated starter hypotheses.
+8. Connect a dedicated IGNITEHUB Stripe account in test mode; the only currently connected Stripe account is unrelated and live-mode, so it must not be used. Integrate checkout and verify webhook signatures/idempotency.
 9. Keep the existing production site live until the replacement is fully tested and explicitly approved.
