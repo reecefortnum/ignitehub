@@ -34,7 +34,7 @@ export default async function MissionsPage() {
  const journey=stages.map(stage=>{
   const stageMissions=allMissions.filter(m=>m.stage===stage.id);
   const isLocked=stageMissions.length>0&&stageMissions.every(m=>m.requires_purchase);
-  const state=isLocked?"locked":business&&stage.id<activeStage?"complete":stage.id===activeStage?"active":"upcoming";
+  const state: "complete" | "active" | "upcoming" | "locked" = isLocked?"locked":business&&stage.id<activeStage?"complete":stage.id===activeStage?"active":"upcoming";
   return {...stage,state,href:stage.id===1?"/discover":business?"/workspace/"+business.id:"/discover",missions:stageMissions.map(m=>({...m,status:progressById.get(m.id)}))};
  });
  return <main className="missions-shell">
