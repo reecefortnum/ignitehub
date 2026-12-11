@@ -41,3 +41,12 @@
 .stage-card.is-current-stage{border-color:#ffad8245;box-shadow:0 18px 55px #0002,0 0 0 1px #ffad8210}
 .stage-card.is-current-stage .stage-heading>div>span{color:#ffb58e}
 .stage-card.is-current-stage .stage-heading>small{color:#ffc09b;background:#ff9a6514;border:1px solid #ffad8238;border-radius:99px;padding:6px 9px}
+
+/* Clear mission-state feedback and honest paid-access actions */
+.mission-progress-tag{display:inline-flex;align-items:center;width:max-content;margin-top:6px;padding:4px 7px;border:1px solid #ffffff18;border-radius:99px;font-size:6px;font-weight:800;letter-spacing:.1em;color:#c9c4bd;background:#ffffff08}
+.mission-progress-tag.approved{color:#ffd0b3;border-color:#ffad8245;background:#ff925b16}
+.mission-progress-tag.in-review{color:#d8d0ff;border-color:#a99bff40;background:#8b7be817}
+.mission-progress-tag.needs-changes{color:#ffc4a8;border-color:#ff865544;background:#ff865510}
+.mission-progress-tag.draft{color:#c4c8d0;border-color:#aab2c022;background:#aab2c00c}
+.mission-open-link{max-width:100%;text-align:center}
+@media(max-width:720px){.mission-progress-tag{margin-left:0}.stage-mission-copy{flex-basis:calc(100% - 40px)}.mission-open-link{margin-left:36px}}
