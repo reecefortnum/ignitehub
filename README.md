@@ -42,8 +42,8 @@ Never place Supabase secret/service-role keys or Stripe secret keys in browser-e
 ## Current implementation
 
 - Responsive public landing page and visual design system.
-- Email signup confirmation, resend, login, sign-out, password recovery and password update.
-- Tap-first onboarding, personalised opportunity discovery and opportunity snapshots.
+- Email signup confirmation, resend, login, sign-out, password recovery and password update (12-character minimum).
+- Tap-first onboarding with budget, time, ambition and risk choices; personalised discovery across 18 concepts with concise fit explanations and opportunity snapshots.
 - Founder dashboard, six-stage roadmap, saved business workspace and tap-first mission drafts.
 - Evidence-led mission submissions, private reviewer queue, revision requests, one-time XP awards and server-side stage progression.
 - Public business pages with offer/pricing details, enquiry capture, rate limiting and a private owner inbox.
