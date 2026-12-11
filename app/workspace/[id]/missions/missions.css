@@ -21,3 +21,10 @@
 @keyframes completion-ring{0%{transform:scale(.78);opacity:.7}100%{transform:scale(1.35);opacity:0}}
 @media(max-width:540px){.mission-completion{grid-template-columns:1fr;gap:12px;padding:16px}.completion-orbit{width:58px;height:58px}.completion-orbit span{width:36px;height:36px}.completion-next{align-items:stretch;flex-direction:column}.completion-next>a{text-align:center}}
 @media(prefers-reduced-motion:reduce){.completion-orbit span,.completion-orbit i{animation:none}.completion-next>a{transition:none}.completion-next>a:hover{transform:none}}
+
+.mission-review-pending{padding:clamp(22px,4vw,34px);border:1px solid #a99bff35;border-radius:18px;background:radial-gradient(ellipse at 90% 0%,#a99bff12,transparent 45%),linear-gradient(145deg,#211f2d,#17171d);margin-bottom:18px}
+.mission-review-pending .eyebrow{font-size:8px;letter-spacing:.16em;color:#c7bbff}
+.mission-review-pending h2{font-size:clamp(23px,4vw,32px);letter-spacing:-.045em;margin:12px 0 8px;color:#f5f0ff}
+.mission-review-pending p{max-width:560px;color:#b4b0c2;font-size:11px;line-height:1.7;margin:0}
+.mission-review-pending>div{display:flex;align-items:center;gap:8px;margin-top:19px;color:#d8d0ff;font-size:9px;font-weight:700}
+.mission-review-pending-dot{width:7px;height:7px;border-radius:50%;background:#b8a8ff;box-shadow:0 0 12px #b8a8ff88}
