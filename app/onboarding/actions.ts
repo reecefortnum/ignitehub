@@ -44,5 +44,5 @@ export async function saveOnboarding(formData: FormData) {
   }).eq("id", userId);
 
   if (error) redirect("/onboarding?error=We%20could%20not%20save%20your%20profile.%20Please%20try%20again.");
-  redirect("/dashboard");
+  redirect("/discover/vision");
 }
