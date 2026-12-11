@@ -2,7 +2,7 @@
 
 **From zero to launched.**
 
-IGNITEHUB is an AI-powered business-building platform. It helps people discover a business opportunity, turn it into a practical plan, validate it with real customers, prepare the operating foundations and launch.
+IGNITEHUB is a guided business-building platform. It helps people discover a business opportunity, turn it into a practical plan, validate it with real customers, prepare the operating foundations and publish a simple public business page.
 
 ## Product model
 
@@ -41,7 +41,20 @@ Never place Supabase secret/service-role keys or Stripe secret keys in browser-e
 
 ## Current implementation
 
-The initial foundation includes the public landing page, responsive design system, metadata, pinned dependencies and cookie-based Supabase SSR client utilities. Authentication, Discover, dashboard and payment flows are next.
+- Responsive public landing page and visual design system.
+- Email signup confirmation, resend, login, sign-out, password recovery and password update.
+- Tap-first onboarding, personalised opportunity discovery and opportunity snapshots.
+- Founder dashboard, six-stage roadmap, saved business workspace and tap-first mission drafts.
+- Evidence-led mission submissions, private reviewer queue, revision requests, one-time XP awards and server-side stage progression.
+- Public business pages with offer/pricing details, enquiry capture, rate limiting and a private owner inbox.
+- Supabase RLS policies, narrow SECURITY DEFINER RPCs with empty search paths, and versioned SQL migrations.
+
+## Release blockers
+
+- Stripe Checkout and verified webhook integration are not connected. The only currently connected Stripe account is unrelated and live-mode; connect the dedicated IGNITEHUB account in test mode before enabling purchases.
+- Supabase Auth leaked-password protection is disabled and must be enabled in the Supabase Dashboard.
+- The latest READY preview is commit `a40d70f`. Newer public-page and password-recovery changes are committed on `foundation` but could not be deployed because the Vercel deployment API reached its 100-deploy daily limit. Retry after the limit resets or resolve the team plan limit.
+- Vercel preview SSO is enabled. Complete the signed-in founder and reviewer browser test on the latest preview before any production promotion.
 
 ## Product principles
 
