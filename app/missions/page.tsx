@@ -18,11 +18,12 @@ export default async function MissionsPage() {
  const {data:auth}=await supabase.auth.getClaims();
  const userId=auth?.claims?.sub;
  if(!userId) redirect("/login");
- const [{data:profile},{data:missions},{data:progress},{data:businesses}]=await Promise.all([
+ const [{data:profile},{data:missions},{data:progress},{data:businesses},{data:purchases}]=await Promise.all([
   supabase.from("profiles").select("display_name,onboarding_completed_at").eq("id",userId).maybeSingle(),
   supabase.from("missions").select("id,stage,position,title,objective,xp,requires_purchase,deliverable_type").order("stage").order("position"),
   supabase.from("user_missions").select("mission_id,status").eq("user_id",userId),
-  supabase.from("businesses").select("id,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}).limit(1)
+  supabase.from("businesses").select("id,current_stage").eq("user_id",userId).order("updated_at",{ascending:false}).limit(1),
+  supabase.from("purchases").select("id").eq("user_id",userId).eq("product","launch").eq("status","paid").limit(1)
  ]);
  if(!profile?.onboarding_completed_at) redirect("/onboarding");
  const progressById=new Map((progress??[]).map(item=>[item.mission_id,item.status]));
@@ -30,17 +31,22 @@ export default async function MissionsPage() {
  const freeMissions=allMissions.filter(m=>!m.requires_purchase);
  const completedCount=(progress??[]).filter(item=>item.status==="completed").length;
  const business=businesses?.[0];
- const activeStage=business?Math.min(6,Math.max(1,business.current_stage??1)):1;
+ const hasLaunchAccess=(purchases??[]).length>0;
  const journey=stages.map(stage=>{
   const stageMissions=allMissions.filter(m=>m.stage===stage.id);
-  const isLocked=stageMissions.length>0&&stageMissions.every(m=>m.requires_purchase);
-  const state: "complete" | "active" | "upcoming" | "locked" = isLocked?"locked":business&&stage.id<activeStage?"complete":stage.id===activeStage?"active":"upcoming";
-  return {...stage,state,href:stage.id===1?"/discover":business?"/workspace/"+business.id:"/discover",missions:stageMissions.map(m=>({...m,status:progressById.get(m.id)}))};
+  const isComplete=stageMissions.length>0&&stageMissions.every(m=>progressById.get(m.id)==="completed");
+  const isLocked=stageMissions.some(m=>m.requires_purchase)&&!hasLaunchAccess;
+  return {...stage,isComplete,isLocked,missions:stageMissions.map(m=>({...m,status:progressById.get(m.id)}))};
+ });
+ const activeStage=journey.find(stage=>!stage.isComplete&&!stage.isLocked)?.id??journey.find(stage=>stage.isLocked)?.id??1;
+ const displayJourney=journey.map(stage=>{
+  const state: "complete" | "active" | "upcoming" | "locked" = stage.isComplete?"complete":stage.isLocked?"locked":stage.id===activeStage?"active":"upcoming";
+  return {...stage,state,href:stage.id===1?"/discover":business?"/workspace/"+business.id:"/discover"};
  });
  return <main className="missions-shell">
   <header className="missions-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/dashboard">Dashboard</Link><Link href="/discover">Discover</Link><Link className="current" href="/missions">Missions</Link></nav></header>
   <section className="missions-hero"><div className="eyebrow"><span className="pulse"/> YOUR BUSINESS JOURNEY</div><h1>Six stages.<br/><em>One real launch.</em></h1><p>A visual roadmap from first idea to first customer. Tap a stage to see what happens next.</p></section>
-  <MissionJourney stages={journey} completedCount={completedCount} freeCount={freeMissions.length}/>
+  <MissionJourney stages={displayJourney} completedCount={completedCount} freeCount={freeMissions.length}/>
   <footer className="missions-footer"><span>IGNITEHUB · FROM ZERO TO LAUNCHED</span><Link href="/dashboard">Back to command centre ↗</Link></footer>
  </main>;
 }
