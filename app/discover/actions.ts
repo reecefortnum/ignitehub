@@ -74,11 +74,17 @@ export async function generateOpportunities() {
     const riskScore = risk === "low" ? (idea.capital <= 250 ? 2 : 0) : risk === "high" ? (idea.capital >= 500 ? 2 : 0) : (idea.capital > 100 && idea.capital <= 500 ? 1 : 0);
     const scalesWell = /digital|online|micro agency|curator/i.test(idea.title);
     const ambitionScore = ambition === "side_hustle" ? (idea.hours <= 6 ? 2 : 0) : ambition === "full_time" || ambition === "replace_income" ? (idea.hours >= 6 ? 2 : 0) : ambition === "scalable" || ambition === "exit" ? (scalesWell ? 3 : 0) : 0;
-    return { idea, score: interestScore + skillScore + resourceScore + riskScore + ambitionScore, tieBreak: Math.random() };
+    const matchedInterests=idea.interests.filter((x)=>interests.includes(x)).slice(0,2);
+    const matchedSkills=idea.skills.filter((x)=>skills.includes(x)).slice(0,2);
+    const fitParts=[...matchedInterests.map((x)=>"your interest in "+x.toLowerCase()),...matchedSkills.map((x)=>"your "+x.toLowerCase()+" skills")];
+    if(risk==="low"&&idea.capital<=250)fitParts.push("a lower-cost starting point");
+    if(ambition==="side_hustle"&&idea.hours<=6)fitParts.push("a part-time test");
+    const fitSummary=fitParts.length?("A match for "+fitParts.slice(0,3).join(" and ")+"."):"A starting point matched to your time and budget.";
+    return { idea, score: interestScore + skillScore + resourceScore + riskScore + ambitionScore, fitSummary, tieBreak: Math.random() };
   }).sort((a, b) => b.score - a.score || a.tieBreak - b.tieBreak).slice(0, 3);
 
   const batchId = crypto.randomUUID();
-  const rows = ranked.map(({ idea, score }) => ({
+  const rows = ranked.map(({ idea, score, fitSummary }) => ({
     user_id: userId,
     batch_id: batchId,
     title: idea.title,
@@ -87,6 +93,7 @@ export async function generateOpportunities() {
     selected: false,
     details: {
       matching_score: score,
+      fit_summary: fitSummary,
       customer: idea.customer,
       problem: idea.problem,
       offer: idea.offer,
