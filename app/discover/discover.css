@@ -48,3 +48,6 @@
 @keyframes idea-reveal{from{opacity:.3;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.ih-discover .idea-card h3{font-size:25px}.ih-discover .idea-actions{grid-template-columns:.7fr 1.3fr}.ih-discover .idea-actions button{min-height:55px;font-size:13px}.ih-discover .idea-more summary{min-height:52px}}
 @media(prefers-reduced-motion:reduce){.ih-discover .idea-more-content{animation:none}.ih-discover .idea-more summary b{transition:none}}
+
+.idea-fit-note{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;padding:10px 12px;border:1px solid #ffb18a24;border-radius:10px;background:#ff925b0b;color:#e8c0aa;font-size:10px;line-height:1.55}
+.idea-fit-note span{flex:0 0 auto;color:#ffb18a}
