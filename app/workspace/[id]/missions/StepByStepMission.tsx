@@ -33,7 +33,7 @@ export default function StepByStepMission({businessId,missionId,missionTitle,obj
    <div className={"ih-step-question "+(direction>0?"enter-next":"enter-prev")}>
     <span className="ih-step-kicker">DECISION {String(step+1).padStart(2,"0")}</span>
     <h3>{field.label.replace(/[?!.]$/,"")}</h3><p>{field.hint}</p>
-    {options.length>0?<div className="ih-step-options">{options.map((option,i)=><button key={option} type="button" className={value===option?"selected":""} onClick={()=>update(option)}><span>{icons[i%icons.length]}</span><b>{option}</b><i>{value===option?"✓":"＋"}</i></button>)}</div>:<textarea name={field.name} aria-label={field.label} value={value} onChange={e=>update(e.target.value)} placeholder={field.placeholder} rows={field.kind==="input"?2:4} maxLength={4000}/>}
+    {options.length>0?<><input type="hidden" name={field.name} value={value}/><div className="ih-step-options">{options.map((option,i)=><button key={option} type="button" className={value===option?"selected":""} onClick={()=>update(option)}><span>{icons[i%icons.length]}</span><b>{option}</b><i>{value===option?"✓":"＋"}</i></button>)}</div></>:<textarea name={field.name} aria-label={field.label} value={value} onChange={e=>update(e.target.value)} placeholder={field.placeholder} rows={field.kind==="input"?2:4} maxLength={4000}/>}
    </div>
    <div className="ih-step-controls"><button type="button" className="ih-step-back" disabled={step===0} onClick={()=>move(step-1)}>← Back</button>{step<fields.length-1?<button type="button" className="ih-step-next" disabled={!canContinue} onClick={()=>move(step+1)}>Next step <span>↗</span></button>:<button type="submit" className="ih-step-next" disabled={!canContinue}>Save my progress <span>✦</span></button>}</div>
   </form>}
