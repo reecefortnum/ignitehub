@@ -15,6 +15,8 @@ export async function saveMissionWork(formData:FormData){
   supabase.from("missions").select("id,stage,title,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle()
  ]);
  if(!business||!mission)redirect("/dashboard");
+ const {data:submission}=await supabase.from("mission_submissions").select("status").eq("user_id",userId).eq("business_id",businessId).eq("mission_id",missionId).maybeSingle();
+ if(submission?.status==="submitted"||submission?.status==="approved")redirect("/workspace/"+businessId+"/missions/"+missionId);
  if(mission.requires_purchase){
   const {data:purchase}=await supabase.from("purchases").select("id").eq("user_id",userId).eq("status","paid").eq("product","launch").limit(1).maybeSingle();
   if(!purchase)redirect("/missions?locked=1");
