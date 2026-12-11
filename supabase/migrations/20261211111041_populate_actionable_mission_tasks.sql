@@ -1,0 +1,18 @@
+update public.missions set tasks='["Choose your interests","Add your skills","Set your time and budget"]'::jsonb where id='complete-profile';
+update public.missions set tasks='["Browse ideas matched to your profile","Compare the time and startup cost","Save the strongest options"]'::jsonb where id='generate-ideas';
+update public.missions set tasks='["Choose one opportunity","Review the customer and offer","Open your business workspace"]'::jsonb where id='select-opportunity';
+update public.missions set tasks='["Read the customer problem","Review the first steps and risks","Decide whether this is worth pursuing"]'::jsonb where id='opportunity-report';
+update public.missions set tasks='["Choose a clear audience","Describe their main problem","Identify when they need your offer"]'::jsonb where id='define-customer';
+update public.missions set tasks='["State the outcome you create","Explain why your offer is different","Keep the promise specific and believable"]'::jsonb where id='value-proposition';
+update public.missions set tasks='["Choose how you charge","Decide whether sales repeat","Describe how customers pay"]'::jsonb where id='business-model';
+update public.missions set tasks='["Name the main offer","List exactly what is included","Set delivery boundaries"]'::jsonb where id='create-offer';
+update public.missions set tasks='["Estimate the cost to deliver","Compare three alternatives","Choose a price with room for margin"]'::jsonb where id='set-price';
+update public.missions set tasks='["List one-off setup costs","List monthly running costs","Estimate the cost of your first three sales"]'::jsonb where id='startup-costs';
+update public.missions set tasks='["Choose a memorable name","Select a tone and visual direction","Write a one-line brand promise"]'::jsonb where id='brand-basics';
+update public.missions set tasks='["Find three direct alternatives","Compare their offers and prices","Identify one gap you could serve"]'::jsonb where id='know-your-competition';
+update public.missions set tasks='["Speak to at least three potential customers","Ask what they do today instead","Record exact feedback and willingness to pay"]'::jsonb where id='customer-conversations';
+update public.missions set tasks='["Look for repeated feedback","Change one part of your offer","Explain why the evidence supports that change"]'::jsonb where id='refine-offer';
+update public.missions set tasks='["Choose one main customer channel","Plan your first five actions","Set a simple weekly target"]'::jsonb where id='marketing-plan';
+update public.missions set tasks='["Check business structure and registration","Check relevant licences and insurance","Check tax, privacy and record keeping"]'::jsonb where id='legal-admin';
+update public.missions set tasks='["Confirm your offer and price","Prepare a working enquiry route","Test fulfilment and customer support"]'::jsonb where id='launch-checklist';
+update public.missions set tasks='["Publish your public business page","Test the offer and enquiry form","Submit the public link for launch review"]'::jsonb where id='launch';
