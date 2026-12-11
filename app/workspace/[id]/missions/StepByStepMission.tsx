@@ -26,7 +26,7 @@ export default function StepByStepMission({businessId,missionId,missionTitle,sta
   <div className="ih-step-progress-caption"><span>ONE THING AT A TIME</span><span>{progress} OF {fields.length} ANSWERED</span></div>
   {locked?<div className="ih-step-locked"><span>✦</span><h3>{"This step is with the reviewer."}</h3><p>Your work is safely saved. You can continue when feedback arrives.</p></div>:<form action={saveMissionWork} className="ih-step-form" key={field.name}>
    <input type="hidden" name="business_id" value={businessId}/><input type="hidden" name="mission_id" value={missionId}/>
-   {allFields.map(f=><input key={f.name} type="hidden" name={f.name} value={f.value}/>)}
+   {allFields.filter(f=>f.name!==field.name).map(f=><input key={f.name} type="hidden" name={f.name} value={f.value}/>)}
    <div className={"ih-step-question "+(direction>0?"enter-next":"enter-prev")}>
     <span className="ih-step-kicker">DECISION {String(step+1).padStart(2,"0")}</span>
     <h3>{field.label.replace(/[?!.]$/,"")}</h3><p>{field.hint}</p>
