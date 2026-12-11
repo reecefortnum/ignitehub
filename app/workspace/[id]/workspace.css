@@ -84,3 +84,8 @@
 .workspace-shell .business-enquiry-inbox article small{margin-left:auto;color:#888;font-size:9px}
 .workspace-shell .business-enquiry-inbox article p{margin:10px 0 0;color:#c4c3c8;font-size:12px;line-height:1.7;white-space:pre-wrap}
 @media(max-width:640px){.workspace-shell .public-page-setup{padding:18px}.workspace-shell .public-page-form-row{grid-template-columns:1fr}.workspace-shell .public-page-live{align-items:flex-start;flex-direction:column}.workspace-shell .business-enquiry-inbox article small{margin-left:0}}
+
+.workspace-shell .public-page-edit{margin-top:12px;border:1px solid #ffffff18;border-radius:12px;background:#111318}
+.workspace-shell .public-page-edit summary{padding:13px 15px;color:#ffbd9a;font-size:10px;font-weight:850;cursor:pointer;list-style:none}
+.workspace-shell .public-page-edit summary::-webkit-details-marker{display:none}
+.workspace-shell .public-page-edit .public-page-form{padding:0 15px 16px;margin-top:0}
