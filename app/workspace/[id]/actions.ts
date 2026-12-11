@@ -75,3 +75,17 @@ export async function publishBusinessPage(formData:FormData) {
  revalidatePath(`/b/${slug}`);
  redirect(`/workspace/${businessId}?published=1`);
 }
+
+export async function deleteBusinessEnquiry(formData:FormData) {
+ const supabase=await createClient();
+ const {data:auth}=await supabase.auth.getClaims();
+ const userId=auth?.claims?.sub;
+ if(!userId)redirect("/login");
+ const businessId=String(formData.get("business_id")??"");
+ const enquiryId=String(formData.get("enquiry_id")??"");
+ if(!/^[0-9a-f-]{36}$/i.test(businessId)||!/^[0-9a-f-]{36}$/i.test(enquiryId))redirect("/dashboard");
+ const {error}=await supabase.rpc("delete_business_enquiry",{p_enquiry_id:enquiryId});
+ if(error)redirect(`/workspace/${businessId}?enquiryDeleteError=1`);
+ revalidatePath(`/workspace/${businessId}`);
+ redirect(`/workspace/${businessId}?enquiryDeleted=1`);
+}
