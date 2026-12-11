@@ -17,6 +17,7 @@
 - Discover: authenticated profile-matched ideas, shortlist and selection.
 - Missions: six-stage roadmap; draft deliverables are saved under owner-scoped RLS. Submissions are reviewed through a private reviewer queue; reviewer approval awards XP idempotently and advances the business stage only when all missions in that stage are complete. Discover milestones are reconciled from actual profile, ideas, selection and report-view records through an authenticated RPC.
 - Workspace: business record, deliverables and launch preparation.
+- Authentication: email signup confirmation, resend confirmation, sign-in, password reset and password update flow. New accounts and reset passwords require at least 12 characters.
 - Reviewer route: `/review`, restricted to trusted `app_metadata.role` values `admin` or `reviewer`; review RPCs validate the role server-side as well.
 - Public business route: `/b/[slug]`; published pages are served through a narrow public RPC. Enquiries are inserted through a rate-limited SECURITY DEFINER RPC and are readable only by the business owner through RLS.
 - Future services: evidence-backed market reports, mentor conversations and launch checklist automation.
