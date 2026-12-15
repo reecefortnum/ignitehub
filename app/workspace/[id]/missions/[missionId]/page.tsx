@@ -5,14 +5,14 @@ import {getAccess,canOpenMission} from "@/lib/access";
 import {missionGuides} from "../mission-content";
 import {submitMissionForReview} from "../actions";
 import StepByStepMission from "../StepByStepMission";
+import {buildMissionCtx,missionOptions} from "@/lib/mission-options";
 import "../missions.css";
-const stages=["Discover","Define","Build","Validate","Prepare","Launch"];
 export default async function MissionWorkPage({params,searchParams}:{params:Promise<{id:string;missionId:string}>;searchParams:Promise<{saved?:string;submitted?:string;error?:string}>}){
  const [{id,missionId},query]=await Promise.all([params,searchParams]);
  const guide=missionGuides[missionId];if(!guide)notFound();
  const supabase=await createClient();const {data:auth}=await supabase.auth.getClaims();const userId=auth?.claims?.sub;if(!userId)redirect("/login");
  const [{data:business},{data:mission},{data:profile},{data:access},{data:draft},{data:submission}]=await Promise.all([
-  supabase.from("businesses").select("id,name,concept").eq("id",id).eq("user_id",userId).maybeSingle(),
+  supabase.from("businesses").select("id,name,concept,public_slug,public_is_published").eq("id",id).eq("user_id",userId).maybeSingle(),
   supabase.from("missions").select("id,stage,position,title,objective,xp,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
   supabase.from("profiles").select("onboarding_completed_at").eq("id",userId).maybeSingle(),
   getAccess(supabase,userId).then(access=>({data:access})),
@@ -24,5 +24,18 @@ export default async function MissionWorkPage({params,searchParams}:{params:Prom
  const saved=(draft?.content??{}) as Record<string,string>;
  const completedFields=guide.fields.filter(f=>String(saved[f.name]??"").trim()).length;
  const locked=submission?.status==="submitted"||submission?.status==="approved";
- return <main className="mission-work-shell"><header className="mission-work-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/missions">All missions</Link><Link href={"/workspace/"+id}>Business workspace</Link></nav></header><div className="mission-work-back"><Link href="/missions">← Back to journey</Link><span>STAGE 0{mission.stage} · {stages[mission.stage-1]}</span></div><section className="mission-work-hero"><span className="eyebrow">MISSION 0{mission.stage}.{mission.position} · {mission.deliverable_type||"WORKING DOCUMENT"}</span><h1>{mission.title}</h1><p>{mission.objective}</p><div className="mission-work-meta"><span>+{mission.xp} XP AVAILABLE ON VERIFIED COMPLETION</span><span>{completedFields}/{guide.fields.length} SECTIONS DRAFTED</span></div></section><div className="mission-work-grid"><section className="mission-editor"><div className="mission-editor-heading"><div><span className="eyebrow">YOUR BUSINESS</span><h2>{business.name||"Your business"}</h2></div><span className="draft-pill">{draft?"DRAFT SAVED":"NEW MISSION"}</span></div>{query.saved&&<p className="mission-feedback">Your progress has been saved.</p>}{query.submitted&&<p className="mission-feedback">Submitted for review. XP is awarded after approval.</p>}{submission?.status==="submitted"&&<p className="mission-feedback pending">With the reviewer · {new Date(submission.submitted_at).toLocaleDateString("en-GB")}</p>}{submission?.status==="revision_required"&&<p className="mission-feedback error">A small change is needed: {String((submission.review_feedback as Record<string,unknown>)?.message??"Review the feedback and update your answers.")}</p>}{submission?.status==="approved"&&<p className="mission-feedback">Mission approved. Nice work. ✦</p>}{query.error&&<p className="mission-feedback error">Please check your answer and try again.</p>}<StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} objective={mission.objective||guide.why} fields={guide.fields} saved={saved} locked={locked}/>{submission?.status!=="submitted"&&submission?.status!=="approved"&&draft&&<form action={submitMissionForReview} className="mission-review-submit"><input type="hidden" name="business_id" value={id}/><input type="hidden" name="mission_id" value={missionId}/><p>Finished every step? Send your work for review and earn your XP when approved.</p><button className="mission-review-button" type="submit">Submit mission for review ↗</button></form>}</section></div><footer className="mission-work-footer">IGNITEHUB · FROM ZERO TO LAUNCHED</footer></main>;
+ const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||"").replace(/\/$/,"");
+ const ctx=buildMissionCtx({businessName:business.name,concept:business.concept as {title?:string;details?:Record<string,unknown>}|null,publicUrl:business.public_is_published&&business.public_slug?`${siteUrl}/b/${business.public_slug}`:null});
+ const optionsByField=Object.fromEntries(guide.fields.map(f=>[f.name,missionOptions(missionId,f.name,ctx)]));
+ const status=submission?.status;
+ return <main className="tm-shell">
+  <header className="tm-nav"><Link href="/missions" aria-label="Back to missions">✕</Link><span>Level {mission.stage} · +{mission.xp} XP</span></header>
+  {query.submitted&&<p className="tm-flash">Sent for review 🎉 XP lands when it&apos;s approved.</p>}
+  {query.saved&&!query.submitted&&status!=="submitted"&&status!=="approved"&&<p className="tm-flash">Saved ✓</p>}
+  {status==="revision_required"&&<p className="tm-flash warn">Small change needed: {String((submission!.review_feedback as Record<string,unknown>)?.message??"have another look at your answers.")}</p>}
+  {status==="approved"&&<p className="tm-flash">Approved. Nice one ✦</p>}
+  {query.error&&<p className="tm-flash warn">Something went wrong. Try again.</p>}
+  <StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} fields={guide.fields} saved={saved} locked={locked} optionsByField={optionsByField}/>
+  {status!=="submitted"&&status!=="approved"&&draft&&completedFields===guide.fields.length&&<form action={submitMissionForReview} className="tm-submit"><input type="hidden" name="business_id" value={id}/><input type="hidden" name="mission_id" value={missionId}/><button className="tm-go" type="submit">Submit for XP 🚀</button></form>}
+ </main>;
 }

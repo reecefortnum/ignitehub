@@ -68,7 +68,7 @@ export async function publishBusinessPage(formData:FormData) {
  const tagline=String(formData.get("tagline")??"").trim().slice(0,120);
  const offer=String(formData.get("offer")??"").trim().slice(0,1200);
  const price=String(formData.get("price")??"").trim().slice(0,80);
- const email=String(formData.get("contact_email")??"").trim().slice(0,254);
+ const email=(String(formData.get("contact_email")??"").trim()||String(auth?.claims?.email??"")).slice(0,254);
  if(!/^[0-9a-f-]{36}$/i.test(businessId)) redirect("/dashboard");
  const {data:slug,error}=await supabase.rpc("publish_business_page",{p_business_id:businessId,p_tagline:tagline,p_offer:offer,p_price:price,p_contact_email:email});
  if(error||!slug) redirect(`/workspace/${businessId}?publishError=1`);
