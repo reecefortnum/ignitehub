@@ -233,3 +233,47 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .ih-error-digest{margin-top:30px;color:#696b74;font-size:9px}
 @keyframes ih-loading-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){.ih-loading-line,.ih-loading-title,.ih-loading-copy,.ih-loading-grid>div,.ih-loading-footer{animation:none;background:#ffffff10}}
+
+/* Pricing: three one-time tiers, top tier first, Launch featured */
+.ih-pricing{padding:100px 0;background:#181a20;border-block:1px solid var(--line)}
+.ih-pricing-notice{max-width:620px;margin:0 auto 24px;padding:13px 16px;border:1px solid #ff945c55;border-radius:12px;background:#ff945c14;color:#ffd6bd;font-size:12px;text-align:center}
+.ih-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.ih-plan{position:relative;display:flex;flex-direction:column;padding:26px 22px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#22252c,#191b20);transition:transform .25s,border-color .25s}
+.ih-plan:hover{transform:translateY(-6px);border-color:#ffffff40}
+.ih-plan.is-featured{border-color:#ff945c99;background:radial-gradient(circle at 50% 0%,#ff945c26,transparent 60%),linear-gradient(160deg,#2a2422,#1b1c22);box-shadow:0 24px 60px #ff753f1f}
+.ih-plan-badge{position:absolute;top:-12px;left:22px;padding:6px 11px;border-radius:999px;background:linear-gradient(135deg,#ff9a64,#ff753f);color:#24140d;font-size:8px;font-weight:950;letter-spacing:.14em}
+.ih-plan-name{color:var(--orange-bright);font-size:9px;font-weight:900;letter-spacing:.16em}
+.ih-plan-tagline{min-height:40px;margin:9px 0 18px;color:#b9bac0;font-size:12px;line-height:1.6}
+.ih-plan-price{display:flex;align-items:baseline;gap:9px}
+.ih-plan-price b{font-size:clamp(38px,4vw,48px);letter-spacing:-.06em;font-weight:900;font-variant-numeric:tabular-nums}
+.ih-plan-price span{color:#9fa1a8;font-size:11px}
+.ih-plan-split{margin:6px 0 18px;color:#8f929a;font-size:10px}
+.ih-plan-features{flex:1;display:grid;align-content:start;gap:10px;margin:0 0 22px;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.ih-plan-features li{position:relative;padding-left:22px;color:#dcdbd8;font-size:11px;line-height:1.5}
+.ih-plan-features li:before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:900}
+.ih-plan form .button{width:100%;cursor:pointer;border:0;font-family:inherit}
+.ih-plan-button{border:1px solid #ffffff2e!important;background:#ffffff08;color:#f4f0e9}
+.ih-plan-button:hover{border-color:#ff945c88!important;background:#ff945c14}
+.ih-plan-button span,.ih-plan .button-primary span{font-size:16px}
+.ih-plan-free{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:15px;padding:20px 24px;border:1px dashed #ffffff26;border-radius:20px}
+.ih-plan-free small{color:var(--mint);font-size:8px;font-weight:900;letter-spacing:.15em}
+.ih-plan-free h3{margin:6px 0 4px;font-size:17px}
+.ih-plan-free p{margin:0;color:#a7a9b0;font-size:11px}
+.ih-plan-free .button{white-space:nowrap}
+.ih-plan-assurances{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:26px;color:#c4c4c8;font-size:10px}
+.ih-plan-assurances span::first-letter{color:var(--mint)}
+.ih-plan-small{max-width:640px;margin:16px auto 0;text-align:center}
+.ih-plan button:focus-visible,.ih-plan-free .button:focus-visible{outline:2px solid var(--orange-bright);outline-offset:3px}
+@media(max-width:900px){.ih-plan-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}.ih-plan.is-featured{order:-1}.ih-plan-tagline{min-height:0}.ih-plan-free{max-width:520px;margin-inline:auto}}
+@media(max-width:600px){.ih-pricing{padding:70px 0}.ih-plan{padding:24px 18px 18px}.ih-plan-free{flex-direction:column;align-items:stretch;padding:18px}.ih-plan-assurances{justify-content:flex-start;flex-direction:column;gap:8px}.ih-plan-small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.ih-plan{transition:none!important}}
+
+/* Purchase success */
+.ih-purchase-done{min-height:100vh;background:radial-gradient(circle at 50% 30%,#ff945c1f,transparent 55%),#101114}
+.ih-purchase-card{max-width:640px;padding:80px 0;text-align:center}
+.ih-purchase-card .eyebrow,.ih-purchase-card .hero-actions{justify-content:center}
+.ih-purchase-card h1{font-size:clamp(48px,8vw,76px)}
+.ih-purchase-card p{color:#b9bac0;font-size:14px;line-height:1.7}
+.ih-purchase-card .ih-qualification{margin-inline:auto}
+.ih-purchase-medal{width:74px;height:74px;display:grid;place-items:center;margin:0 auto 22px;border-radius:24px;background:linear-gradient(135deg,#ff9a64,#ff753f);color:#24140d;font-size:34px;box-shadow:0 0 50px #ff945c66;animation:chip-float 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ih-purchase-medal{animation:none}}

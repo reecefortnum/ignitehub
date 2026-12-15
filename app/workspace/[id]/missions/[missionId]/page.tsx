@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
 import {createClient} from "@/lib/supabase/server";
+import {getAccess,canOpenMission} from "@/lib/access";
 import {missionGuides} from "../mission-content";
 import {submitMissionForReview} from "../actions";
 import StepByStepMission from "../StepByStepMission";
@@ -10,16 +11,16 @@ export default async function MissionWorkPage({params,searchParams}:{params:Prom
  const [{id,missionId},query]=await Promise.all([params,searchParams]);
  const guide=missionGuides[missionId];if(!guide)notFound();
  const supabase=await createClient();const {data:auth}=await supabase.auth.getClaims();const userId=auth?.claims?.sub;if(!userId)redirect("/login");
- const [{data:business},{data:mission},{data:profile},{data:purchase},{data:draft},{data:submission}]=await Promise.all([
+ const [{data:business},{data:mission},{data:profile},{data:access},{data:draft},{data:submission}]=await Promise.all([
   supabase.from("businesses").select("id,name,concept").eq("id",id).eq("user_id",userId).maybeSingle(),
   supabase.from("missions").select("id,stage,position,title,objective,xp,requires_purchase,deliverable_type").eq("id",missionId).maybeSingle(),
   supabase.from("profiles").select("onboarding_completed_at").eq("id",userId).maybeSingle(),
-  supabase.from("purchases").select("id").eq("user_id",userId).eq("status","paid").eq("product","launch").limit(1).maybeSingle(),
+  getAccess(supabase,userId).then(access=>({data:access})),
   supabase.from("deliverables").select("content,updated_at").eq("user_id",userId).eq("business_id",id).eq("mission_id",missionId).eq("type","mission_work").limit(1).maybeSingle(),
   supabase.from("mission_submissions").select("status,submitted_at,review_feedback").eq("user_id",userId).eq("business_id",id).eq("mission_id",missionId).maybeSingle()
  ]);
  if(!profile?.onboarding_completed_at)redirect("/onboarding");if(!business||!mission)notFound();
- if(mission.requires_purchase&&!purchase)redirect("/missions?locked=1");
+ if(!canOpenMission(access,mission))redirect("/missions?locked=1");
  const saved=(draft?.content??{}) as Record<string,string>;
  const completedFields=guide.fields.filter(f=>String(saved[f.name]??"").trim()).length;
  const locked=submission?.status==="submitted"||submission?.status==="approved";

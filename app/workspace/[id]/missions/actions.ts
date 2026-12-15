@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import {getAccess,canOpenMission} from "@/lib/access";
 import { missionGuides } from "./mission-content";
 export async function saveMissionWork(formData:FormData){
  const supabase=await createClient();
@@ -17,10 +18,7 @@ export async function saveMissionWork(formData:FormData){
  if(!business||!mission)redirect("/dashboard");
  const {data:submissionState}=await supabase.from("mission_submissions").select("status").eq("user_id",userId).eq("business_id",businessId).eq("mission_id",missionId).maybeSingle();
  if(submissionState?.status==="submitted"||submissionState?.status==="approved")redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=Your%20submission%20is%20locked%20while%20it%20is%20being%20reviewed%20or%20after%20approval.");
- if(mission.requires_purchase){
-  const {data:purchase}=await supabase.from("purchases").select("id").eq("user_id",userId).eq("status","paid").eq("product","launch").limit(1).maybeSingle();
-  if(!purchase)redirect("/missions?locked=1");
- }
+ if(!canOpenMission(await getAccess(supabase,userId),mission))redirect("/missions?locked=1");
  const guide=missionGuides[missionId];
  const content:Record<string,string>={};
  for(const field of guide.fields){

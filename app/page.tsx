@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "./components/Reveal";
 import BrandLogo from "./components/BrandLogo";
 import IntroSequence from "./components/IntroSequence";
+import PricingSection from "./components/PricingSection";
 
 const steps = [
   { n:"01", icon:"🧭", title:"Take the quiz", copy:"A few quick answers. No idea needed." },
@@ -18,10 +19,16 @@ const stages = [
   { n:"06", icon:"🏁", name:"LAUNCH", title:"Open your doors", color:"pink" },
 ];
 
-export default function Home() {
+const notices: Record<string,string> = {
+  error: "We couldn\u2019t start checkout. Nothing was charged. Please try again in a moment.",
+  unavailable: "Payments are being set up. Join free with Discover and we\u2019ll let you know when Launch opens.",
+};
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
+  const { checkout } = await searchParams;
   return <main className="site-main ih-home">
     <IntroSequence />
-    <nav className="nav shell"><Link className="brand" href="/" aria-label="IGNITEHUB home"><BrandLogo /></Link><div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a></div><Link className="nav-login" href="/login">Log in <span>↗</span></Link></nav>
+    <nav className="nav shell"><Link className="brand" href="/" aria-label="IGNITEHUB home"><BrandLogo /></Link><div className="nav-links"><a href="#how-it-works">How it works</a><a href="#journey">The journey</a><a href="#pricing">Pricing</a></div><Link className="nav-login" href="/login">Log in <span>↗</span></Link></nav>
 
     <section className="ih-hero shell">
       <div className="ih-hero-copy">
@@ -61,6 +68,8 @@ export default function Home() {
     </section>
 
     <section className="ih-promise"><div className="shell ih-promise-inner"><Reveal><div className="eyebrow"><span className="pulse"/> THE FINISH LINE</div><h2>Don’t just learn<br/>about business.<br/><em>Launch one.</em></h2><p>Complete the journey and build a real business, with an offer and a public page and a working way for customers to enquire.</p><div className="ih-proof-points"><span>✓ A real product or service</span><span>✓ A clear price and offer</span><span>✓ A way to reach customers</span><span>✓ Ready-to-launch checklist</span></div><Link className="button button-primary" href="/signup">Start my journey ↗</Link><small className="ih-qualification">Your launch depends on completing the required work and applicable setup. Sales and income aren’t guaranteed.</small></Reveal><div className="ih-finish-art"><div className="finish-glow"/><div className="finish-confetti">✦　✧　✦</div><div className="finish-sign"><span>OPEN</span><b>YOUR<br/>BUSINESS</b><small>YOU MADE IT.</small></div><div className="finish-medal">🏆<small>LAUNCHED</small></div><div className="finish-stars">✦　✧　✦</div></div></div></section>
+
+    <PricingSection notice={checkout ? notices[checkout] : undefined} />
 
     <section className="ih-final shell"><Reveal className="ih-final-card"><div className="ih-final-sticker">YOUR NEXT LEVEL<br/>STARTS HERE ✦</div><div className="eyebrow">NO IDEA. NO EXPERIENCE. NO PROBLEM.</div><h2>Just be ready<br/>to <em>start.</em></h2><p>We’ll help you turn that first step into a launched business.</p><Link className="button button-primary ih-main-cta" href="/signup">Find my business idea ↗</Link></Reveal></section>
     <footer className="footer shell"><Link className="brand" href="/"><span className="brand-mark">I</span><span>IGNITE<span className="brand-muted">HUB</span></span></Link><span>From zero to launched.</span><span>© {new Date().getFullYear()} IGNITEHUB</span></footer>
