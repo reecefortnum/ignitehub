@@ -46,7 +46,7 @@ export default async function MissionsPage() {
  });
  return <main className="missions-shell">
   <header className="missions-nav"><Link className="brand" href="/dashboard"><span className="brand-mark">I</span> IGNITE<span>HUB</span></Link><nav><Link href="/dashboard">Dashboard</Link><Link href="/discover">Discover</Link><Link className="current" href="/missions">Missions</Link></nav></header>
-  <section className="missions-hero"><div className="eyebrow"><span className="pulse"/> YOUR BUSINESS JOURNEY</div><h1>Six stages.<br/><em>One real launch.</em></h1><p>A visual roadmap from first idea to first customer. Tap a stage to see what happens next.</p></section>
+  <section className="missions-hero"><div className="eyebrow"><span className="pulse"/> YOUR BUSINESS JOURNEY</div><h1>Six stages.<br/><em>One real launch.</em></h1></section>
   <MissionJourney stages={displayJourney} completedCount={completedCount} freeCount={freeMissions.length}/>
   <footer className="missions-footer"><span>IGNITEHUB · FROM ZERO TO LAUNCHED</span><Link href="/dashboard">Back to command centre ↗</Link></footer>
  </main>;
