@@ -3,6 +3,8 @@ import Reveal from "./components/Reveal";
 import BrandLogo from "./components/BrandLogo";
 import IntroSequence from "./components/IntroSequence";
 import PricingSection from "./components/PricingSection";
+import MakeItBack from "./components/MakeItBack";
+import { PLANS, formatPounds } from "@/lib/pricing";
 
 const steps = [
   { n:"01", icon:"🧭", title:"Take the quiz" },
@@ -57,6 +59,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <div className="ih-steps">{steps.map((s,i)=><Reveal className="ih-step" delay={i*90} key={s.n}><div className="ih-step-art"><span>{s.icon}</span><b>{s.n}</b><i className="ih-step-spark">✦</i></div><h3>{s.title}</h3></Reveal>)}</div>
       <Reveal className="ih-quiz-banner"><div className="ih-quiz-orb">✳</div><div><h3>Takes 1 minute.</h3></div><Link className="button button-primary" href="/signup">Take the quiz</Link></Reveal>
     </div></section>
+
+    <section className="ih-maths shell" id="maths"><Reveal className="ih-section-intro"><h2>Do the <em>maths.</em></h2><p>Launch is {formatPounds(PLANS.find(p=>p.id==="launch")!.pricePence)}. Here’s how fast some ideas could cover it.</p></Reveal>
+      <div className="ih-maths-grid">{[["Pet care on demand",120],["Mobile vehicle care",650],["Niche digital templates",80]].map(([t,c],i)=><Reveal key={t as string} delay={i*90} className="ih-maths-card"><h3>{t as string}</h3><MakeItBack title={t as string} startup={c as number}/></Reveal>)}</div>
+    </section>
 
     <section className="ih-journey shell" id="journey"><Reveal className="ih-journey-head"><div><h2>6 levels to <em>launch.</em></h2></div></Reveal>
       <div className="ih-stage-grid">{stages.map((s,i)=><Reveal className={`ih-stage-card ${s.color}`} delay={i*65} key={s.n}><div className="ih-stage-top"><span>{s.icon}</span><small>{s.n}</small></div><div className="ih-stage-art"><div className="ih-stage-shape"/><b>{s.n}</b></div><h3>{s.title}</h3><span className="ih-stage-arrow">↗</span></Reveal>)}</div>

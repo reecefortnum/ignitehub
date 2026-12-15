@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import XPRewardToast from "@/app/components/XPRewardToast";
 import IdeaReveal from "./IdeaReveal";
+import MakeItBack from "@/app/components/MakeItBack";
 import { chooseIdea, generateOpportunities, toggleSavedIdea } from "./actions";
 import "./discover.css";
 
@@ -24,6 +25,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams:Prom
     <div className="idea-card-top"><span>YOUR MATCH · 0{index+1}</span>{idea.selected?<span className="selected-tag">YOUR PICK ✓</span>:<span>IDEA CONCEPT</span>}</div>
     <h3>{idea.title}</h3><p className="idea-summary">{idea.summary}</p>{idea.details.fit_summary&&<p className="idea-fit-note"><span>✦</span>{idea.details.fit_summary}</p>}
     <div className="idea-metrics"><span>Starting spend<strong>£{idea.details.indicative_startup_capital_gbp??"—"}</strong></span><span>Time to test<strong>{idea.details.indicative_hours_per_week??"—"} hrs / week</strong></span></div>
+    <MakeItBack title={idea.title} startup={idea.details.indicative_startup_capital_gbp??0}/>
     <details className="idea-more"><summary><span>Explore this idea</span><b>＋</b></summary><div className="idea-more-content">
      <div className="idea-detail"><small>WHO IT COULD HELP</small><p>{idea.details.customer}</p></div><div className="idea-detail"><small>THE PROBLEM</small><p>{idea.details.problem}</p></div><div className="idea-detail"><small>THE FIRST OFFER</small><p>{idea.details.offer}</p></div>
      <div className="idea-first-steps"><b>FIRST MOVES</b>{(idea.details.first_steps??[]).map((step,i)=><p key={i}><span>0{i+1}</span>{step}</p>)}</div>
