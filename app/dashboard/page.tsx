@@ -5,6 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/login/actions";
 import BrandLogo from "../components/BrandLogo";
 import XPRewardToast from "../components/XPRewardToast";
+import UpNextCard from "../components/UpNextCard";
+import { computeUpNext } from "@/lib/next-mission";
+import { getAccess } from "@/lib/access";
 
 const stages = [
  { n:"01", name:"Discover", line:"Find an opportunity", icon:"✳" },
@@ -44,6 +47,12 @@ export default async function DashboardPage() {
  const nextLabel=business?"Continue your business":"Find your business idea";
  const stageHref=(stage:number)=>stage===1?"/discover":business?"/workspace/"+business.id:"/discover";
  const latestXP=xr.data?.[0];
+ const [{data:allMissions},{data:progress},access]=await Promise.all([
+  supabase.from("missions").select("id,stage,position,title,xp,requires_purchase"),
+  supabase.from("user_missions").select("mission_id,status").eq("user_id",userId),
+  getAccess(supabase,userId)
+ ]);
+ const upNext=computeUpNext(allMissions??[],new Map((progress??[]).map(p=>[p.mission_id,p.status])),access,business?.id??null);
  return <main className="app-shell ih-dashboard">
   <XPRewardToast initialReward={latestXP?{id:latestXP.id,amount:latestXP.amount,label:latestXP.reason?.startsWith("mission_completed:")?"Mission completed":"Progress reward",created_at:latestXP.created_at}:null}/>
   <aside className="sidebar">
@@ -62,7 +71,7 @@ export default async function DashboardPage() {
   </aside>
   <nav className="mobile-app-nav" aria-label="Main navigation"><Link className="mobile-nav-item selected" href="/dashboard"><span>⌂</span><small>Home</small></Link><Link className="mobile-nav-item" href="/discover"><span>✳</span><small>Discover</small></Link><Link className="mobile-nav-item" href="/missions"><span>◈</span><small>Missions</small></Link><Link className="mobile-nav-item" href="/settings"><span>⚙</span><small>Settings</small></Link>{canReview&&<Link className="mobile-nav-item" href="/review"><span>▤</span><small>Review</small></Link>}</nav>
   <section className="dashboard-main">
-   <header className="dash-header"><div><h1>Hey {first} 👋</h1><Link className="dash-retake" href="/onboarding?retake=1">Retake quiz ↺</Link></div><Link href="/settings" className="avatar-placeholder" aria-label="Open account settings">{first.slice(0,1).toUpperCase()}</Link></header>
+   <header className="dash-header"><div><h1>Hey {first} 👋</h1><Link className="dash-retake" href="/onboarding?retake=1">Retake quiz ↺</Link></div><Link href="/settings" className="avatar-placeholder" aria-label="Open account settings">{first.slice(0,1).toUpperCase()}</Link></header><UpNextCard next={upNext}/>
    <nav className="dash-mobile-nav" aria-label="Workspace"><Link className="current" href="/dashboard">Overview</Link><Link href="/discover">Discover</Link><Link href="/missions">Missions</Link><Link href="/settings">Settings</Link></nav>
    <section className="dash-next-card">
     <div className="dash-next-copy"><span className="eyebrow"><i/> YOUR NEXT MOVE</span><h2>{business?"Keep building momentum.":"Your idea is closer than you think."}</h2><p>{business?"Pick up where you left off and turn the next part of your plan into action.":"We'll use what you told us to find opportunities that fit your interests, strengths, time and starting budget."}</p><Link className="button button-primary" href={nextHref}>{nextLabel} <span>↗</span></Link></div>

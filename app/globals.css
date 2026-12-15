@@ -344,3 +344,38 @@ html body p { line-height: 1.55; }
 .ih-maths-card { padding: 20px; border-radius: 28px; background: #191b20; border: 1px solid var(--line); }
 .ih-maths-card h3 { margin: 0; font-size: 20px; }
 @media (max-width: 900px) { .ih-maths-grid { grid-template-columns: 1fr; } .ih-maths { padding: 56px 0; } }
+
+/* ---------- Up next card ---------- */
+.upnext { position: relative; max-width: 720px; margin: 18px auto 28px; padding: 26px 22px; border-radius: 30px; background: linear-gradient(150deg, rgba(255,140,80,.22), rgba(255,140,80,.05)); border: 1px solid rgba(255,150,100,.35); text-align: center; }
+.upnext small { display: block; color: var(--orange-bright); font-weight: 850; font-size: 14px; letter-spacing: .02em; }
+.upnext h2 { margin: 8px 0 4px; font-size: clamp(28px, 7vw, 40px) !important; line-height: 1.1; }
+.upnext p { margin: 0 0 18px; color: #d6d4d0; font-size: 17px; }
+.upnext .upnext-xp { color: var(--mint); font-size: 22px; font-weight: 900; }
+.upnext form { margin: 0; }
+.upnext-go { display: grid; place-items: center; width: 100%; min-height: 64px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#ff9a64,#ff753f); color: #24140d; font: inherit; font-size: 20px; font-weight: 900; text-decoration: none; cursor: pointer; box-shadow: 0 12px 34px rgba(255,119,62,.3); animation: upnext-pulse 2.4s ease-in-out infinite; }
+.upnext-alt { margin-top: 10px; width: 100%; min-height: 50px; border: 2px solid rgba(255,255,255,.16); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.upnext-note { margin-top: 12px; color: var(--muted) !important; font-weight: 600 !important; font-size: 13px !important; }
+.upnext-lock { display: block; font-size: 48px; margin-bottom: 6px; }
+.upnext-locked { background: linear-gradient(150deg, rgba(155,229,193,.14), rgba(155,229,193,.03)); border-color: rgba(155,229,193,.3); }
+.upnext-locked small:first-of-type { color: var(--mint); }
+.upnext-done { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
+.upnext-emoji { font-size: 44px; }
+.ih-stage-unlock-buy { min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#ff9a64,#ff753f); color: #24140d; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; }
+@keyframes upnext-pulse { 0%,100% { transform: none; } 50% { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .upnext-go { animation: none; } }
+
+/* ---------- Bottom tab bar (app-wide navigation) ---------- */
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: rgba(17,18,22,.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.08); }
+.bnav-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 16px; color: #9a9da6; text-decoration: none; transition: color .15s ease, background .15s ease; }
+.bnav-tab span { font-size: 24px; line-height: 1; filter: grayscale(1) opacity(.7); transition: filter .15s ease, transform .15s ease; }
+.bnav-tab small { font-size: 12px; font-weight: 800; letter-spacing: 0; }
+.bnav-tab.on { color: var(--text); background: rgba(255,130,77,.12); }
+.bnav-tab.on span { filter: none; transform: translateY(-1px) scale(1.08); }
+.bnav-tab:active span { transform: scale(.9); }
+@media (min-width: 900px) { .bnav { left: 50%; right: auto; bottom: 18px; width: 520px; transform: translateX(-50%); border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 8px; } }
+/* Room for the bar, and retire the old per-page menus it replaces */
+body:has(.bnav) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+body:has(.bnav) :is(.sidebar, .mobile-app-nav, .dash-mobile-nav, .discover-nav nav, .missions-nav nav, .workspace-nav nav, .missions-footer, .discover-footer) { display: none !important; }
+body:has(.bnav) .ih-dashboard { grid-template-columns: minmax(0,1fr); }
+/* The Up Next card replaces the old "continue" hero on the dashboard */
+.ih-dashboard .dash-next-card { display: none; }

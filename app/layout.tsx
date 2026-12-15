@@ -3,6 +3,7 @@ import "@fontsource-variable/nunito";
 import "./globals.css";
 import "./auth.css";
 import ScrollToTop from "./components/ScrollToTop";
+import BottomNav from "./components/BottomNav";
 
 export const metadata: Metadata = {
   title: "IGNITEHUB — From zero to launched",
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ScrollToTop />{children}</body></html>;
+  return <html lang="en"><body><ScrollToTop />{children}<BottomNav /></body></html>;
 }

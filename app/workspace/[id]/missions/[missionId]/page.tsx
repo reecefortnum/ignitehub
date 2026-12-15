@@ -6,6 +6,8 @@ import {missionGuides} from "../mission-content";
 import {submitMissionForReview} from "../actions";
 import StepByStepMission from "../StepByStepMission";
 import {buildMissionCtx,missionOptions} from "@/lib/mission-options";
+import {computeUpNext} from "@/lib/next-mission";
+import UpNextCard from "@/app/components/UpNextCard";
 import "../missions.css";
 export default async function MissionWorkPage({params,searchParams}:{params:Promise<{id:string;missionId:string}>;searchParams:Promise<{saved?:string;submitted?:string;error?:string}>}){
  const [{id,missionId},query]=await Promise.all([params,searchParams]);
@@ -28,6 +30,14 @@ export default async function MissionWorkPage({params,searchParams}:{params:Prom
  const ctx=buildMissionCtx({businessName:business.name,concept:business.concept as {title?:string;details?:Record<string,unknown>}|null,publicUrl:business.public_is_published&&business.public_slug?`${siteUrl}/b/${business.public_slug}`:null});
  const optionsByField=Object.fromEntries(guide.fields.map(f=>[f.name,missionOptions(missionId,f.name,ctx)]));
  const status=submission?.status;
+ let upNext=null;
+ if(status==="approved"){
+  const [{data:allMissions},{data:progress}]=await Promise.all([
+   supabase.from("missions").select("id,stage,position,title,xp,requires_purchase"),
+   supabase.from("user_missions").select("mission_id,status").eq("user_id",userId)
+  ]);
+  upNext=computeUpNext(allMissions??[],new Map((progress??[]).map(p=>[p.mission_id,p.status])),access,id,missionId);
+ }
  return <main className="tm-shell">
   <header className="tm-nav"><Link href="/missions" aria-label="Back to missions">✕</Link><span>Level {mission.stage} · +{mission.xp} XP</span></header>
   {query.submitted&&status==="submitted"&&<p className="tm-flash">Sent! We&apos;ll check your launch and let you know 🚀</p>}
@@ -35,7 +45,7 @@ export default async function MissionWorkPage({params,searchParams}:{params:Prom
   {status==="revision_required"&&<p className="tm-flash warn">Small change needed: {String((submission!.review_feedback as Record<string,unknown>)?.message??"have another look at your answers.")}</p>}
 
   {query.error&&<p className="tm-flash warn">Something went wrong. Try again.</p>}
-  {status==="approved"?<section className="tm-win"><div className="tm-win-burst">🎉</div><h2>Mission complete!</h2><p className="tm-win-xp">+{mission.xp} XP</p><Link className="tm-go tm-win-go" href="/missions">Next mission ▶</Link></section>:<StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} fields={guide.fields} saved={saved} locked={locked} optionsByField={optionsByField}/>}
+  {status==="approved"?<section className="tm-win"><div className="tm-win-burst">🎉</div><h2>Mission complete!</h2><p className="tm-win-xp">+{mission.xp} XP</p>{upNext&&<UpNextCard next={upNext}/>}</section>:<StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} fields={guide.fields} saved={saved} locked={locked} optionsByField={optionsByField}/>}
   {status!=="submitted"&&status!=="approved"&&draft&&completedFields===guide.fields.length&&<form action={submitMissionForReview} className="tm-submit"><input type="hidden" name="business_id" value={id}/><input type="hidden" name="mission_id" value={missionId}/><button className="tm-go" type="submit">{missionId==="launch"?"Submit my launch 🚀":`Claim +${mission.xp} XP 🎉`}</button></form>}
  </main>;
 }
