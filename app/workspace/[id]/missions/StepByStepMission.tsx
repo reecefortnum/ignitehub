@@ -31,7 +31,7 @@ export default function StepByStepMission({businessId,missionId,missionTitle,fie
    {allFields.map(f=><input key={f.name} type="hidden" name={f.name} value={f.value}/>)}
    {step<last
     ? <button type="button" className="tm-go" disabled={!value} onClick={()=>setStep(s=>s+1)}>Next</button>
-    : <button type="submit" className="tm-go" disabled={!done}>Save ✨</button>}
+    : <button type="submit" name="claim" value="1" className="tm-go" disabled={!done}>{missionId==="launch"?"Submit my launch 🚀":"Finish & claim XP 🎉"}</button>}
   </form>
  </section>;
 }

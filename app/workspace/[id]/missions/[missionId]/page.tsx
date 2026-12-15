@@ -30,12 +30,12 @@ export default async function MissionWorkPage({params,searchParams}:{params:Prom
  const status=submission?.status;
  return <main className="tm-shell">
   <header className="tm-nav"><Link href="/missions" aria-label="Back to missions">✕</Link><span>Level {mission.stage} · +{mission.xp} XP</span></header>
-  {query.submitted&&<p className="tm-flash">Sent for review 🎉 XP lands when it&apos;s approved.</p>}
+  {query.submitted&&status==="submitted"&&<p className="tm-flash">Sent! We&apos;ll check your launch and let you know 🚀</p>}
   {query.saved&&!query.submitted&&status!=="submitted"&&status!=="approved"&&<p className="tm-flash">Saved ✓</p>}
   {status==="revision_required"&&<p className="tm-flash warn">Small change needed: {String((submission!.review_feedback as Record<string,unknown>)?.message??"have another look at your answers.")}</p>}
-  {status==="approved"&&<p className="tm-flash">Approved. Nice one ✦</p>}
+
   {query.error&&<p className="tm-flash warn">Something went wrong. Try again.</p>}
-  <StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} fields={guide.fields} saved={saved} locked={locked} optionsByField={optionsByField}/>
-  {status!=="submitted"&&status!=="approved"&&draft&&completedFields===guide.fields.length&&<form action={submitMissionForReview} className="tm-submit"><input type="hidden" name="business_id" value={id}/><input type="hidden" name="mission_id" value={missionId}/><button className="tm-go" type="submit">Submit for XP 🚀</button></form>}
+  {status==="approved"?<section className="tm-win"><div className="tm-win-burst">🎉</div><h2>Mission complete!</h2><p className="tm-win-xp">+{mission.xp} XP</p><Link className="tm-go tm-win-go" href="/missions">Next mission ▶</Link></section>:<StepByStepMission businessId={id} missionId={missionId} missionTitle={mission.title} fields={guide.fields} saved={saved} locked={locked} optionsByField={optionsByField}/>}
+  {status!=="submitted"&&status!=="approved"&&draft&&completedFields===guide.fields.length&&<form action={submitMissionForReview} className="tm-submit"><input type="hidden" name="business_id" value={id}/><input type="hidden" name="mission_id" value={missionId}/><button className="tm-go" type="submit">{missionId==="launch"?"Submit my launch 🚀":`Claim +${mission.xp} XP 🎉`}</button></form>}
  </main>;
 }

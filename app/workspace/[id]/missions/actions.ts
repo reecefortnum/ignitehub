@@ -36,6 +36,11 @@ export async function saveMissionWork(formData:FormData){
   const {error}=await supabase.from("deliverables").insert({user_id:userId,business_id:businessId,mission_id:missionId,type:"mission_work",title:mission.title,content});
   if(error)redirect("/workspace/"+businessId+"/missions/"+missionId+"?error=save");
  }
+ if(formData.get("claim")==="1"){
+  const {error:submitError}=await supabase.rpc("submit_mission_for_review",{p_business_id:businessId,p_mission_id:missionId});
+  if(submitError)redirect("/workspace/"+businessId+"/missions/"+missionId+"?saved=1");
+  redirect("/workspace/"+businessId+"/missions/"+missionId+"?submitted=1");
+ }
  redirect("/workspace/"+businessId+"/missions/"+missionId+"?saved=1");
 }
 

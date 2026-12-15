@@ -24,8 +24,8 @@ export const PLANS: Plan[] = [
     grants: ["launch", "pro"],
     features: [
       "Everything in Launch",
-      "Faster reviews",
-      "Detailed feedback",
+      "A real person checks your launch",
+      "Personal feedback on your page",
       "1 call before you launch",
     ],
   },
@@ -39,7 +39,7 @@ export const PLANS: Plan[] = [
     highlight: "MOST POPULAR",
     features: [
       "All 6 levels",
-      "Your work checked",
+      "Instant XP as you go",
       "Money tools",
       "Your own business page",
       "XP and rewards",
