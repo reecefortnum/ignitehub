@@ -19,7 +19,7 @@ export const PLANS: Plan[] = [
     id: "pro",
     name: "Launch Pro",
     tagline: "Everything, plus a real person on your side.",
-    pricePence: 29900,
+    pricePence: 3999,
     maxStage: 6,
     grants: ["launch", "pro"],
     features: [
@@ -33,7 +33,7 @@ export const PLANS: Plan[] = [
     id: "launch",
     name: "Launch",
     tagline: "All 6 levels. Idea to launch.",
-    pricePence: 14999,
+    pricePence: 1499,
     maxStage: 6,
     grants: ["launch"],
     highlight: "MOST POPULAR",
@@ -49,7 +49,7 @@ export const PLANS: Plan[] = [
     id: "starter",
     name: "Starter",
     tagline: "Try the first 3 levels.",
-    pricePence: 6999,
+    pricePence: 499,
     maxStage: 3,
     grants: ["starter"],
     features: [

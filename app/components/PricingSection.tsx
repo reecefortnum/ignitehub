@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
-import { PLANS, formatPounds, payInThree } from "@/lib/pricing";
+import { PLANS, formatPounds } from "@/lib/pricing";
 
 export default function PricingSection({ notice }: { notice?: string }) {
   return <section className="ih-pricing" id="pricing"><div className="shell">
@@ -16,7 +16,6 @@ export default function PricingSection({ notice }: { notice?: string }) {
         <small className="ih-plan-name">{plan.name.toUpperCase()}</small>
         <p className="ih-plan-tagline">{plan.tagline}</p>
         <div className="ih-plan-price"><b>{formatPounds(plan.pricePence)}</b><span>once</span></div>
-        <p className="ih-plan-split">or 3 × {payInThree(plan.pricePence)} with Klarna</p>
         <ul className="ih-plan-features">{plan.features.map(f => <li key={f}>{f}</li>)}</ul>
         <form action="/api/checkout" method="post">
           <input type="hidden" name="plan" value={plan.id} />
@@ -31,9 +30,9 @@ export default function PricingSection({ notice }: { notice?: string }) {
     </Reveal>
 
     <div className="ih-plan-assurances">
-      <span>🔒 Secure with Stripe</span>
+      <span>🔒 Apple Pay, Google Pay or card</span>
       <span>🎟️ Got a code? Add it at checkout</span>
     </div>
-    <small className="ih-qualification ih-plan-small">Klarna Pay in 3 is credit; you pay the same total. Income isn&apos;t guaranteed.</small>
+    <small className="ih-qualification ih-plan-small">Income isn&apos;t guaranteed.</small>
   </div></section>;
 }
