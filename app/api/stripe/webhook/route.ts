@@ -63,15 +63,16 @@ export async function POST(request: NextRequest) {
       user_id: userId,
       product,
       status: "paid",
-      stripe_checkout_session_id: session.id,
-      stripe_payment_intent_id: session.payment_intent,
-      amount_total: session.amount_total,
-      currency: session.currency,
+      stripe_session_id: session.id,
+      stripe_payment_intent: session.payment_intent,
+      // A Pro purchase writes a 'pro' row and a 'launch' row; the money is recorded once.
+      amount_pence: product === plan.grants[0] ? session.amount_total ?? 0 : 0,
+      currency: session.currency ?? "gbp",
     }));
     // Idempotent: Stripe may deliver the same event more than once.
     const { error } = await admin
       .from("purchases")
-      .upsert(rows, { onConflict: "stripe_checkout_session_id,product", ignoreDuplicates: true });
+      .upsert(rows, { onConflict: "stripe_session_id,product", ignoreDuplicates: true });
     if (error) {
       console.error("Recording purchase failed", error.message);
       return NextResponse.json({ error: "Could not record purchase" }, { status: 500 });
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest) {
       const { error } = await admin
         .from("purchases")
         .update({ status: "refunded" })
-        .eq("stripe_payment_intent_id", charge.payment_intent);
+        .eq("stripe_payment_intent", charge.payment_intent);
       if (error) {
         console.error("Recording refund failed", error.message);
         return NextResponse.json({ error: "Could not record refund" }, { status: 500 });

@@ -1,29 +1,15 @@
 -- Tiered one-time plans: starter (stages 1-3), launch (all stages), pro (launch + human review).
 -- Pro purchases also write a 'launch' row, so every existing product='launch' check keeps working.
 
-alter table public.purchases
-  add column if not exists stripe_checkout_session_id text,
-  add column if not exists stripe_payment_intent_id text,
-  add column if not exists amount_total integer,
-  add column if not exists currency text;
-
-create unique index if not exists purchases_checkout_session_product_key
-  on public.purchases (stripe_checkout_session_id, product);
+-- Existing columns are reused: stripe_session_id, stripe_payment_intent, amount_pence, currency.
+-- One checkout can now write two rows (Pro = 'pro' + 'launch'), so uniqueness moves to (session, product).
+alter table public.purchases drop constraint if exists purchases_stripe_session_id_key;
+create unique index if not exists purchases_session_product_key
+  on public.purchases (stripe_session_id, product);
 create index if not exists purchases_payment_intent_idx
-  on public.purchases (stripe_payment_intent_id);
+  on public.purchases (stripe_payment_intent);
 
--- Allow the new product names if a check constraint restricts them.
-do $$
-declare c record;
-begin
-  for c in
-    select conname from pg_constraint
-    where conrelid = 'public.purchases'::regclass and contype = 'c'
-      and pg_get_constraintdef(oid) ilike '%product%'
-  loop
-    execute format('alter table public.purchases drop constraint %I', c.conname);
-  end loop;
-end $$;
+alter table public.purchases drop constraint if exists purchases_product_check;
 alter table public.purchases
   add constraint purchases_product_check check (product in ('starter', 'launch', 'pro'));
 
