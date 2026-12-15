@@ -277,3 +277,46 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
 .ih-purchase-card .ih-qualification{margin-inline:auto}
 .ih-purchase-medal{width:74px;height:74px;display:grid;place-items:center;margin:0 auto 22px;border-radius:24px;background:linear-gradient(135deg,#ff9a64,#ff753f);color:#24140d;font-size:34px;box-shadow:0 0 50px #ff945c66;animation:chip-float 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ih-purchase-medal{animation:none}}
+
+/* ---------- Friendly pass: rounded font, soft shapes, calmer type ---------- */
+:root { --font-friendly: "Nunito Variable", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+html body { font-family: var(--font-friendly); font-size: 17px; }
+html body button, html body input, html body textarea, html body select { font-family: inherit; }
+html body :is(h1,h2,h3,h4) { letter-spacing: -0.02em; font-weight: 850; line-height: 1.08; }
+html body h1 { font-size: clamp(44px, 9vw, 80px); }
+html body h2 { font-size: clamp(32px, 6vw, 52px); }
+html body :is(.eyebrow,[class*="eyebrow"],[class*="label"],small) { letter-spacing: .04em; }
+html body .button, html body button, html body [class*="button"] { border-radius: 999px; }
+html body .button { min-height: 58px; padding: 0 28px; font-size: 17px; font-weight: 800; gap: 10px; }
+html body :is([class*="card"],[class*="panel"],[class*="banner"],.ih-plan,.ih-plan-free,.ih-step,.cta-panel) { border-radius: 28px; }
+html body :is(input,textarea,select) { border-radius: 18px; }
+html body p { line-height: 1.55; }
+.hero-lede { font-size: 20px; color: #d6d4d0; }
+.ih-proof-points span { font-size: 16px; }
+.opportunity-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.dash-retake { display: inline-flex; margin-top: 10px; padding: 10px 18px; border-radius: 999px; background: rgba(255,145,92,.14); color: var(--orange-bright); font-weight: 800; font-size: 15px; }
+
+/* ---------- One-thumb quiz ---------- */
+.qz { min-height: 100dvh; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); }
+.qz-top { display: flex; align-items: center; gap: 16px; height: 48px; }
+.qz-back { width: 44px; height: 44px; flex: none; border: 0; background: rgba(255,255,255,.08); color: var(--text); font-size: 20px; cursor: pointer; }
+.qz-bar { flex: 1; height: 12px; border-radius: 999px; background: #2a2d35; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#ff7540,#ffc18e); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.qz-title { margin: 34px 0 6px; font-size: clamp(32px, 8vw, 42px) !important; }
+.qz-hint { margin: 0; color: var(--muted); font-size: 16px; }
+.qz-error { margin: 12px 0 0; padding: 12px 16px; border-radius: 18px; background: rgba(255,100,80,.14); color: #ffb3a6; }
+.qz-form { flex: 1; display: flex; flex-direction: column; }
+.qz-body { flex: 1; padding: 24px 0; animation: qz-in .3s cubic-bezier(.2,.8,.2,1); }
+.qz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qz-chip, .qz-option { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border: 2px solid transparent; border-radius: 22px !important; background: #1f2228; color: var(--text); font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease; }
+.qz-chip span, .qz-option span { font-size: 26px; }
+.qz-chip:active, .qz-option:active { transform: scale(.96); }
+.qz-chip.on, .qz-option.on { border-color: var(--orange); background: rgba(255,130,77,.16); }
+.qz-list { display: grid; gap: 12px; }
+.qz-option { min-height: 76px; font-size: 19px; }
+.qz-foot { position: sticky; bottom: 0; padding-top: 12px; background: linear-gradient(transparent, var(--bg) 30%); }
+.qz-go { width: 100%; min-height: 62px; border: 0; background: linear-gradient(135deg,#ff9a64,#ff753f); color: #24140d; font-size: 19px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 30px rgba(255,119,62,.25); transition: transform .12s ease, opacity .2s ease; }
+.qz-go:active { transform: scale(.97); }
+.qz-go:disabled { opacity: .35; box-shadow: none; cursor: default; }
+@keyframes qz-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .qz-body { animation: none; } }

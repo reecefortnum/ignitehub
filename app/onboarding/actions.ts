@@ -27,7 +27,7 @@ export async function saveOnboarding(formData: FormData) {
   if (!Number.isFinite(capital) || capital < 0 || capital > 10000000 ||
       !Number.isInteger(hours) || hours < 1 || hours > 168 ||
       !allowedRisk.has(risk) || !allowedAmbition.has(ambition)) {
-    redirect("/onboarding?error=Please%20check%20your%20answers.");
+    redirect("/onboarding?retake=1&error=Please%20check%20your%20answers.");
   }
 
   const { error } = await supabase.from("profiles").update({
@@ -43,6 +43,6 @@ export async function saveOnboarding(formData: FormData) {
     onboarding_completed_at: new Date().toISOString(),
   }).eq("id", userId);
 
-  if (error) redirect("/onboarding?error=We%20could%20not%20save%20your%20profile.%20Please%20try%20again.");
+  if (error) redirect("/onboarding?retake=1&error=We%20could%20not%20save%20your%20profile.%20Please%20try%20again.");
   redirect("/discover/vision");
 }
