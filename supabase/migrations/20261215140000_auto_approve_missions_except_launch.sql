@@ -1,0 +1,3 @@
+-- Applied to production on 2026-12-15 via Supabase MCP (migration name: auto_approve_missions_except_launch).
+-- Non-launch missions are approved instantly on submit (XP + stage progress); Launch still waits for a reviewer.
+-- See the live definition with: select pg_get_functiondef('public.submit_mission_for_review(uuid,text)'::regprocedure);
