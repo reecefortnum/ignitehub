@@ -1,3 +1,4 @@
+import { PENDING_CHECKOUT_COOKIE } from "@/lib/stripe-purchase";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getAccess } from "@/lib/access";
@@ -61,10 +62,13 @@ export async function POST(request: NextRequest) {
     body: params,
     cache: "no-store",
   });
-  const session = (await response.json()) as { url?: string; error?: { message?: string } };
+  const session = (await response.json()) as { id?: string; url?: string; error?: { message?: string } };
   if (!response.ok || !session.url) {
     console.error("Stripe checkout session failed", session.error?.message);
     return NextResponse.redirect(`${base}/?checkout=error#pricing`, 303);
   }
-  return NextResponse.redirect(session.url, 303);
+  const redirect = NextResponse.redirect(session.url, 303);
+  // Lets us confirm the purchase later even if the buyer never lands on the success page.
+  if (session.id) redirect.cookies.set(PENDING_CHECKOUT_COOKIE, session.id, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 });
+  return redirect;
 }

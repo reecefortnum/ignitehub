@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {getAccess,canOpenMission} from "@/lib/access";
 import MissionJourney from "./MissionJourney";
+import { cookies } from "next/headers";
+import { confirmCheckout, PENDING_CHECKOUT_COOKIE } from "@/lib/stripe-purchase";
 import "./missions.css";
 
 const stages = [
@@ -19,6 +21,8 @@ export default async function MissionsPage() {
  const {data:auth}=await supabase.auth.getClaims();
  const userId=auth?.claims?.sub;
  if(!userId) redirect("/login");
+ const pendingCheckout=(await cookies()).get(PENDING_CHECKOUT_COOKIE)?.value;
+ if(pendingCheckout) await confirmCheckout(pendingCheckout,userId);
  const [{data:profile},{data:missions},{data:progress},{data:businesses},{data:access}]=await Promise.all([
   supabase.from("profiles").select("display_name,onboarding_completed_at").eq("id",userId).maybeSingle(),
   supabase.from("missions").select("id,stage,position,title,objective,xp,requires_purchase,deliverable_type").order("stage").order("position"),

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getPlan } from "@/lib/pricing";
+import { recordPaidSession, type CheckoutSession } from "@/lib/stripe-purchase";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,15 +27,7 @@ function verifySignature(payload: string, header: string | null, secret: string)
   });
 }
 
-type CheckoutSession = {
-  id: string;
-  payment_status: string;
-  payment_intent: string | null;
-  amount_total: number | null;
-  currency: string | null;
-  client_reference_id: string | null;
-  metadata: Record<string, string> | null;
-};
+
 
 type Charge = { payment_intent: string | null; refunded: boolean };
 
@@ -55,26 +47,7 @@ export async function POST(request: NextRequest) {
     const session = event.data.object as CheckoutSession;
     if (session.payment_status !== "paid") return NextResponse.json({ received: true, pending: true });
 
-    const userId = session.metadata?.user_id ?? session.client_reference_id;
-    const plan = getPlan(session.metadata?.plan);
-    if (!userId || !plan) return NextResponse.json({ error: "Missing plan or user" }, { status: 400 });
-
-    const rows = plan.grants.map(product => ({
-      user_id: userId,
-      product,
-      status: "paid",
-      stripe_session_id: session.id,
-      stripe_payment_intent: session.payment_intent,
-      // A Pro purchase writes a 'pro' row and a 'launch' row; the money is recorded once.
-      amount_pence: product === plan.grants[0] ? session.amount_total ?? 0 : 0,
-      currency: session.currency ?? "gbp",
-    }));
-    // Idempotent: Stripe may deliver the same event more than once.
-    const { error } = await admin
-      .from("purchases")
-      .upsert(rows, { onConflict: "stripe_session_id,product", ignoreDuplicates: true });
-    if (error) {
-      console.error("Recording purchase failed", error.message);
+    if (!(await recordPaidSession(session))) {
       return NextResponse.json({ error: "Could not record purchase" }, { status: 500 });
     }
   }
